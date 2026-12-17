@@ -1,0 +1,27 @@
+# Built by Avinash
+
+This is Avinash's ongoing studio. Read this file, studio/PLAYBOOK.md and the relevant project brief before working. The user's latest request wins over these defaults.
+
+## When Avinash says “build a …”
+
+1. Check `npm run list`, the conversation, attachments and named source folders. Continue an existing project when asked. For a new project, choose a short lowercase slug, then run `npm run new -- <slug> "Title"`. Do not create a separate repository or overwrite a previous venue. Projects can be non-venue experiences too. Adapt the starter or use another suitable stack when requested.
+2. Fill the matching fields of projects/<slug>/project.json from what Avinash already provided. Run `npm run brief -- <slug>`. Use studio/kickoff.json as the question bank. In **one short message**, ask only for the missing, useful parts. Tailor it to the venue. Do not send a questionnaire if the answers are known. Offer “use studio defaults” for any part. Never ask for the stack, aesthetic or browser by default.
+3. While waiting, do reversible setup. After that one round, choose reasonable defaults for remaining gaps. Record assumptions and source paths relative to the repo in BRIEF.md. Ask again only for genuine blockers or required authorization. Do not spend money, send messages, publish or assume permission to share private media.
+4. Build the working journey in the project folder. Keep shared code independent of the venue. Localize data, assets and IDs. Keep unrelated projects and the user's live selection intact. A new venue should have its own identity. The starter is a working camera test, not a finished scene.
+5. Run the relevant tests, build and open in Chrome. Inspect the first screen, closest object, interaction endpoint and portrait crop. Fix defects, repeat and report limits accurately. Use a separate tab when an existing booking or recording is active.
+6. Update the manifest status, brief, asset credits and any reusable lessons. Keep original variants recoverable before replacements. Review the diff, keep generated builds and private materials out of commits, and commit completed project changes locally when requested. Push only to the authorized destination. Never change repository visibility without permission.
+
+## The four prompts in practice
+
+For “Build a concert arena” a useful single reply is
+
+> I’ll start with the studio defaults. Do you have an entrance photo, a wide stage view or a seat close-up? What capacity and sections should I match? Should visitors finish by picking a seat, booking a box or watching a performance? Send any logo or clip with a preferred timestamp. You can say “use defaults” for any of these.
+
+For “Build a restaurant” ask for frontage, dining room, a table detail, table sizes, service flow and menu assets. Skip seat-angle and screen questions. For a museum ask about galleries, exhibit order, room scale, collection images and the intended ending. Do not impose booking on a browsing experience.
+
+## Maintaining continuity
+
+- Always use the same root for new projects. Short requests like “make them more realistic” refer to the active project and the named detail only.
+- When a request has two materially different meanings, ask a compact clarification. Handle independent work meanwhile.
+- Preserve a proven version before a visual experiment. Record the preferred variant and why. Keep personal facts, unrelated downloads and secrets out of this studio.
+- For fixes and follow-ups skip intake. Test the specific issue and adjacent behaviors.

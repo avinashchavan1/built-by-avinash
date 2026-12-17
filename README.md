@@ -1,0 +1,50 @@
+# Built by Avinash
+
+A private home for immersive venues and interactive projects. Start a Codex session in this folder and say what to build. For example, **“Build a 2,000-seat live music venue in Bengaluru with a backstage entrance.”** The studio instructions ask once for missing details and carry forward your defaults.
+
+[Studio instructions](AGENTS.md) · [Production playbook](studio/PLAYBOOK.md) · [Kickoff questions](studio/kickoff.json) · [Aurelle Cinema](projects/aurelle/README.md)
+
+## Start here
+
+Use Node 22.12+ and npm. From the repository root run
+
+```sh
+npm ci
+npm run list
+npm run dev -- aurelle
+```
+
+Open the local URL printed by Vite in Chrome. The original cinema is in `projects/aurelle`, including the Blender source, local trailer, textured guests, both guest backups, booking flow and Director mode. See the [cinema brief](projects/aurelle/BRIEF.md) for decisions and boundaries.
+
+## Start a new project
+
+```sh
+npm run new -- night-arena "Night Arena"
+npm run brief -- night-arena
+npm run dev -- night-arena
+```
+
+This creates a runnable React and Three.js gallery with three camera stops. Edit the new project's `project.json` and `BRIEF.md`. The folder name is its permanent identifier. Discovery uses the manifests, so there is no manual registry to update. Slugs cannot contain paths or overwrite an existing folder.
+
+| Command | Outcome |
+| --- | --- |
+| `npm run list` | Discover projects and status |
+| `npm run brief -- <slug>` | Show unanswered kickoff questions |
+| `npm run test -- <slug>` | Run project checks |
+| `npm run build -- <slug>` | Type-check and create a production build |
+| `npm run check` | Test and build every project |
+| `npm run test:studio` | Create, test and export an isolated temporary venue |
+| `npm run export -- aurelle` | Produce the self-contained `outputs/aurelle/Aurelle.html` |
+| `npm run export -- <slug>` | Run a project's build.mjs exporter or copy its web bundle into outputs/<slug> |
+
+For a normal web bundle use an HTTP server. Only projects with a dedicated offline exporter can be opened directly as HTML. Source and tests are tracked. Dependencies, exports and temporary captures stay local.
+
+## Where things go
+
+- `projects/<slug>/` holds that experience's source, brief, manifest, test.mjs, assets and optional exporter.
+- `templates/venue/` is the starting point for new experiences. Template changes never rewrite existing work.
+- `shared/` holds reusable, tested code. The same sightline calculation powers Aurelle and the starter.
+- `studio/` records defaults, design lessons and reusable questions. Codex reads the root AGENTS.md when working in this repo.
+- `tools/` contains the project generator, runner and studio tests.
+
+This repository is private. The supplied trailer and poster frames are for private preview. Check permissions before distributing a build or Reel. Preserve scan credits. Put future unapproved media under a project's ignored private/ or raw/ folder. For large collections keep originals in approved storage and track an asset manifest with reproducible derivatives.

@@ -1,0 +1,8 @@
+main{position:fixed;inset:0;color:#fff6e8;font:14px system-ui}
+header,footer{position:absolute;inset:0 0 auto;padding:4vmin;text-shadow:0 2px 8px #000;background:linear-gradient(#0009,transparent);pointer-events:none}
+small{letter-spacing:.25em;color:#ebc891}
+h1{font:clamp(24px,4vw,52px) Georgia;margin:8px 0}
+footer{inset:auto 0 0;text-align:center;background:linear-gradient(transparent,#090705dc)}
+nav{display:inline-flex;border:1px solid #ffffff30;border-radius:40px;background:#12100fe0;padding:5px;pointer-events:auto}
+button{border:0;background:none;color:inherit;font:inherit;min-height:44px;padding:0 min(4vw,22px);cursor:pointer;border-radius:24px}
+button[aria-pressed=true]{background:#ffdfa5;color:#221d17}

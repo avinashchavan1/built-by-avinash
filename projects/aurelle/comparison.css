@@ -1,0 +1,74 @@
+main.comparing{--panel:clamp(290px,45dvh,412px);--a:#f6ce8f;--b:#8fdaca;background:#0b0d0e}
+main.comparing.folded{--panel:0px}
+.comparing .stage,.compareShots{position:absolute;inset:0 0 var(--panel)}
+.stage{position:absolute;inset:0}
+.comparing [data-slot=A]{--tone:var(--a)}
+.comparing [data-slot=B]{--tone:var(--b)}
+.comparing header{padding:14px 24px;justify-content:flex-end}
+.comparing .brand{display:none}
+.comparing .shade{bottom:var(--panel);background:linear-gradient(#0009,transparent 25%)}
+.compareNav,.shotBar,.viewSwitch,.compareKey{display:flex;gap:8px;align-items:center}
+.compareNav{position:absolute;top:14px;left:24px;z-index:3}
+.comparing button:not(.primary){height:36px;font-size:13px;padding:0 13px;gap:6px}
+.comparing .tools button,.comparing .viewSolo,.comparing .viewSwitch button:last-child{width:36px;padding:0}
+.comparing button svg{width:15px;height:15px}
+.compareShots{display:flex}
+.shot{flex:1;display:flex;align-items:flex-end;justify-content:center;min-width:0;background:linear-gradient(0deg,#050708df,transparent 27%)}
+.shot+.shot{border-left:1px solid #ffffff36}
+.shotBar{width:min(92%,590px);margin:0 auto 14px;gap:12px}
+.comparing .viewTarget{padding:3px 12px 3px 4px!important;background:#111314c9;color:var(--tone);border:1px solid transparent}
+.comparing .viewTarget[aria-pressed=true]{border-color:var(--tone)}
+.viewTarget b{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;color:#171510;background:var(--tone);font-size:12px}
+.viewTarget strong{font-size:16px}
+.measure{display:flex;align-items:baseline;gap:10px;margin-right:auto;text-shadow:0 1px 3px #000}
+.measure span{font-size:12px;color:#e0dcd5}
+.comparing .chooseShot[aria-pressed=true]{color:#111;background:var(--tone)}
+.comparePanel{position:absolute;inset:auto 0 0;height:var(--panel);display:grid;grid-template-columns:minmax(215px,1fr) minmax(485px,1.95fr) minmax(185px,1fr);align-items:center;gap:3vw;padding:14px 4vw 17px;background:radial-gradient(ellipse at 50% 0%,#24221f,#121314 72%);border-top:1px solid #ffffff20}
+.pickerIntro,.compareOrder{max-width:250px;justify-self:center}
+.pickerIntro small{justify-content:start}
+.pickerIntro h2{font-size:clamp(28px,2.45vw,40px);margin:11px 0}
+.comparePanel p{line-height:1.55;color:#c8c5bf;max-width:220px;margin:13px 0 18px}
+.comparing .viewSwitch button{font-size:12px;font-weight:600;color:var(--tone);padding:0 11px;white-space:nowrap}
+.viewSwitch button[aria-pressed=true]{background:var(--tone);color:#131313}
+.pickerMap{min-width:0;height:100%;display:flex;flex-direction:column;min-height:0}
+.screenArc{width:72%;margin:0 auto 6px;text-align:center;color:#e9cca2;font:10px/23px Arial;letter-spacing:3px;border-top:1px solid #eed2a8;border-radius:50%;background:linear-gradient(#efcf9b17,transparent)}
+.compareGrid{position:relative;display:grid;grid-template-rows:repeat(10,1fr);gap:4px;flex:1;overflow:auto;scrollbar-width:thin;touch-action:pan-x pan-y;overscroll-behavior:contain}
+.compareRow{display:grid;align-items:center;grid-template-columns:18px repeat(4,1fr) .48fr repeat(10,1fr) .48fr repeat(4,1fr) 18px;gap:4px;text-align:center;font-size:11px;color:#b7afa5}
+.compareRow button:nth-child(6){grid-column:7}
+.compareRow button:nth-child(16){grid-column:18}
+.comparing .compareRow button{height:100%;min-height:18px;padding:0;font-size:11px;line-height:1;transition:background .13s;border-radius:6px 6px 3px 3px;backdrop-filter:none;background:#4a4037;border:1px solid #b595752e;border-bottom:2px solid #7a6551;color:#f9ebd9}
+.comparing .compareRow button:disabled{background:#252526;color:#787778;opacity:1;border-color:#ffffff08}
+.comparing .compareRow button:hover:enabled{background:#7a6856;transform:none}
+.comparing .compareRow button[data-slot]{background:var(--tone);border-color:var(--tone);color:#0f1211;font-weight:750}
+.compareRow .inOrder{box-shadow:inset 0 0 0 1px #fff,0 0 0 1px #fff}
+.compareKey{font-size:11px;color:#cec8c0;gap:5px}
+.compareKey i{width:10px;height:10px;background:#695849;border-radius:3px}
+.compareKey i+i{background:#303133;margin-left:7px}
+.compareKey i:last-child{border:1px solid white;background:none}
+.compareOrder .primary{height:44px;width:100%}
+@media(max-width:1100px){
+ .comparePanel{gap:14px;padding-inline:15px;grid-template-columns:193px 1fr 175px}
+ .shotBar{gap:7px}.measure{flex-direction:column;gap:2px}
+ .compareRow{gap:2px}
+}
+@media(max-width:900px),(max-height:610px){
+ .comparePanel{grid-template-columns:1fr auto;grid-template-rows:39px minmax(0,1fr);gap:6px;padding:8px 14px 12px}
+ .pickerIntro,.compareOrder{max-width:none;justify-self:start}
+ .pickerIntro h2,.pickerIntro small,.compareKey,.comparePanel p{display:none}
+ .compareOrder{justify-self:end}.compareOrder .primary{height:34px;font-size:12px;padding:0 12px;gap:5px}
+ .pickerMap{grid-column:1/-1;width:min(100%,640px);justify-self:center}
+ .screenArc{line-height:16px;margin-bottom:3px;font-size:9px}
+ .comparing .viewSwitch button{height:32px;padding-inline:9px}
+ .compareNav{left:10px;top:9px;gap:5px}
+ .comparing header{padding:9px 10px}
+ .comparing .compareNav button,.comparing .shotBar button{font-size:12px;padding-inline:9px;height:33px}
+ .comparing .tools button{width:32px;height:32px}
+ .compareGrid{gap:3px}.compareRow{min-width:490px;min-height:25px}
+ .compareRow span{position:sticky;left:0;background:#171718;border-radius:4px;line-height:24px;z-index:1}
+ .compareRow span:last-child{right:0;left:auto}
+ .comparing .shotBar{margin-bottom:7px;width:96%}
+ .measure{font-size:12px}.measure span{font-size:10px}
+}
+@media(max-aspect-ratio:1/1){.compareShots{flex-direction:column}.shot+.shot{border-left:none;border-top:1px solid #fff4}}
+@media(max-height:610px){main.comparing:not(.folded){--panel:45dvh}.measure span{display:none}}
+@media(max-width:730px){.comparing .tools{gap:4px}.comparing .restart{display:none}.viewSwitch{gap:4px}.comparing .shotBar .chooseShot{padding:0 7px}.comparing .viewTarget strong{font-size:13px}.comparing .compareNav button{padding:0 7px}.comparing .tools button{width:29px;height:29px}.comparing .compareNav button{height:29px;font-size:11px}}

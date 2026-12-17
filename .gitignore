@@ -1,0 +1,16 @@
+node_modules/
+dist/
+outputs/
+*.log
+.DS_Store
+.env*
+!.env.example
+.openai/
+*.blend[0-9]*
+*.tsbuildinfo
+.geometry.mjs
+.layout.mjs
+.flight.mjs
+**/private/
+**/raw/
+**/captures/

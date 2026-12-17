@@ -1,0 +1,42 @@
+{
+  "name": "built-by-avinash",
+  "version": "1.0.0",
+  "description": "Built by Avinash — interactive experiences",
+  "scripts": {
+    "new": "node tools/studio.mjs new",
+    "list": "node tools/studio.mjs list",
+    "brief": "node tools/studio.mjs brief",
+    "dev": "node tools/studio.mjs dev",
+    "test": "node tools/studio.mjs test",
+    "build": "node tools/studio.mjs build",
+    "check": "node tools/studio.mjs check",
+    "export": "node tools/studio.mjs export",
+    "test:studio": "node --test tools/studio.test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "overrides": {
+    "three-stdlib": {
+      "fflate": "0.6.10"
+    },
+    "@babel/runtime": "7.29.15"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.6.1",
+    "@types/react": "^19.2.15",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.185.1",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.17.0",
+    "playwright-core": "^1.65.2",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "three": "^0.185.1",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  },
+  "private": true
+}

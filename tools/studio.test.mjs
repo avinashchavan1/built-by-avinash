@@ -1,0 +1,32 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import {spawnSync} from 'node:child_process'
+test('create, discover, ask only missing questions and refuse overwrites',t=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'avinash-'))
+ t.after(()=>fs.rmSync(dir,{recursive:true,force:true}))
+ for(const name of ['tools','templates','studio','shared'])fs.cpSync(name,path.join(dir,name),{recursive:true})
+ fs.mkdirSync(path.join(dir,'projects'))
+ fs.symlinkSync(path.resolve('node_modules'),path.join(dir,'node_modules'),'dir')
+ const run=(...args)=>spawnSync(process.execPath,['tools/studio.mjs',...args],{cwd:dir,encoding:'utf8'})
+ const created=run('new','night-arena','Night Arena')
+ assert.equal(created.status,0,created.stderr)
+ assert.equal(created.stdout.split('\n- ').length,5)
+ assert.match(run('list').stdout,/night-arena Night Arena/)
+ const manifest=path.join(dir,'projects/night-arena/project.json')
+ const data=JSON.parse(fs.readFileSync(manifest))
+ data.references=['entrance.jpg']
+ fs.writeFileSync(manifest,JSON.stringify(data))
+ assert.notEqual(run('new','night-arena').status,0)
+ assert.notEqual(run('new','../outside').status,0)
+ const questions=run('brief','night-arena').stdout
+ assert.doesNotMatch(questions,/wide entrance/)
+ assert.match(questions,/scale/)
+ for(const task of ['check','export']){
+ const result=run(task,'night-arena')
+ assert.equal(result.status,0,result.stderr)
+ }
+ assert.ok(fs.existsSync(path.join(dir,'outputs/night-arena/index.html')))
+})

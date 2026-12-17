@@ -13,3 +13,7 @@ Fill project.json with the four kickoff answers. Record only project-specific de
 ## Assumptions and decisions
 
 ## Chrome checks, remaining gaps and handoff
+
+## Opening check
+
+Record the first stop, focal point and single entry action. Verify that reload opens there without a camera jump. Check the landscape and portrait crops and return path.

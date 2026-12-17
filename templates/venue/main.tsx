@@ -1,18 +1,25 @@
-import {useLayoutEffect,useState} from 'react'
+import {useLayoutEffect,useMemo,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Canvas,useThree} from '@react-three/fiber'
 import {RoundedBox} from '@react-three/drei'
 import gsap from 'gsap'
 import {Vector3} from 'three'
-import {stops} from './layout'
+import {entranceCamera,stops} from './layout'
 import project from './project.json'
-import {sightlineToPlane} from '../../shared/view'
 import './style.css'
 
 document.title=project.title
 function Gallery({step}:{step:number}){
  const {camera,invalidate}=useThree()
+ const initial=useRef(true)
  useLayoutEffect(()=>{
+  if(initial.current){
+   initial.current=false
+   camera.position.copy(new Vector3(...stops[step].position))
+   camera.lookAt(new Vector3(...stops[step].target))
+   invalidate()
+   return
+  }
   const stop=stops[step]
   const eye=new Vector3(...stop.position)
   const at=new Vector3(...stop.target)
@@ -45,13 +52,11 @@ function Gallery({step}:{step:number}){
 }
 function App(){
  const [step,set]=useState(0)
- const [x,,z]=stops[step].position
- const {distance}=sightlineToPlane(x,z+6,2.54)
- return <main>
-  <Canvas shadows frameloop="demand" camera={{position:[0,1.65,13],fov:55}} gl={{antialias:true}}><Gallery step={step}/></Canvas>
-  <header><small>BUILT BY AVINASH</small><h1>{project.title}</h1></header>
-  <footer><p aria-live="polite">{distance.toFixed(1)} m to focal point</p>
-  <nav>{stops.map(({name},i)=><button key={name} aria-pressed={step===i} onClick={()=>set(i)}>{name}</button>)}</nav></footer>
+ const camera=useMemo(()=>entranceCamera(window.innerWidth/Math.max(1,window.innerHeight)),[])
+ return <main aria-label={project.title}>
+  <Canvas shadows frameloop="demand" camera={camera} gl={{antialias:true}}><Gallery step={step}/></Canvas>
+  <footer>{step===0?<button onClick={()=>set(1)}>Enter ↓</button>:
+   <nav aria-label="Viewpoints">{stops.map(({name},i)=><button key={name} aria-pressed={step===i} onClick={()=>set(i)}>{name}</button>)}</nav>}</footer>
  </main>
 }
 createRoot(document.getElementById('root')!).render(<App/>)

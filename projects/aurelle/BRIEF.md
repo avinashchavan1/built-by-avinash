@@ -15,3 +15,7 @@ Synthetic data and local storage simulate booking. No payment gateway, admission
 ## Checks
 
 Run the studio test and build commands. For visual changes also inspect the foyer guests, popcorn close-up, threshold, projector beam, full seat grid, a side seat, F9, both comparison slots and the downloaded ticket. Verify a fresh Reel after any guest, camera or media change. Previous exports may show older assets.
+
+## Arrival
+
+Open directly on the concessions lounge. Canvas creation and the first tour frame use the same responsive flight at zero. Keep the single compact Enter cinema action, scroll navigation and seat shortcut. Keep film and show metadata off the lobby overlay. Check reloads for a flash of the doors.

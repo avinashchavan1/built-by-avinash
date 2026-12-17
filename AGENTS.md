@@ -25,3 +25,4 @@ For “Build a restaurant” ask for frontage, dining room, a table detail, tabl
 - When a request has two materially different meanings, ask a compact clarification. Handle independent work meanwhile.
 - Preserve a proven version before a visual experiment. Record the preferred variant and why. Keep personal facts, unrelated downloads and secrets out of this studio.
 - For fixes and follow-ups skip intake. Test the specific issue and adjacent behaviors.
+- Carry reusable fixes into the playbook and applicable starter code and tests in the same change. Run npm run test:studio after template edits. Keep opening frames aligned with the first journey stop and entry controls minimal.

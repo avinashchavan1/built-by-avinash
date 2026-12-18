@@ -3,6 +3,12 @@ import {overviewFov,overhead,overviewPitch} from './layout'
 import gsap from 'gsap'
 export const journey={progress:0,target:0,playing:false,run:(to:number,auto=false)=>{}}
 export const auditorium=(t:number)=>T.MathUtils.clamp((15*t-4)/11,0,1)
+// Use the same lens and transform for Canvas creation and the first tour frame.
+export function entranceCamera(aspect:number){
+ const camera=new T.PerspectiveCamera(48,aspect,.035,60)
+ makeFlight(aspect)(camera,[],0)
+ return camera
+}
 export function makeFlight(aspect:number){
  const start=Math.min(11,Math.max(8.5,4.1/aspect))
  // Walk through the threshold before climbing clear of the recliners.

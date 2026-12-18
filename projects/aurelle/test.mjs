@@ -7,15 +7,21 @@ const stub=new Proxy({},{get:(o,k)=>()=>k==='getImageData'?{data:[]}:stub})
 globalThis.document={createElement:()=>({getContext:()=>stub})}
 const {scene,chairs,doors,recline,crowd,animateLobby,reflection}=room()
 await build({entryPoints:['journey.ts'],bundle:true,external:['three'],format:'esm',outfile:'.flight.mjs'})
-const {makeFlight,drive,journey}=await import('./.flight.mjs')
+const {entranceCamera,makeFlight,drive,journey}=await import('./.flight.mjs')
 import assert from 'node:assert/strict'
 await new Promise(resolve=>{drive(p=>{assert.equal(p,1);resolve()},()=>{});journey.run(1)})
 await new Promise(resolve=>{drive(p=>{assert.equal(p,0);resolve()},()=>{});journey.run(0)})
 console.log('Bidirectional timeline passed')
 scene.updateMatrixWorld(true)
 for(let aspect of [2.04,1.6,1.33,.46]){
-let cam=new T.PerspectiveCamera(Math.min(144,Math.max(79,2*Math.atan(1.5/aspect)*180/Math.PI)),aspect,.035,60)
-let flight=makeFlight(aspect)
+const cam=entranceCamera(aspect)
+const first=cam.clone()
+const flight=makeFlight(aspect)
+flight(cam,doors,0)
+assert.ok(first.position.z>14)
+assert.deepEqual(first.position,cam.position)
+assert.ok(first.quaternion.equals(cam.quaternion))
+assert.ok(first.projectionMatrix.equals(cam.projectionMatrix))
 for(let j=0;j<=500;j++){
  flight(cam,doors,j/500)
  const {x,y,z}=cam.position

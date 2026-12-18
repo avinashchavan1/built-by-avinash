@@ -3,7 +3,7 @@
 From the studio root, run `npm ci`, then `npm run dev -- aurelle`.
 Use `npm run check -- aurelle` to test and build or `npm run export -- aurelle` to create `outputs/aurelle/Aurelle.html`. Open that file in Chrome for the self-contained offline experience.
 
-Scroll down or up, swipe up, or use arrow keys to move along the entrance flight. Play walkthrough runs it automatically. Skip to seats goes straight to the interactive room. Select a chair and drag to look around. In seated view the wheel zooms. Toggle sound to hear the trailer. The seat map supports multiple bookings and a best-pair shortcut. Checkout does not process payments. Confirming generates a collector’s PNG with a Code 39 booking reference. My tickets reopens local history in the same browser. Confirmed seats are held locally for the same Bengaluru show date when browser storage is available.
+Scroll down or up, swipe up, or use arrow keys to move along the entrance flight. Enter cinema runs it automatically. Skip to seats goes straight to the interactive room. Select a chair and drag to look around. In seated view the wheel zooms. Toggle sound to hear the trailer. The seat map supports multiple bookings and a best-pair shortcut. Checkout does not process payments. Confirming generates a collector’s PNG with a Code 39 booking reference. My tickets reopens local history in the same browser. Confirmed seats are held locally for the same Bengaluru show date when browser storage is available.
 
 The included local trailer and two poster frames came from the supplied TubeVault video. Replace those assets with cleared media before public distribution. Keep the filenames in public/ and use a 2.38:1 video without black bars.
 

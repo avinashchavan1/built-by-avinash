@@ -9,17 +9,17 @@ import {createRoot} from 'react-dom/client'
 import {auditoriumAudio} from './audio'
 import {Canvas,useThree,useFrame} from '@react-three/fiber'
 import {Environment,Lightformer,Html} from '@react-three/drei'
-import {ArrowRight,ChevronLeft,Expand,Volume2,VolumeX,Grid2X2,Box,Play,Pause,RotateCcw,Columns2,Moon,Heart,X,Rotate3D,Check,Ticket,MapPin} from 'lucide-react'
+import {ArrowRight,ChevronLeft,Expand,Volume2,VolumeX,Grid2X2,Box,Play,Pause,RotateCcw,Columns2,Moon,Heart,X,Rotate3D,Check,Ticket,ChevronDown} from 'lucide-react'
 import * as T from 'three'
 import gsap from 'gsap'
 import {room,seats} from './room'
 import './style.css'
 import {Comparison} from './Comparison'
-import {portraitFlight,makeFlight,drive,journey,auditorium} from './journey'
+import {portraitFlight,entranceCamera,makeFlight,drive,journey,auditorium} from './journey'
 type Seat=typeof seats[number]
 type Mode='reel'|'compare'|'entry'|'hall'|'view'|'map'|'review'|'pay'|'ticket'
 type Studio={audience:boolean,lean:boolean,recording:boolean,preview:React.RefObject<HTMLDivElement|null>,finish:(url:string,ext:string)=>void}
-function Cinema({studio,onHover,video,mode,focus,pick,sound,done,split,quiet}:{studio:Studio,onHover:(seat:Seat|null)=>void,video:React.RefObject<HTMLVideoElement|null>,split?:Seat[],quiet:boolean,sound:boolean,done:()=>void,mode:Mode,focus:Seat|null,pick:(s:Seat)=>void}){
+function Cinema({onReady,studio,onHover,video,mode,focus,pick,sound,done,split,quiet}:{onReady:()=>void,studio:Studio,onHover:(seat:Seat|null)=>void,video:React.RefObject<HTMLVideoElement|null>,split?:Seat[],quiet:boolean,sound:boolean,done:()=>void,mode:Mode,focus:Seat|null,pick:(s:Seat)=>void}){
  const model=useMemo(room,[]),{camera,gl,size,invalidate}=useThree(),cam=camera as T.PerspectiveCamera
  const {film,scene,doors,hall,chairs,fabrics,reflection}=model
  // Only static recliners cast shadows. Refresh when the hall comes into view.
@@ -31,7 +31,12 @@ function Cinema({studio,onHover,video,mode,focus,pick,sound,done,split,quiet}:{s
  const sky=useRef<T.HemisphereLight>(null),fill=useRef<T.DirectionalLight>(null),front=useRef<T.PointLight>(null)
  const audioBus=useRef<ReturnType<typeof auditoriumAudio>|null>(null)
  const clipRef=useRef<ReturnType<typeof director>|null>(null),moment=useRef(0)
- useFrame(({gl})=>{clipRef.current?.draw(gl.domElement,moment.current)},2)
+ const painted=useRef(false)
+ useFrame(({gl})=>{
+ // Optics renders at priority 1. Reveal the UI and the finished frame together.
+ if(!painted.current){painted.current=true;onReady()}
+ clipRef.current?.draw(gl.domElement,moment.current)
+ },2)
  useEffect(()=>{
  if(mode!=='entry')return
  const id=setInterval(()=>{if(model.lobby.visible&&!document.hidden)invalidate()},1000/18)
@@ -88,7 +93,7 @@ function Cinema({studio,onHover,video,mode,focus,pick,sound,done,split,quiet}:{s
  const timer=window.setTimeout(invalidate,650)
  return ()=>{clearTimeout(timer);window.removeEventListener('pointerdown',resume);window.removeEventListener('keydown',resume);v.cancelVideoFrameCallback(id);v.pause()}
  },[])
- useEffect(()=>{
+ React.useLayoutEffect(()=>{
  const aspect=size.width/size.height,flight=makeFlight(aspect),rear=hall.getObjectByName('rear')!
  const prevView=prev.current;prev.current=view
  function render(){
@@ -197,6 +202,8 @@ function Cinema({studio,onHover,video,mode,focus,pick,sound,done,split,quiet}:{s
 const Selection=React.createContext<Seat[]>([])
 const money=(n:number)=>'₹'+n.toLocaleString('en-IN')
 function App(){
+ const [ready,setReady]=state(false)
+ const camera=useMemo(()=>entranceCamera(window.innerWidth/Math.max(1,window.innerHeight)),[])
  const [mode,set]=state<Mode>('entry'),[focus,look]=state<Seat|null>(null),[chosen,select]=state<Seat[]>([]),[sound,mute]=state(false),[expanded,expand]=state(false)
  const [tickets,book]=state(()=>{
  const past=loadTickets(),today=showDate()
@@ -270,8 +277,8 @@ function App(){
  if(selected)node.scrollTop=selected.offsetTop-node.clientHeight/2
  },[map])
  const action=<button className="primary" disabled={!chosen.length} onClick={()=>set('review')}>{chosen.length?money(total)+' · Continue':'Select seats'} <ArrowRight/></button>
- return <main className={(reel?'reel ':'')+(expanded?'wide ':'')+(view?'seated ':'')+(quiet?'quiet ':'')+(mode==='compare'?'comparing'+(folded?' folded':''):'')} onClickCapture={e=>{if(quiet&&e.target instanceof HTMLCanvasElement)dim(false);else ding()}}>
- <Selection.Provider value={chosen}><div className="stage"><Canvas shadows frameloop="demand" dpr={[1,1.6]} camera={{position:[0,1.62,5.65],near:.035,far:60,fov:48}} gl={{antialias:true,toneMapping:T.NoToneMapping}}><Cinema studio={{audience,lean,recording,preview,finish}} onHover={setHovered} video={video} split={mode==='compare'?split:undefined} quiet={quiet} sound={sound} done={()=>set('hall')} mode={mode} focus={focus} pick={pick}/></Canvas></div></Selection.Provider>
+ return <main data-ready={ready} className={(entry?"entry ":"")+(reel?'reel ':'')+(expanded?'wide ':'')+(view?'seated ':'')+(quiet?'quiet ':'')+(mode==='compare'?'comparing'+(folded?' folded':''):'')} onClickCapture={e=>{if(quiet&&e.target instanceof HTMLCanvasElement)dim(false);else ding()}}>
+ <Selection.Provider value={chosen}><div className="stage"><Canvas shadows frameloop="demand" dpr={[1,1.6]} camera={camera} gl={{antialias:true,toneMapping:T.NoToneMapping}}><Cinema onReady={()=>setReady(true)} studio={{audience,lean,recording,preview,finish}} onHover={setHovered} video={video} split={mode==='compare'?split:undefined} quiet={quiet} sound={sound} done={()=>set('hall')} mode={mode} focus={focus} pick={pick}/></Canvas></div></Selection.Provider>
  {reel?<><div className="filmOutput" ref={preview}/>{result.url&&<video className="replay" src={result.url} muted playsInline autoPlay controls loop/>}<div className="studio">
  <small>Director mode &nbsp; / &nbsp; 9 × 16</small>
  {recording?<button onClick={()=>record(false)}><span className="redDot"/>Recording · Cancel</button>:<>
@@ -290,7 +297,7 @@ function App(){
  {view&&<button className="cinema" aria-label="Cinema mode" onClick={()=>dim(true)}><Moon/>Cinema mode</button>}
  <button aria-label="Toggle sound"  onClick={()=>{audio.current??=new AudioContext();mute(!sound)}}>{sound?<Volume2/>:<VolumeX/>}</button>
  <button aria-label="Fullscreen" onClick={()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>expand(!expanded))}}><Expand/></button></div></header>
- {history||mode==='ticket'?<Pass items={tickets} fresh={!history} saved={saved} close={back}/>:entry?<><button className="door" aria-label="Start tour" onClick={()=>journey.run(1,true)}/><footer className="intro"><small><MapPin/> Bengaluru &nbsp; · &nbsp; Screen 01</small><h1>Avengers: Doomsday</h1><div className="subtitle">Marvel Studios</div><p>Today &nbsp; · &nbsp; 7:30 PM &nbsp; · &nbsp; English &nbsp; · &nbsp; Dolby Atmos</p><button className="primary" onClick={()=>journey.run(1,true)}>Play walkthrough <ArrowRight/></button><div className="scrollcue">↓ &nbsp; Scroll to enter</div></footer><aside><button onClick={()=>journey.run(0,true)}>Lounge</button><button className="chapter" onClick={()=>journey.run(5/15,true)}>Doors</button><button className="chapter" onClick={()=>journey.run(.56,true)}>Flyover</button><button onClick={()=>journey.run(1)}>Skip to seats <ArrowRight/></button></aside><div className="progress"/></>:mode==='compare'?
+ {history||mode==='ticket'?<Pass items={tickets} fresh={!history} saved={saved} close={back}/>:entry?<><button className="door" aria-label="Start tour" onClick={()=>journey.run(1,true)}/><footer className="intro"><button title="Scroll or click to enter" onClick={()=>journey.run(1,true)}>Enter cinema <ChevronDown/></button></footer><aside><button onClick={()=>journey.run(0,true)}>Lounge</button><button className="chapter" onClick={()=>journey.run(5/15,true)}>Doors</button><button className="chapter" onClick={()=>journey.run(.56,true)}>Flyover</button><button onClick={()=>journey.run(1)}>Skip to seats <ArrowRight/></button></aside><div className="progress"/></>:mode==='compare'?
  <Comparison pair={split} chosen={chosen} total={total} folded={folded} fold={fold} update={compare} toggle={toggle} preview={pick} leave={back} checkout={()=>set('review')}/>
  :hall||view?<><button className="back" onClick={back}><ChevronLeft/>{view?'All seats':'Lobby'}</button>
  <div className="experience">

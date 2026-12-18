@@ -55,3 +55,9 @@ When requested, export a clean vertical 9:16 film. Aurelle's rhythm is a 3-secon
 - `test.mjs` demonstrates sampled paths, seat raycasts, sightlines, ticket data and geometry checks. Update the assertions for each new venue's actual dimensions.
 
 Extract a module into shared/ when it has another real consumer. Keep cinema coordinates, availability, pricing, branding, personal files and guest-specific credits project-local.
+
+## Opening frame and entry controls
+
+- Derive the initial camera position, orientation and lens from the same first stop used by the journey. Apply responsive framing and scene visibility before drawing. Do not animate from a temporary pose on mount. With a custom renderer, reveal the interface after its first completed draw. Avoid timer-based splash screens.
+- Let the architecture fill the opening frame. Use one compact entry action. Keep the title in the browser tab and show booking details when visitors need them. Avoid stacked metadata, duplicate scroll prompts and heavy gradients. Preserve scroll, touch, keyboard and direct navigation where supported.
+- Compare the initial pose and projection against timeline zero at landscape and portrait aspect ratios. Check a cold reload and a warm reload in Chrome for a stray frame. Verify entry, return, skip and resize still work.

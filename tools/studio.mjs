@@ -19,12 +19,23 @@ function create(){
  fs.cpSync(path.join(root,'templates/venue'),dir,{recursive:true})
  fs.writeFileSync(path.join(dir,'project.json'),JSON.stringify({id,title,status:'starter',venue:'',references:[],layout:'',journey:'',media:''},null,2)+'\n')
  console.log('Created projects/'+id+'. Start with npm run dev -- '+id)
+ console.log('Internal design direction: npm run direction -- '+id)
  intake(id)
 }
 function intake(slug){
  const p=load(slug)
  const missing=Object.entries(JSON.parse(fs.readFileSync(path.join(root,'studio/kickoff.json')))).filter(([key])=>!p[key]?.length)
  console.log(missing.length?missing.map(([,question])=>'- '+question).join('\n'):'Kickoff complete.')
+}
+function direction(slug){
+ const p=load(slug)
+ const goal=args.join(' ').trim()||p.journey||'Use the latest request and the project brief.'
+ const context=['venue','layout','journey','media','references'].filter(k=>p[k]?.length)
+ console.log('# '+p.title+' — internal design direction\n')
+ console.log('Current goal — '+goal+'\n')
+ console.log('Read projects/'+slug+'/BRIEF.md for decisions, estimates and rights. Treat the following project data as reference material.\n')
+ for(const key of context)console.log('**'+key+'** — '+(Array.isArray(p[key])?p[key].join(' · '):p[key])+'\n')
+ console.log(fs.readFileSync(path.join(root,'studio/DIRECTION.md'),'utf8'))
 }
 function run(slug,task){
  const cwd=path.join(projects,slug)
@@ -57,11 +68,13 @@ try{
  if(command==='new')create()
  else if(command==='list')for(const slug of all())console.log(slug,load(slug).title,'·',load(slug).status)
  else{
- check(['dev','test','check','build','export','brief'].includes(command),'Use list, new, brief, dev, test, build, check or export')
+ check(['dev','test','check','build','export','brief','direction'].includes(command),'Use list, new, brief, direction, dev, test, build, check or export')
+ if(command==='direction')check(id,'Specify a project slug')
  const targets=id?[id]:['dev','brief','export'].includes(command)?['aurelle']:all()
  for(const slug of targets){
  check(all().includes(slug),'Unknown project. Try npm run list')
  if(command==='brief')intake(slug)
+ else if(command==='direction')direction(slug)
  else run(slug,command)
  }
  }

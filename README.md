@@ -16,6 +16,16 @@ npm run dev -- aurelle
 
 Open the local URL printed by Vite in Chrome. The original cinema is in `projects/aurelle`, including the Blender source, local trailer, textured guests, both guest backups, booking flow and Director mode. See the [cinema brief](projects/aurelle/BRIEF.md) for decisions and boundaries.
 
+## Carry design decisions forward
+
+Codex uses [the internal prompt](studio/DIRECTION.md) and [Motera techniques](studio/MOTERA.md) for new work and revisions. The direction command reads the latest manifest without editing the project or contacting a service. For example, to inspect the brief for a specific change, run
+
+```sh
+npm run --silent direction -- motera "Make the suite seating feel upholstered from the aisle"
+```
+
+For a separate repository, copy the generic `studio/DIRECTION.md` and `studio/MOTERA.md` into its studio folder and tell its AGENTS.md to read them for each design. The generated direction includes project references, so keep it with that project. Changes to this studio apply on the next run here. Independent copies need updating separately.
+
 ## Start a new project
 
 ```sh
@@ -30,6 +40,7 @@ This creates a runnable React and Three.js gallery with three camera stops. Edit
 | --- | --- |
 | `npm run list` | Discover projects and status |
 | `npm run brief -- <slug>` | Show unanswered kickoff questions |
+| `npm run direction -- <slug> "goal"` | Generate internal design direction from the current project |
 | `npm run test -- <slug>` | Run project checks |
 | `npm run build -- <slug>` | Type-check and create a production build |
 | `npm run check` | Test and build every project |

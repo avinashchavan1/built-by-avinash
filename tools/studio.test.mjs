@@ -21,6 +21,17 @@ test('create, discover, ask only missing questions and refuse overwrites',t=>{
  fs.writeFileSync(manifest,JSON.stringify(data))
  assert.notEqual(run('new','night-arena').status,0)
  assert.notEqual(run('new','../outside').status,0)
+ const brief=path.join(dir,'projects/night-arena/BRIEF.md')
+ const original=fs.readFileSync(brief,'utf8')
+ const direction=run('direction','night-arena','Make the balcony tactile')
+ assert.equal(direction.status,0,direction.stderr)
+ for(const fragment of ['Night Arena','Make the balcony tactile','entrance.jpg','closest pass'])assert.ok(direction.stdout.includes(fragment))
+ assert.doesNotMatch(direction.stdout,/Motera|Aurelle|wide entrance/)
+ data.journey='Walk backstage'
+ fs.writeFileSync(manifest,JSON.stringify(data))
+ assert.match(run('direction','night-arena').stdout,/Current goal — Walk backstage/)
+ assert.equal(fs.readFileSync(brief,'utf8'),original)
+ for(const args of [[],['../outside'],['missing']])assert.notEqual(run('direction',...args).status,0)
  const questions=run('brief','night-arena').stdout
  assert.doesNotMatch(questions,/wide entrance/)
  assert.match(questions,/scale/)

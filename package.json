@@ -11,7 +11,8 @@
     "build": "node tools/studio.mjs build",
     "check": "node tools/studio.mjs check",
     "export": "node tools/studio.mjs export",
-    "test:studio": "node --test tools/studio.test.mjs"
+    "test:studio": "node --test tools/studio.test.mjs",
+    "direction": "node tools/studio.mjs direction"
   },
   "keywords": [],
   "author": "",

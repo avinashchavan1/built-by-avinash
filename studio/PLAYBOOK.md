@@ -1,5 +1,7 @@
 # Production playbook
 
+Start with [internal direction](DIRECTION.md) and use the [Motera field notes](MOTERA.md) to diagnose realism, movement and selection issues. Record new findings alongside the closest existing technique.
+
 ## Defaults that carry forward
 
 Aim for a believable place at human scale. Start full-screen with a clear physical destination. Use restrained typography, floating controls, a single obvious next action and material-specific lighting. Keep controls readable over both bright and dark scenes. Use real sample data without placeholder marketing copy. Match the venue's character. Bengaluru, INR, 24-hour internal timestamps and local simulated transactions are defaults when relevant.
@@ -13,7 +15,7 @@ Translate each useful reference into a decision. A straight-on entry shot establ
 ## Journey
 
 1. Start outside or at the threshold. A small change in perspective should immediately show depth. Place a recognisable detail near the first camera pass.
-2. Give scroll, swipe, keyboard, autoplay and skip controls one normalized timeline. Keep reverse movement continuous. Set the doorway pivot at the hinge and test clearance before moving the camera through it.
+2. Give scroll, swipe and keyboard one normalized timeline. Start under visitor control. Keep optional playback and shortcuts on the same path. Keep reverse movement continuous. Set the doorway pivot at the hinge and test clearance before moving the camera through it.
 3. Reveal the destination in a wide shot, then move to a human viewpoint. Check for clipping over the entire spline. A good desktop shot can completely lose its subject in a vertical crop.
 4. Keep the action specific to the place. A cinema needs sightlines, an arena needs section views, a restaurant needs table sizes and privacy, a gallery needs accessible exhibit navigation.
 5. End with a useful result. Examples include a saved itinerary, a table selection or a collector's pass. For simulated bookings, make the no-charge and admission limits clear before confirmation and on the pass.

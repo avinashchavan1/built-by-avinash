@@ -2,6 +2,12 @@
 
 This is Avinash's ongoing studio. Read this file, studio/PLAYBOOK.md and the relevant project brief before working. The user's latest request wins over these defaults.
 
+## Internal direction for every design
+
+For new projects after intake and for every design follow-up, run `npm run --silent direction -- <slug> "current goal"` internally. This combines the live manifest with studio/DIRECTION.md. Read the relevant techniques in studio/MOTERA.md for camera, materials, people, environments, animation and selection. Use the latest request to override any older project defaults. Translate it into a specific shot, physical detail, interaction and verification step. Work from that direction without asking Avinash to write or approve a prompt.
+
+At handoff, turn repeat corrections into a symptom, a reusable fix and a check in the studio playbook or its linked field notes. Promote preferences that travel across designs into studio/DIRECTION.md. Keep project-specific facts in the brief and add a regression test where practical. Check that the next starter receives the lesson with `npm run test:studio`.
+
 ## When Avinash says “build a …”
 
 1. Check `npm run list`, the conversation, attachments and named source folders. Continue an existing project when asked. For a new project, choose a short lowercase slug, then run `npm run new -- <slug> "Title"`. Do not create a separate repository or overwrite a previous venue. Projects can be non-venue experiences too. Adapt the starter or use another suitable stack when requested.

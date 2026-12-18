@@ -1,0 +1,56 @@
+[
+  {
+    "name": "HSRD-100",
+    "author": "Digital Reality Lab",
+    "url": "https://huggingface.co/datasets/digitalrealitylab/HSRD-100",
+    "key": "HSR"
+  },
+  {
+    "name": "Bellus3D 3/4 Head Scan Example",
+    "author": "bellus3d",
+    "url": "https://sketchfab.com/models/6d78a7ffafed472683388fc4cb43d848",
+    "key": "pick5"
+  },
+  {
+    "name": "Regis head scan 3d",
+    "author": "ARmediaLab",
+    "url": "https://sketchfab.com/models/6d8050f46e004c52921b74b74f4781e2",
+    "key": "pick8"
+  },
+  {
+    "name": "Bearded Man",
+    "author": "kand8998",
+    "url": "https://sketchfab.com/models/60947a1819a1407685cb4332e894e585",
+    "key": "pick73"
+  },
+  {
+    "name": "head scan - First Attempt",
+    "author": "warrenblyth",
+    "url": "https://sketchfab.com/models/0e8e8d0545894a68a7cb97431e011c7d",
+    "key": "set2161"
+  },
+  {
+    "name": "Man",
+    "author": "thunk3d.scanner",
+    "url": "https://sketchfab.com/models/3a239eaf9938430083789095e761885d",
+    "key": "set222"
+  },
+  {
+    "name": "Photogrammetry Headscan - Jon Tojek - 2022",
+    "author": "tojek_vfx",
+    "url": "https://sketchfab.com/models/90fead28cf694f85800a351ed26f4b03",
+    "key": "set232"
+  },
+  {
+    "name": "facescan",
+    "author": "GenesisGenome",
+    "url": "https://sketchfab.com/models/y4IQ7IE3a9GMFxET4OAtf44r8QY",
+    "key": "set234"
+  },
+  {
+    "name": "Human",
+    "author": "thunk3d.scanner",
+    "url": "https://sketchfab.com/models/ba56b4630f77467f9df8beec32772860",
+    "key": "set292"
+  }
+]

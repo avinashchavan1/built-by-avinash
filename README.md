@@ -4,6 +4,10 @@ A private home for immersive venues and interactive projects. Start a Codex sess
 
 [Studio instructions](AGENTS.md) · [Production playbook](studio/PLAYBOOK.md) · [Kickoff questions](studio/kickoff.json) · [Aurelle Cinema](projects/aurelle/README.md)
 
+## Content plan
+
+[Reel backlog](studio/reel-ideas.html) · Open locally in a browser to shortlist ideas. Original concepts 01–25 and second batch 26–45 include sources, hooks, interactions and production notes. Keep IDs stable for saved picks.
+
 ## Start here
 
 Use Node 22.12+ and npm. From the repository root run

@@ -5,6 +5,7 @@ import {usePathname} from 'next/navigation'
 import {Grid2X2,Image as Picture,Layers,LockKeyhole,ArrowRight,Clapperboard} from 'lucide-react'
 import {PROJECTS} from './projects'
 
+const hosted=process.env.NEXT_PUBLIC_STATIC_KIT==='1'
 const duration=30*86400000, expiry='studio:until', pinKey='studio:pin'
 async function digest(pin:string){
  const data=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pin))
@@ -39,17 +40,33 @@ const nav=[{name:'Designs',url:'/designs',icon:Grid2X2,count:PROJECTS.length},{n
 export function StudioShell({children}:{children:React.ReactNode}){
  const [open,set]=useState<boolean|null>(null),path=usePathname()
  useEffect(()=>{
-  function check(){const rest=Number(localStorage.getItem(expiry))-Date.now();set(rest>0&&rest<=duration)}
-  check();window.addEventListener('storage',check);window.addEventListener('focus',check)
+  function check(){
+   if(hosted){if(Number(localStorage.getItem(expiry))>Date.now())set(true);else void lock();return}
+   const rest=Number(localStorage.getItem(expiry))-Date.now();set(rest>0&&rest<=duration)}
+  function sync(e:StorageEvent){if(hosted&&e.key===expiry&&!e.newValue)location.reload();else check()}
+  check();window.addEventListener('storage',sync);window.addEventListener('focus',check)
   const timer=setInterval(check,1000)
-  return ()=>{clearInterval(timer);window.removeEventListener('storage',check);window.removeEventListener('focus',check)}
+  return ()=>{clearInterval(timer);window.removeEventListener('storage',sync);window.removeEventListener('focus',check)}
  },[])
+ async function lock(){
+  if(hosted){
+   set(null)
+   try{
+    const res=await fetch('/api/gate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'logout'})})
+    if(!res.ok)throw Error()
+   }catch{alert('Could not lock the studio. Check your connection and retry.');set(true);return}
+   localStorage.removeItem(expiry)
+   location.reload()
+   return
+  }
+  localStorage.removeItem(expiry);set(false)
+ }
  if(open===null)return null
  if(!open)return <PinGate unlock={()=>set(true)}/>
  return <><aside className="bg-[#070709] border-zinc-900 sticky top-0 z-20 flex items-center justify-between border-b px-5 py-3 lg:fixed lg:inset-y-0 lg:w-[240px] lg:flex-col lg:items-stretch lg:justify-start lg:border-r lg:py-7 lg:px-4">
  <Link href="/designs" className="flex items-center gap-3 lg:px-2"><span className="avatar"><Clapperboard size={19}/></span><span className="font-semibold">@builtbyavinash<small className="block font-normal text-zinc-500">Launch Studio</small></span></Link>
  <h2 className="max-lg:!hidden lg:block mt-9 mb-3 px-2 text-zinc-500">Workspace</h2>
  <nav className="fixed bottom-4 left-1/2 -translate-x-1/2 flex rounded-2xl border border-zinc-800 bg-black/80 backdrop-blur-xl p-1.5 lg:static lg:translate-x-0 lg:flex-col lg:border-0 lg:p-0 lg:bg-transparent gap-1">{nav.map(n=><Link key={n.url} href={n.url} aria-current={path===n.url||n.url==='/designs'&&(path==='/'||path.startsWith('/project/'))?'page':undefined}><n.icon size={17}/>{n.name}<small>{n.count}</small></Link>)}</nav>
- <button className="lock lg:mt-auto" onClick={()=>{localStorage.removeItem(expiry);set(false)}}><LockKeyhole/> Lock Studio</button>
+ <button className="lock lg:mt-auto" onClick={lock}><LockKeyhole/> Lock Studio</button>
  </aside><main className="lg:ml-[240px]"><div className="max-w-[1270px] mx-auto px-4 sm:px-8 xl:px-14 pt-6 lg:pt-10 pb-28">{children}</div></main></>
 }

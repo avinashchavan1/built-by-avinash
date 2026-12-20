@@ -38,3 +38,5 @@ For “Build a restaurant” ask for frontage, dining room, a table detail, tabl
 For every design follow studio/RELEASE.md. Never mark complete until npm run release -- <slug> passes and both public destinations are manually checked. Never use a private preview as the live link.
 
 Every reader-facing guide must let a stranger start from scratch. Lead with one complete, copyable master prompt. Never include internal setup instructions, repository names, clone commands or private URLs. Put optional refinement prompts afterwards.
+
+Before handoff, check studio/history.json, review changed asset records and compare desktop and portrait captures using studio/RELEASE.md. Never refresh a visual baseline just to clear a failure. Keep honest labels for prepared files, verified live links and published media.

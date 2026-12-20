@@ -40,7 +40,7 @@ export function Kit({index}:{index:number}){
  const p=PROJECTS[index],key='kit:v1:'+p.id
  const defaults={status:'In Progress',dialogue:p.dialogue.join('\n'),caption:p.caption,dm:p.dm,live:p.live,doc:p.doc}
  const [d,set]=useState(defaults),[edit,configure]=useState(false)
- useEffect(()=>{try{const saved=JSON.parse(localStorage.getItem(key)||'{}');set({...defaults,...saved})}catch{}},[key])
+ useEffect(()=>{try{const saved=JSON.parse(localStorage.getItem(key)||'{}');set({...defaults,...saved,live:saved.live||p.live,doc:saved.doc||p.doc})}catch{}},[key])
  function change(field:keyof typeof d,value:string){
   const next={...d,[field]:value};set(next);localStorage.setItem(key,JSON.stringify(next))
  }

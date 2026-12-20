@@ -1,0 +1,290 @@
+{
+  "lettering.json": {
+    "status": "approved",
+    "terms": "Rendered station signage, outlines only",
+    "credit": "Bengaluru station study · tools/lettering.py",
+    "sha256": "b63b4386ca584a6f8a56790a5be3e887930f16f0dd61ac18069819193d1e5649"
+  },
+  "public/people/Female_Adult_04.json": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "6aed1b576e12d5736b666a8cdcd0821d7dfdace93561920a51c6106a059cea0d"
+  },
+  "public/people/Female_Adult_08.json": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "7d7102718b747a79b68fe096d193c05635600f6b551d3c5cad60d1dc42f3ea00"
+  },
+  "public/people/Female_Adult_15.json": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "10890193368150b46de74d34c2f760cd9178d294f4d94b1d950893914b906f21"
+  },
+  "public/people/Male_Adult_09.json": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "9eb7c334ce9f33ba88960caea66004e040f2aeb63ec1495c622bd47a6ac88089"
+  },
+  "public/people/Male_Adult_15.json": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "4c3e53483ab1ce6edf69f969f1fa5acdf995074e0a6d61dd6b9f8bc000383f99"
+  },
+  "public/people/Male_Adult_17.json": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "accbf206583bb755ebdf13af23a47ed09ad0213139d0a3c68a548701602e1fd3"
+  },
+  "public/people/Male_Adult_20.json": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "22d09086c19dd53b4c6d24c8431acd33e17ae4aa1c993fe21583ec46fc6f3d4d"
+  },
+  "public/people/Rocketbox-LICENSE.txt": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352"
+  },
+  "public/people/f004_body.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "a0df5304fdc216dc91adf79a18f486c0218322c453535e93901db3e0e2755e59"
+  },
+  "public/people/f004_body_normal.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "267452ddb5141b3bd1788c65060ac136baabe3bb72232f3674bf1039447689d0"
+  },
+  "public/people/f004_head.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "fade4fd75a60f4e096e8ae3912569a39228200d5de31ae4fc960a1d73293bd55"
+  },
+  "public/people/f004_head_normal.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "7764dfaed21c75ec45fb4179d806eecf8a3daa37e55b08e5ff99ae20f933e399"
+  },
+  "public/people/f004_opacity.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "493ed32b84cd24098c808ba7156aa01e84b54542ea6360c2c10c111907b6b49a"
+  },
+  "public/people/f008_body.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "8b1474b68031580290e55ec8db96bd95f8835336016f7d6ef4c5b0013a43ea83"
+  },
+  "public/people/f008_body_normal.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "e02588e81d5908fe36554a2218166b2c6d03e0e22ce189d52d54913e2d5610f2"
+  },
+  "public/people/f008_head.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "21efb32adf8546fe0e076e2ee29fc27b7264b1a58460316d98772e97c11a8c22"
+  },
+  "public/people/f008_head_normal.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "a4f56d06b3b9472b7cc3476160718ed4ff8b918e299155697be56fca1d4b5a05"
+  },
+  "public/people/f008_opacity.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "17cd4bfbbbbb305bc2706cac1c23d6675f200918f0beb74ebbd3415b1840df1b"
+  },
+  "public/people/f018_body.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "c959a007a83e2beada4403eef2f0d5237ccee10432a9e01dc3efc789ec650f18"
+  },
+  "public/people/f018_body_normal.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "a3cd7b92aba7ad80e83da6260f213f81208fd5254b81bda8a2e8a70dd17ca9f4"
+  },
+  "public/people/f018_head.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "2ce22ed733907f4ae9248878c53ef55a6608f5703a2699dee35435070d86bea5"
+  },
+  "public/people/f018_head_normal.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "4111205b1d1c8d46ffc4e3674e60934e485f0fbfac14619a64c794fa95e6d5ca"
+  },
+  "public/people/f018_opacity.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "f6167747d7614a065b76023556a9b4acb9eeaf6c1784d47cb1e711feb364e3d0"
+  },
+  "public/people/m017_body.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "0129223e1ba4fc8b950e206b1acc946e302d1e742c1c1bbf5fe8851599681885"
+  },
+  "public/people/m017_body_normal.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "5061275d6475ace46fb7cc198040c93b854eaa4fe6a22597a5fcfad14ab5c0c9"
+  },
+  "public/people/m017_head.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "5875dfc3d501d2e66156fe740cdaa9b47412af1f08d0946a2fa47ea0acac4c33"
+  },
+  "public/people/m017_head_normal.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "bc7698bc1ffc078c8d7b66dcc1024bc14499210aaf512beebee0c990e16b9db0"
+  },
+  "public/people/m017_opacity.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "d1a67b075f215a1391b1bf2fd15dd0954b2ce8ecbe5d019e0bf932aa16142fea"
+  },
+  "public/people/m022_body.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "5d3c6e3dcff247e6380bb5f26bf211b78d263acd5be2e4a92dcba15efabde4f2"
+  },
+  "public/people/m022_body_normal.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "d9a609fae34dd7974f03fdb2651de391e6adde9128dc5e342d7c29d6fc623a19"
+  },
+  "public/people/m022_head.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "c19e188f05bbb67a024f04007871fe2ad5ec2476634630e993c5cad0743bf367"
+  },
+  "public/people/m022_head_normal.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "173f775ee3ec1c46e6e4c05197ded982db15be08212b4a5498e0f596c40388a8"
+  },
+  "public/people/m027_body.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "88089c674c300c9b5afa9faed8e0872f7db4e9a3b9199ba9b0cb6242d29c7ea9"
+  },
+  "public/people/m027_body_normal.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "a1388e5b48a88ddbd01dd4e696c5ac2693c7a4353db303d044449dc72f8ef9da"
+  },
+  "public/people/m027_head.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "7d7f43955d3af2eccc274299bb223a4bb022d71ecf9009e1f99e6598d361daa9"
+  },
+  "public/people/m027_head_normal.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "a6f32c893ad1c2bdd4bd9d828df88994b17788c5f548b2396a3a1a744b5c3f42"
+  },
+  "public/people/m204_body.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "f44a53939f3238fb03146efe1e99b81c4c88ef0a05b72ff4fe5602c0d74ac58e"
+  },
+  "public/people/m204_body_normal.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "0198771e141d83c5c9e4e398de7aab75aded7127a837db733ba16559c03f4d14"
+  },
+  "public/people/m204_head.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "8014c934f731d012e9b918c995f6e2a9d64c3e0f19e2c5669a591aa56c914641"
+  },
+  "public/people/m204_head_normal.webp": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "563aac077c2c5b3575bd0a694fa50e10e9bebbed0037a55c121bcfaa60d43e3e"
+  },
+  "public/ride/frames.json": {
+    "status": "local"
+  },
+  "public/ride/journey.mp4": {
+    "status": "local"
+  },
+  "preview.png": {
+    "status": "local"
+  },
+  "train.png": {
+    "status": "local"
+  },
+  "aisle.png": {
+    "status": "local"
+  },
+  "side-berths.png": {
+    "status": "local"
+  },
+  "fountain.png": {
+    "status": "local"
+  },
+  "platform.png": {
+    "status": "local"
+  },
+  "two-tier.png": {
+    "status": "local"
+  },
+  "window.png": {
+    "status": "local"
+  },
+  "cab.png": {
+    "status": "local"
+  },
+  "boarding.png": {
+    "status": "local"
+  },
+  "concourse.png": {
+    "status": "local"
+  },
+  "facade.png": {
+    "status": "local"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "chair.json": {
+    "status": "approved",
+    "terms": "Original cinema artwork",
+    "credit": "Built by Avinash",
+    "sha256": "35b226abb095288adde88c6a94cd4c38082c998e373ba315587db1b185f85086"
+  },
+  "loungeGuest.json": {
+    "status": "approved",
+    "terms": "CC BY 4.0",
+    "credit": "Digital Reality Lab · HSRD-100, see README.md",
+    "sha256": "95cd1c5fe4888aa461a60b7117aa139c25cf1e92d564fc55fb6222a6e9766647"
+  },
+  "ticketGuest.json": {
+    "status": "approved",
+    "terms": "CC BY 4.0",
+    "credit": "Digital Reality Lab · HSRD-100, see README.md",
+    "sha256": "5fcc33af1d583118eacdfc84bd4925688b814fabf4c532ec68a87d6facdddb57"
+  },
+  "solar/6.jpg": {
+    "status": "approved",
+    "terms": "Original cinema artwork",
+    "credit": "Built by Avinash",
+    "sha256": "b33ff2d492b0ab8e63048c2637d16817a678226be559e32c7c6ec62cab611860"
+  },
+  "solar/94.jpg": {
+    "status": "approved",
+    "terms": "Original cinema artwork",
+    "credit": "Built by Avinash",
+    "sha256": "b0035187a7e2da8ac6839222348f516cc67efd1c48579fbb6074cd9d1ba33ef5"
+  },
+  "solar/trailer.mp4": {
+    "status": "approved",
+    "terms": "Original cinema artwork",
+    "credit": "Built by Avinash",
+    "sha256": "e8b8ea1bf124b6fed90a51cf9c3bcec70df77fa7522ce18af87729103f013b72"
+  },
+  "public/6.jpg": {
+    "status": "local"
+  },
+  "public/94.jpg": {
+    "status": "local"
+  },
+  "public/trailer.mp4": {
+    "status": "local"
+  }
+}

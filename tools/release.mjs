@@ -1,3 +1,5 @@
+import {audit} from './rights.mjs'
+import sharp from './image.mjs'
 import {guideIssues} from './guide.mjs'
 import {build} from 'esbuild'
 import fs from 'node:fs'
@@ -10,6 +12,18 @@ for(const id of ids){
  if(!p){fail('Add a Launch Kit entry');continue}
  if(!p.caption.trim()||p.dialogue.length!==2||!p.dialogue.every(Boolean)||!p.dm||p.replies.length!==4||!p.opening)fail('Incomplete social copy')
  if(!fs.existsSync('launch-kit/public'+p.cover))fail('Missing cover')
+ if(!p.keyword.trim()||!p.replies.every(r=>r.trim()))fail('Missing keyword or reply')
+ if(!fs.existsSync('launch-kit/public'+p.hero))fail('Missing landscape hero')
+ try{
+  const {width,height}=await sharp('launch-kit/public'+p.cover).metadata()
+  if(width!==1080||height!==1920)fail('Expected 1080 × 1920 cover')
+  const hero=await sharp('launch-kit/public'+p.hero).metadata()
+  if(hero.width<=hero.height)fail('Hero must be landscape')
+  audit('projects/'+id)
+ }catch(e){fail(e.message)}
+ for(const size of [390,1080])for(const shot of ['opening','inside']){
+  if(!fs.existsSync('projects/'+id+'/visual/'+size+'-'+shot+'.jpg'))fail('Missing '+size+' '+shot+' baseline')
+ }
  const file='projects/'+id+'/BUILD-GUIDE.md'
  if(!fs.existsSync(file)||fs.readFileSync(file,'utf8').length<800)fail('Complete the build guide')
  else {
@@ -23,7 +37,13 @@ for(const id of ids){
   try{
    const response=await fetch(link,{signal:AbortSignal.timeout(15000)})
    if(!response.ok||new URL(response.url).hostname==='accounts.google.com')fail(kind+' unavailable without login')
-   else console.log(id,kind,response.status,response.url)
+   else if(kind==='Google Doc'&&['motera','vande'].includes(id)){
+    const src=link.split('/edit')[0]+'/export?format=txt'
+    const text=await fetch(src,{signal:AbortSignal.timeout(20000)})
+    const clean=t=>t.replace(/^#+ /gm,'').replace(/\s+/g,' ').trim()
+    if(!text.ok||clean(await text.text())!==clean(fs.readFileSync(file,'utf8')))fail('Guide content differs from the public Doc')
+    else console.log(id,'public guide text verified')
+   }else console.log(id,kind,response.status,response.url)
   }catch{fail('Unable to verify '+kind)}
  }
 }

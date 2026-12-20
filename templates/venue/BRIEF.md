@@ -23,3 +23,7 @@ Record the first stop, focal point and single entry action. Verify that reload o
 Complete studio/RELEASE.md and run npm run release -- <slug> before marking ready.
 
 Every new guide begins with one standalone master prompt for an empty folder. Replace every placeholder with project-specific instructions before release. Keep optional follow-ups after END PROMPT. The Google Doc and /guide must match. Test Copy Master Prompt in a blank session.
+
+## Studio checks
+
+Record the two approved viewpoints, nearest moving detail, return path and slowest segment. Update shots.json to match the live camera path. Add each runtime asset and its source, terms and content hash to rights.json after review. Keep restricted material local. See studio/RELEASE.md for the commands.

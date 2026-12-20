@@ -1,0 +1,263 @@
+{
+  "Rocketbox-LICENSE.txt": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352"
+  },
+  "athletic.json": {
+    "status": "approved",
+    "terms": "CC0",
+    "credit": "MakeHuman",
+    "sha256": "1b4b44382815493c1e8d0258c862d6acc5af31b3cdd844622e391336a1b89b4e"
+  },
+  "city.png": {
+    "status": "approved",
+    "terms": "Original artwork or generated project data",
+    "credit": "Built by Avinash",
+    "sha256": "0f648ef246a22900ecbf73c24126d24db0ae90dddc3061feaa01a9db41a77f14"
+  },
+  "dermis.jpg": {
+    "status": "approved",
+    "terms": "CC BY 3.0",
+    "credit": "Infinite / Lee Perry-Smith",
+    "sha256": "c01a5ec6c9f93c0bdf107e9f1313f9dee05ddd289cee67f33113efe23afe065c"
+  },
+  "face-NRM.jpg": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "a24c12435c76cf5e685e9a2d5e81670224cb2f1b2663c1fc4577634ceab98ea8"
+  },
+  "face-SPEC.jpg": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "fbb8080cbf29cbbead2cb6bb8565e8b21347639087a82dc09ba4ef39fb571d07"
+  },
+  "face-diffuse.jpg": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "f80f59936b7dcd45cee4b805c630657fc3524c8fd55b5d106fff5b3e79cc4030"
+  },
+  "face-rig.json": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "1853990c5d7179503a13738f97ff9ddb9ef70c155e574878290872e939856068"
+  },
+  "face.json": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox · included notice",
+    "sha256": "2e5025d4f97f5919a34d6cca7509192dff24125aec41a926b396785ddfb8fad1"
+  },
+  "field.mp3": {
+    "status": "approved",
+    "terms": "CC BY-SA 4.0",
+    "credit": "Acabashi, club cricket. Additional gait in motion.json from CMU (see BRIEF.md)",
+    "sha256": "207bc429413474d0600e345785900d6546333f6248c8f2bcdc7c81b85ea8a1cc"
+  },
+  "head.json": {
+    "status": "local"
+  },
+  "limbs.json": {
+    "status": "local"
+  },
+  "m017-color.jpg": {
+    "status": "local"
+  },
+  "m017-normal.jpg": {
+    "status": "local"
+  },
+  "m017-specular.jpg": {
+    "status": "local"
+  },
+  "m022-color.jpg": {
+    "status": "local"
+  },
+  "m022-normal.jpg": {
+    "status": "local"
+  },
+  "m022-specular.jpg": {
+    "status": "local"
+  },
+  "m024-color.jpg": {
+    "status": "local"
+  },
+  "m024-normal.jpg": {
+    "status": "local"
+  },
+  "m024-specular.jpg": {
+    "status": "local"
+  },
+  "m027-color.jpg": {
+    "status": "local"
+  },
+  "m027-normal.jpg": {
+    "status": "local"
+  },
+  "m027-specular.jpg": {
+    "status": "local"
+  },
+  "m204-color.jpg": {
+    "status": "local"
+  },
+  "m204-normal.jpg": {
+    "status": "local"
+  },
+  "m204-specular.jpg": {
+    "status": "local"
+  },
+  "motera-map.json": {
+    "status": "approved",
+    "terms": "ODbL 1.0",
+    "credit": "OpenStreetMap contributors",
+    "sha256": "130f3028f569353e863e298185b78c17c154d7304427cebcd2df3b47e50b098d"
+  },
+  "motion.json": {
+    "status": "approved",
+    "terms": "CC BY-SA 4.0",
+    "credit": "Acabashi, club cricket. Additional gait in motion.json from CMU (see BRIEF.md)",
+    "sha256": "14680cf7bbd9418a38dc1f3df33873d835a58ea5bc41f5d1383f330cade7f11c"
+  },
+  "performance.json": {
+    "status": "approved",
+    "terms": "CC BY 3.0",
+    "credit": "Blender Foundation · Tears of Steel",
+    "sha256": "4de7486a726736950219d79548f03b9fa208c7891fdb1565cda7d3b741b3701b"
+  },
+  "player-1.jpg": {
+    "status": "approved",
+    "terms": "CC BY 4.0 and MIT",
+    "credit": "scan-credits.json and Microsoft Rocketbox",
+    "sha256": "f1e57b86b907037acc57cf39bfd22a88b86c9906665e425e883ebb0faef47415"
+  },
+  "player-11.jpg": {
+    "status": "approved",
+    "terms": "CC BY 4.0 and MIT",
+    "credit": "scan-credits.json and Microsoft Rocketbox",
+    "sha256": "66f83b1a341aec298dbdeb338da279bb476c21adca21c654af2afd8fb6f76bc8"
+  },
+  "player-12.jpg": {
+    "status": "approved",
+    "terms": "CC BY 4.0 and MIT",
+    "credit": "scan-credits.json and Microsoft Rocketbox",
+    "sha256": "0a99b956345b49a1b662c723652739137c1ee77145cfa27bcb4781249b6ce3fc"
+  },
+  "player-16.jpg": {
+    "status": "approved",
+    "terms": "CC BY 4.0 and MIT",
+    "credit": "scan-credits.json and Microsoft Rocketbox",
+    "sha256": "eda335450b94ad5e47f0040a567977d3a1cd2d7f4fbb5129643bf89ea79996cb"
+  },
+  "player-18.jpg": {
+    "status": "approved",
+    "terms": "CC BY 4.0 and MIT",
+    "credit": "scan-credits.json and Microsoft Rocketbox",
+    "sha256": "3869b51b7d9aa7832bc3c783c8b9b20ad6210f6a3711e04136716832d8504b0e"
+  },
+  "player-22.jpg": {
+    "status": "approved",
+    "terms": "CC BY 4.0 and MIT",
+    "credit": "scan-credits.json and Microsoft Rocketbox",
+    "sha256": "8af6f241ae0f0eb3e4044a7f072a5198796331f4ce1297950a918ea8bbf369ba"
+  },
+  "player-33.jpg": {
+    "status": "approved",
+    "terms": "CC BY 4.0 and MIT",
+    "credit": "scan-credits.json and Microsoft Rocketbox",
+    "sha256": "524f7cfb207980f68b7103a518efbd6d900621dfd5ed7484b8862168c20263b3"
+  },
+  "player-35.jpg": {
+    "status": "approved",
+    "terms": "CC BY 4.0 and MIT",
+    "credit": "scan-credits.json and Microsoft Rocketbox",
+    "sha256": "7cb1058e3b8f7f22b110a3dd52a3b0e3a5fdf8abc00b2432189950b48d96e640"
+  },
+  "player-45.jpg": {
+    "status": "approved",
+    "terms": "CC BY 4.0 and MIT",
+    "credit": "scan-credits.json and Microsoft Rocketbox",
+    "sha256": "5398c1d94a2c06ce7271dd43ed868c35e9615ec430d282beb8e2e05c2ad8517d"
+  },
+  "player-63.jpg": {
+    "status": "approved",
+    "terms": "CC BY 4.0 and MIT",
+    "credit": "scan-credits.json and Microsoft Rocketbox",
+    "sha256": "32af3955da20f6736ae24850f0d8fb5bf87156ffb0df16b95c4a8c4c9234ab52"
+  },
+  "player-7.jpg": {
+    "status": "approved",
+    "terms": "CC BY 4.0 and MIT",
+    "credit": "scan-credits.json and Microsoft Rocketbox",
+    "sha256": "84bdfbb09f9111fdc80d75c7c2516fad6fa4a722d909f42a7ae9d1bc0a900288"
+  },
+  "player-8.jpg": {
+    "status": "approved",
+    "terms": "CC BY 4.0 and MIT",
+    "credit": "scan-credits.json and Microsoft Rocketbox",
+    "sha256": "f91c26bb6f8ec359feabbb451b835df656b8e27ae83c0017bce4539a623a0bb4"
+  },
+  "player-93.jpg": {
+    "status": "approved",
+    "terms": "CC BY 4.0 and MIT",
+    "credit": "scan-credits.json and Microsoft Rocketbox",
+    "sha256": "fed4baf6f4db063621095fc83b1d3a20cecd8c288d21258346e654be8ebb9ce2"
+  },
+  "reference-motion.json": {
+    "status": "local"
+  },
+  "roster.json": {
+    "status": "approved",
+    "terms": "CC BY 4.0 and MIT",
+    "credit": "scan-credits.json and Microsoft Rocketbox",
+    "sha256": "174d03edbc99184b0dfde7215172f1d8b95e8c4f49b2b82d9773ae427ecdf8fd"
+  },
+  "scan-color.jpg": {
+    "status": "approved",
+    "terms": "CC BY 3.0",
+    "credit": "Infinite / Lee Perry-Smith",
+    "sha256": "e976d73b31407f8d0967412bf468019ed26a5d5a32cf5811aabff7e816458a65"
+  },
+  "scan-credits.json": {
+    "status": "approved",
+    "terms": "CC BY 4.0 and MIT",
+    "credit": "scan-credits.json and Microsoft Rocketbox",
+    "sha256": "34e62a4daaf449925d0a34b2ac29106fece2bf9bd9cf60ff39516734b662765d"
+  },
+  "scan-normal.jpg": {
+    "status": "approved",
+    "terms": "CC BY 3.0",
+    "credit": "Infinite / Lee Perry-Smith",
+    "sha256": "36925e51ad9b324b94e8faf4692da1b4132809f2762bb8d5bd549ffd215d4ca6"
+  },
+  "scan.json": {
+    "status": "approved",
+    "terms": "CC BY 3.0",
+    "credit": "Infinite / Lee Perry-Smith",
+    "sha256": "4c017edbaba86d13052b91f83ea881b7511440863c2b6b29aa3bf19025b92558"
+  },
+  "squad.json": {
+    "status": "local"
+  },
+  "stand-reaction.mp3": {
+    "status": "approved",
+    "terms": "Public domain",
+    "credit": "starlite",
+    "sha256": "8a845f37d6bf73f6e79c2a2b48b0d4168f2ec4dfcc373eb9338d0b3dd02f68ae"
+  },
+  "training.json": {
+    "status": "approved",
+    "terms": "CC BY-SA 3.0",
+    "credit": "Clément Bucco-Lechat · Wikimedia CH",
+    "sha256": "9ceac09ad77f886ffd35edd49d1f3f9ed074cf19b14916622faa9421cb0cd648"
+  },
+  "willow.mp3": {
+    "status": "approved",
+    "terms": "CC BY-SA 4.0",
+    "credit": "Acabashi, club cricket. Additional gait in motion.json from CMU (see BRIEF.md)",
+    "sha256": "2fedaaae9681d4b2d90bf94131fa79b72f966eddad5e9a305bf1adc0a57277ca"
+  }
+}

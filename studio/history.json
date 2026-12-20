@@ -1,0 +1,7 @@
+[
+ {"project":"Aurelle","lesson":"Opening frame","detail":"Start on the actual first camera stop. Match the lens before revealing the interface and test entry after a cold reload."},
+ {"project":"Motera","lesson":"A believable seat view","detail":"Use the same chair ID for picking, comparison and receipts. Keep the camera anchored and change focal length to follow small objects."},
+ {"project":"Motera","lesson":"Materials at the closest pass","detail":"Check both sides of the hero object. Sculpt compressed seams and inspect contact shadows at the real viewing distance."},
+ {"project":"Vande Bharat","lesson":"Continuous travel","detail":"Check velocity through each stop. Test short scroll bursts, door thresholds, reverse and the first live frame after a film."},
+ {"project":"Vande Bharat","lesson":"Measure the right thing","detail":"Log render buffer dimensions and distinct presented samples. Benchmark separately from screenshots and distinguish callback timing from display refresh."}
+]

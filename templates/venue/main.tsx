@@ -1,3 +1,4 @@
+import {cameraPresets,finishes} from '../../shared/craft'
 import {useLayoutEffect,useMemo,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Canvas,useThree} from '@react-three/fiber'
@@ -10,7 +11,19 @@ import './style.css'
 
 document.title=project.title
 function Gallery({step}:{step:number}){
- const {camera,invalidate}=useThree()
+ const {camera,invalidate,gl,scene}=useThree()
+ useLayoutEffect(()=>{
+  if(import.meta.env.MODE!=='master')return
+  const capturePose=(t:number)=>{
+   const u=Math.max(0,Math.min(t,stops.length-1)),i=Math.min(Math.floor(u),stops.length-2)
+   const a=stops[i],b=stops[i+1]
+   camera.position.fromArray(a.position).lerp(new Vector3(...b.position),u-i)
+   camera.lookAt(new Vector3(...a.target).lerp(new Vector3(...b.target),u-i))
+   gl.render(scene,camera)
+  }
+  Object.assign(window,{capturePose})
+  return ()=>{Reflect.deleteProperty(window,'capturePose')}
+ },[camera,gl,scene])
  const initial=useRef(true)
  useLayoutEffect(()=>{
   if(initial.current){
@@ -26,7 +39,7 @@ function Gallery({step}:{step:number}){
   const from=camera.position.clone()
   const look=camera.getWorldDirection(new Vector3()).multiplyScalar(10).add(from)
   const progress={t:0}
-  const motion=gsap.to(progress,{t:1,duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:1.35,
+  const motion=gsap.to(progress,{t:1,duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:cameraPresets.walk.seconds,
    ease:'power2.inOut',onUpdate(){
     camera.position.lerpVectors(from,eye,progress.t)
     camera.lookAt(new Vector3().lerpVectors(look,at,progress.t))
@@ -41,7 +54,7 @@ function Gallery({step}:{step:number}){
   <mesh receiveShadow rotation-x={-Math.PI/2}><planeGeometry args={[30,40]}/><meshStandardMaterial color="#554945" roughness={.34}/></mesh>
   {Array.from({length:8},(_,i)=><group key={i} position={[0,0,11-i*2.2]}>
    {[-1,1].map(s=><group key={s} position={[s*3.6,2.65,0]}>
-    <RoundedBox castShadow args={[.4,5.3,.5]} radius={.06}><meshStandardMaterial color="#66412e"/></RoundedBox>
+    <RoundedBox castShadow args={[.4,5.3,.5]} radius={.06}><meshPhysicalMaterial {...finishes.walnut}/></RoundedBox>
     <mesh position={[-s*.21,0,0]}><boxGeometry args={[.02,4.9,.06]}/><meshBasicMaterial color="#ffe0a3"/></mesh>
    </group>)}
    <mesh position={[0,5.3,0]}><boxGeometry args={[7.6,.3,.5]}/><meshStandardMaterial color="#7c5432"/></mesh>

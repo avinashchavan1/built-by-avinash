@@ -36,7 +36,7 @@ function PinGate({unlock}:{unlock:()=>void}){
   <p className="mt-5 text-xs text-zinc-500">Remembers this browser for 30 days</p>
  </form></section>
 }
-const nav=[{name:'Designs',url:'/designs',icon:Grid2X2,count:PROJECTS.length},{name:'Reel Covers',url:'/covers',icon:Picture,count:PROJECTS.length},{name:'Idea Vault',url:'/ideas',icon:Layers,count:PROJECTS.flatMap(p=>p.ideas).length}]
+const nav=[{name:'Releases',url:'/releases',icon:Layers,count:PROJECTS.length},{name:'Designs',url:'/designs',icon:Grid2X2,count:PROJECTS.length},{name:'Reel Covers',url:'/covers',icon:Picture,count:PROJECTS.length},{name:'Idea Vault',url:'/ideas',icon:Layers,count:PROJECTS.flatMap(p=>p.ideas).length}]
 export function StudioShell({children}:{children:React.ReactNode}){
  const [open,set]=useState<boolean|null>(null),path=usePathname()
  useEffect(()=>{

@@ -184,7 +184,11 @@ function animate(now:number){
  }
  draw()
 }
-requestAnimationFrame(animate)
+if(import.meta.env.MODE==='master'){
+ Object.assign(window,{capturePose:(position:number,seconds:number)=>{
+  flight.p=position;time=seconds%period;dirty=true;draw()
+ }})
+}else requestAnimationFrame(animate)
 const invalidate=()=>{dirty=true}
 window.addEventListener('chair-focus',e=>{
  cam.userData.highlight=(e as CustomEvent).detail
@@ -398,6 +402,7 @@ function App(){
  <a href="https://commons.wikimedia.org/wiki/File:Ohhh_ahhh.ogg" target="_blank" rel="noreferrer">Ohhh ahhh · starlite · public domain</a>
  </details>
  <a className="credit" target="_blank" rel="noreferrer" href="https://www.openstreetmap.org/copyright">Street data © OpenStreetMap contributors</a>
+ {import.meta.env.MODE==='public-live'&&<a href="./motera-map.json" download>Adapted street dataset · ODbL 1.0</a>}
  </div>}
  {mode==='travel'&&opening&&<footer className="title"><small>AHMEDABAD   /   INDIA</small><h1>Narendra Modi Stadium</h1><p><ArrowDown/> Scroll or swipe to explore</p></footer>}
 

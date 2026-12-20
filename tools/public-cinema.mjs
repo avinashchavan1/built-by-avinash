@@ -1,8 +1,10 @@
+import {audit} from './rights.mjs'
 import {build} from 'vite'
 import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 const root=fileURLToPath(new URL('../projects/aurelle/',import.meta.url))
+const rights=audit(root)
 const outDir=path.resolve(root,'../../outputs/aurelle-public')
 await build({root,base:'./',publicDir:false,build:{outDir,emptyOutDir:true},plugins:[{
  name:'solar-edition',enforce:'pre',
@@ -12,6 +14,7 @@ await build({root,base:'./',publicDir:false,build:{outDir,emptyOutDir:true},plug
  }
 }]})
 for(const file of ['6.jpg','94.jpg','trailer.mp4']){
+ if(rights['solar/'+file]?.status!=='approved')throw Error('Review Solar Drift replacement '+file)
  const original=fs.readFileSync(path.join(root,'public',file))
  const replacement=fs.readFileSync(path.join(root,'solar',file))
  if(!replacement.length||original.equals(replacement))throw Error('Private asset or empty file '+file)

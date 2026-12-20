@@ -179,3 +179,7 @@ At this focal length a player or wicket may block the line of sight. No geometry
 At scroll position 1190 the visitor looks over the backs of four two-seat sofas. The design is interpretive. In sofa.ts the upholstery grid swells between edges and compresses along crossed seams. A seeded leather map, piping, arm pads, teal cushions, recessed feet and soft contact shadows share geometry across the aisle. test.mjs checks ground contact and camera clearance. After export, run `node journey-check.mjs` from this folder and compare frames 1190 and 1220. The earlier single chairs remain in the local outputs/pre-sofa backup.
 
 The repository holds browser runtime assets and derived animation data for the local prototype. Raw captures, source photographs, offline bake inputs and older geometry stay local. Review the source restrictions above before distribution.
+
+## Public edition
+
+The published approach and keeper poses are authored on top of the credited gait and club strokes. The three supplementary video tracks are excluded. Earlier local sessions with private inputs may replay the experiment via Vite mode private-replay. Removing a file from the current Git tree does not remove earlier revisions.

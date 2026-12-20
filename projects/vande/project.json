@@ -1,0 +1,19 @@
+{
+  "id": "vande",
+  "title": "Vande Bharat Sleeper",
+  "status": "Full-resolution scroll pacing and live 3D handoff preview",
+  "venue": "AC 3 Tier",
+  "layout": "AC 3 Tier bay with optional AC 2 Tier comparison",
+  "references": [
+    "User reference pack / Bangalore_Station / 03 facade and 04 fountain",
+    "User reference pack / Vande_Bharat_Sleeper / 08, 09, 10",
+    "User reference pack / Bangalore_Station / 01, 02, 05",
+    "User reference pack / Vande_Bharat_Sleeper / exterior 01–07",
+    "https://www.bemlindia.in/wp-content/uploads/2024/09/01092024.pdf",
+    "https://www.team-bhp.com/news/i-took-indias-new-vande-bharat-sleeper-review-all-3-classes",
+    "https://www.hindustantimes.com/photos/news/new-vande-bharat-sleeper-coach-unveiled-today-set-for-rollout-in-3-months-see-pics-101725181552550.html",
+    "https://st.indiarailinfo.com/kjfdsuiemjvcya23/0/8/2/7/5937827/0/img202206172133403637328.jpg"
+  ],
+  "journey": "KSR Bengaluru forecourt, fountain, hall, Platform 5 broadside, nose, boarding, aisle, bay and side berth, departure, city, fields, dusk, night, morning, arrival, return passage and driving cab",
+  "media": "Modelled station, fountain, fish, signs, rail yard and rolling stock. Procedural surface maps, extruded typography, procedural broadleaf trees, palms and grass, modelled fields and buildings, seven adapted Microsoft Rocketbox character meshes with baked vertex occlusion and higher resolution clothing and skin UV maps (MIT, public/people/Rocketbox-LICENSE.txt). Reference photographs excluded from live scene. The 4K film is rendered from the interactive scene. Forward and reverse scrolling reuse the preloaded master and its pose table. Interactive changes use live WebGL. Facial motion uses weights from the same Rocketbox source rigs."
+}

@@ -67,3 +67,9 @@ This repository is private. The supplied trailer and poster frames are for priva
 ## Launch Kit
 
 Run npm --prefix launch-kit ci and npm run kit. Open http://localhost:4321. Follow [the release checklist](studio/RELEASE.md) for every design.
+
+## Releases and reuse
+
+The [release workflow](studio/RELEASE.md) covers asset records, public editions, Chrome baselines, motion benchmarks, vertical Reels and publishing. Run `npm run kit` after installing Launch Kit dependencies and open [Release desk](http://localhost:4321/releases). Read [studio history](studio/history.json) for transferable lessons. Projects can share [materials and camera presets](shared/craft.ts) and [rigged humans](shared/people.ts).
+
+The public Motera experience uses the licensed club tracks with authored approach and keeper movement. The Vande live experience works without its optional local 4K master. Build the public editions with `npm run public -- motera` and `npm run public -- vande`. Keep source captures and production credentials outside version control.

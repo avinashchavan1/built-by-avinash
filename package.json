@@ -16,7 +16,13 @@
     "solar": "node tools/public-cinema.mjs",
     "kit": "npm --prefix launch-kit run dev -- -p 4321",
     "release": "node tools/release.mjs",
-    "deploy:kit": "bash tools/deploy-kit.sh"
+    "deploy:kit": "bash tools/deploy-kit.sh",
+    "public": "node tools/public.mjs",
+    "reel": "node tools/film.mjs",
+    "cover": "node tools/cover.mjs",
+    "review": "node tools/review.mjs",
+    "deploy:venue": "node tools/publish.mjs",
+    "check:kit": "STUDIO_EXPORT=1 NEXT_PUBLIC_STATIC_KIT=1 NEXT_TELEMETRY_DISABLED=1 npm --prefix launch-kit run build && node tools/deploy-kit.mjs --check && node tools/kit-check.mjs"
   },
   "keywords": [],
   "author": "",

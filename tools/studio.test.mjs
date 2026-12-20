@@ -42,7 +42,7 @@ test('create, discover, ask only missing questions and refuse overwrites',t=>{
  assert.match(questions,/scale/)
  for(const task of ['check','export']){
  const result=run(task,'night-arena')
- assert.equal(result.status,0,result.stderr)
+ assert.equal(result.status,0,result.stdout+result.stderr)
  }
  assert.ok(fs.existsSync(path.join(dir,'outputs/night-arena/index.html')))
 })
@@ -53,4 +53,30 @@ test('reader guides work independently and reject private setup',()=>{
   assert.ok(guideIssues(guide+'\n'+bad).length,bad)
  }
  assert.ok(guideIssues(guide.replace('## END PROMPT','')).length)
+})
+
+import {audit} from './rights.mjs'
+import {createHash} from 'node:crypto'
+test('public assets require reviewed content and credits',t=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'studio-rights-'))
+ t.after(()=>fs.rmSync(root,{recursive:true,force:true}))
+ const write=(file,text)=>fs.writeFileSync(path.join(root,file),text)
+ write('rights.json','{}')
+ write('wood.jpg','wood')
+ assert.throws(()=>audit(root),/Review new/)
+ const row={status:'approved',terms:'Original',credit:'Studio',sha256:createHash('sha256').update('wood').digest('hex')}
+ write('rights.json',JSON.stringify({'wood.jpg':row}))
+ assert.deepEqual(audit(root)['wood.jpg'],row)
+ write('wood.jpg','changed')
+ assert.throws(()=>audit(root),/changed/)
+ write('rights.json',JSON.stringify({'wood.jpg':{...row,credit:''}}))
+ assert.throws(()=>audit(root),/terms or credit/)
+})
+test('published project fixtures have current rights records and two viewport baselines',()=>{
+ for(const id of ['aurelle','motera','vande']){
+  const root='projects/'+id
+  assert.ok(Object.keys(audit(root)).length)
+  assert.deepEqual(guideIssues(fs.readFileSync(root+'/BUILD-GUIDE.md','utf8')),[])
+  for(const size of [390,1080])for(const shot of ['inside','opening'])assert.ok(fs.existsSync(root+'/visual/'+size+'-'+shot+'.jpg'))
+ }
 })

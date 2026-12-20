@@ -27,12 +27,27 @@ Comment CINEMA and I’ll DM you the site and my step-by-step build guide.
  masters:[{file:'trailer.mp4',role:'Solar Drift · original projection',spec:'1144 × 480 · 18 s · 4.7 MiB',path:'projects/aurelle/solar/trailer.mp4'},{file:'Aurelle-Reel.mp4',role:'Private cut · original trailer',spec:'720 × 1280 · 22 s · 15.7 MiB',path:'../outputs/Aurelle-Reel.mp4'}],
  ideas:['F9 vs A1 with the same film frame','Show how the projector colours the walls','From a flat seat map to a seated view']},
  {id:'motera',number:'002',title:'Motera Stadium',tagline:'From the Ahmedabad skyline to your seat at the boundary.',
- hero:'/motera.jpg',cover:'/motera-cover.jpg',emoji:'🏏',keyword:'MOTERA',live:'',doc:'',
+ hero:'/motera.jpg',cover:'/motera-cover.jpg',emoji:'🏏',keyword:'MOTERA',live:'',doc:'https://docs.google.com/document/d/1vU6AsfnXkYFbGgTiAF6cDsZLX-kKWtKZQJ5EWDM9GeA/edit',
  dialogue:['Everyone wants a stadium ticket.','I want to know if I can see the pitch. 🏏'],
  caption:'Which stand would you pick for the last over? 🏏\n\nI built a browser tour of Motera. Fly over the roof, choose a section and check the view from your seat.\n\nComment MOTERA for the site and build guide.\n\n#BuiltByAvinash #ThreeJS #Cricket',
  dm:'Thanks for commenting MOTERA! Try the stadium tour on desktop and compare two stands. The build guide is below.',
  replies:['Check your inbox 🏏','Your stadium tour is in Message Requests!','See you at the boundary. Check your DMs!','The tour and guide are in your inbox.'],
  opening:'Ready to pick a stand? Tap below for the Motera walkthrough and build guide.',
- masters:[],ideas:['Compare the upper tier with the boundary','Follow the ball from a spectator’s seat']}
+ masters:[{file:'motera-reel.mp4',role:'Stadium walkthrough',spec:'1080 × 1920 · 24 fps',path:'outputs/motera-reel.mp4'}],ideas:['Compare the upper tier with the boundary','Follow the ball from a spectator’s seat']},
+ {id:'vande',number:'003',title:'Vande Bharat Sleeper',tagline:'Walk from Bengaluru station to a sleeper berth and watch the journey turn to night.',
+ hero:'/vande.jpg',cover:'/vande-cover.jpg',emoji:'🚆',keyword:'VANDE',live:'',doc:'https://docs.google.com/document/d/1tkFKdtfVTpZS0J3fjTRm2i5l9CCwc5qltrJBbn6WCRU/edit',
+ dialogue:['Upper berth or side lower?','Walk through the coach before you decide.'],
+ caption:`I built an overnight train ride you can scroll through. 🚆
+
+Start at KSR Bengaluru, board the Vande Bharat Sleeper and explore an eight-berth bay. Switch between 3 Tier and 2 Tier, then watch the city turn to fields outside your window.
+
+Which berth would you choose? Comment VANDE for the interactive concept and build guide.
+
+#VandeBharat #Bengaluru #ThreeJS #BuiltByAvinash`,
+ dm:'Thanks for commenting VANDE! Here’s the interactive train concept and my guide to building it. Try the side berth at dusk.',
+ opening:'Want to step aboard and see how the journey was built?',
+ replies:['The train tour is in your inbox 🚆','Check your DMs for the build guide.','Sent both links. Which berth did you pick?','Look in Message Requests for the walkthrough.'],
+ masters:[{file:'vande-reel.mp4',role:'Platform to berth',spec:'1080 × 1920 · 24 fps',path:'outputs/vande-reel.mp4'},{file:'journey.mp4',role:'Optional local journey',spec:'3840 × 2160 · HEVC',path:'projects/vande/public/ride/journey.mp4'}],
+ ideas:['Compare a side lower berth with the upper bunk','Watch the view outside change from station to farmland','Reverse the boarding shot through the sliding door']}
 ]
 export const profile='https://instagram.com/builtbyavinash'

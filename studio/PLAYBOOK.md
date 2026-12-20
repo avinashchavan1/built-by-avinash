@@ -89,3 +89,9 @@ Apply [the mandatory release checklist](RELEASE.md) to every design.
 - A browser-only PIN leaves exported files readable. Keep local development on localhost. Deploy the new Launch Kit with `npm run deploy:kit` only. Never publish build-static directly. Keep the public venues separate.
 - Production serves the export through a server function. Keep private/studio-pin.txt and private/session.key local, outside version control, and retain them between deployments. Rotate both together to invalidate existing sessions. The 30-day cookie is the access check. Failed attempts are throttled per function instance, so use stronger identity protection before storing sensitive data.
 - Verify anonymous page, script, image and Next data requests are blocked. Verify authenticated responses against the export and check Lock Studio clears the session. Check the Google Doc separately as an anonymous reader after sharing is authorized. The approved public guide must contain the complete from-scratch master prompt and no private repository references.
+
+## Reuse across projects
+
+- [Camera and material presets](../shared/craft.ts) give starting parameters. Calibrate roughness, scale, height and lens against the new references. Use frameFromSeat when the eye must stay anchored.
+- [Character rigs](../shared/people.ts) load the seven Vande avatars, morph channels, textured skin and clothing. Reuse only the required files from projects/vande/public/people with Rocketbox-LICENSE.txt and register them in rights.json. Use the two-link solver for knees and elbows. The gait, luggage interaction and boarding path remain in Vande.
+- [Project history](history.json) powers the release desk. Each lesson should name the design, describe a specific failure or technique and include a check. Keep a private rendition optional and prove that a fresh checkout runs without it.

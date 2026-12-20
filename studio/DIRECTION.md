@@ -29,3 +29,5 @@ Inspect opening, threshold, closest pass, pause, reverse and final action in des
 When the user asks for a fully modelled scene, keep supplied photos as references only. Build visible depth behind glazing, shape the cushion edges and hardware, and derive reflections from the scene. Verify these details from the nearest moving camera.
 
 Use the generated BUILD-GUIDE.md structure for every new design. Require one master prompt that works from scratch, followed by optional refinements. Keep private paths, links and source setup out of reader-facing material.
+
+Consult studio/history.json for the latest tested lessons. Use shared/craft.ts for material and camera starting points and shared/people.ts for articulated characters. Refer to studio/RELEASE.md for repeatable visual checks, asset review, vertical exports and the release desk. Keep the public build separate from private playback.

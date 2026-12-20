@@ -1,8 +1,6 @@
 import {crossing} from './boundary'
 import {Vector3 as V,MathUtils} from 'three'
-import old from './motion.json'
-import refs from './reference-motion.json'
-const clips={...old,...refs}
+import clips from './motion.json'
 
 // CMU 09_01 and 07_01 are 120 Hz optical captures. The club footage is
 // markerless, resampled at 30 Hz. All tracks are in metres after packing.
@@ -30,40 +28,26 @@ export function tracked(name:'drive'|'cut'|'bowling',relative:number){
  const blend=MathUtils.smoothstep(f,0,10)*(1-MathUtils.smoothstep(f,61,71))
  const read=(i:number)=>joint(name,i,f).multiply(new V(name==="bowling"?-1:1,1,1))
  const pose={blend,chest:read(6).lerp(read(7),.5),grip:read(2).lerp(read(3),.5),left:read(2),right:read(3),elbows:name==='bowling'?[read(4),read(5)]:[read(5),read(4)],knees:name==='bowling'?[read(8),read(9)]:[read(9),read(8)],feet:[read(0),read(1)],head:read(10)}
- // Retimed side views. The bowling wrist gets occluded at the end of
- // the gather. Fade back to the release constraint before that happens.
- if(name==='cut'||!blend)return pose
- const bowling=name==='bowling',clip=bowling?'gather':'offdrive'
- const frame=bowling?187+relative*70:96+relative*104
- const w=bowling?.74*(1-MathUtils.smoothstep(frame,169,180)):.83*(1-MathUtils.smoothstep(frame,111,119))
- const point=(i:number)=>joint(clip,i,frame)
- pose.chest.lerp(point(6).lerp(point(7),.5),w)
- pose.left.lerp(point(2),w);pose.right.lerp(point(3),w)
- pose.grip.lerp(point(2).lerp(point(3),.5),w)
- for(let j=0;j<2;j++){
- pose.feet[j].lerp(point(j),w);pose.elbows[j].lerp(point(j+4),w);pose.knees[j].lerp(point(j+8),w)
- }
  return pose
 }
-// Only the unobstructed section before the umpire passes the bowler.
+// The public edition layers an authored gather on the licensed gait.
+// Keep the club strokes and release timing on the same match clock.
 export function approach(pose:ReturnType<typeof gait>,root:V,t:number){
- const weight=.52*MathUtils.smoothstep(t,0,.25)*(1-MathUtils.smoothstep(t,1.67,2.09))
- if(weight){
- const offset=new V(root.x,root.y,root.z)
- const ref=(i:number)=>joint('gather',i,t*52).add(offset)
- pose.chest.lerp(ref(6).lerp(ref(7),.5),weight)
- for(let i=0;i<2;i++){
- pose.hands[i].lerp(ref(i+2),weight)
- pose.elbows[i].lerp(ref(i+4),weight)
- }
+ const amount=MathUtils.smoothstep(t,0,.25)*(1-MathUtils.smoothstep(t,1.67,2.09))
+ for(let j=0;j<2;j++){
+  const phase=2*Math.PI*t*1.8+j*Math.PI
+  pose.hands[j].y+=amount*(.115+.07*Math.sin(phase))
+  pose.elbows[j].y+=amount*.05
  }
  return pose
 }
 export function keeper(h:number){
- const frame=24+15*h
  const weight=MathUtils.smoothstep(h,-1.52,-.77)*(1-MathUtils.smoothstep(h,.39,.96))
- const point=(i:number)=>joint('keeping',i,frame)
- return {weight,chest:point(6).lerp(point(7),.5),hands:[point(2),point(3)],elbows:[point(4),point(5)],knees:[point(8),point(9)]}
+ const reach=MathUtils.smoothstep(h,-.38,.13)*(1-MathUtils.smoothstep(h,.18,.65))
+ const pair=(x:number,y:number,z:number)=>[-1,1].map(side=>new V(side*x,y,z))
+ return {weight,chest:new V(0,1.05+.14*reach,-.21),
+  hands:pair(.16-.09*reach,.48+.37*reach,-.55-.16*reach),
+  elbows:pair(.34,.78+.19*reach,-.37),knees:pair(.24,.45,-.29)}
 }
 export const runs=[0,1,2,0,1,0]
 export const points=[4,...runs.slice(1)]

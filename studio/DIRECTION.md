@@ -25,3 +25,5 @@ For a follow-up, reproduce the exact failure first. For “make it real”, iden
 ## Check before handing over
 
 Inspect opening, threshold, closest pass, pause, reverse and final action in desktop and portrait Chrome. Check slow frames for clipping, flicker, missing people and sliding contacts. Test new and returning sessions, input interruption and download where relevant. Profile before cutting quality. Share repeated meshes and textures. Keep source rights, assumptions and remaining limitations in the brief. Save a reproducible check for each recurring failure.
+
+Use the generated BUILD-GUIDE.md structure for every new design. Require one master prompt that works from scratch, followed by optional refinements. Keep private paths, links and source setup out of reader-facing material.

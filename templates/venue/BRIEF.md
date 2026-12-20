@@ -21,3 +21,5 @@ Record the first stop, focal point and single entry action. Verify that reload o
 ## Required release
 
 Complete studio/RELEASE.md and run npm run release -- <slug> before marking ready.
+
+Every new guide begins with one standalone master prompt for an empty folder. Replace every placeholder with project-specific instructions before release. Keep optional follow-ups after END PROMPT. The Google Doc and /guide must match. Test Copy Master Prompt in a blank session.

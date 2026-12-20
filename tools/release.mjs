@@ -1,3 +1,4 @@
+import {guideIssues} from './guide.mjs'
 import {build} from 'esbuild'
 import fs from 'node:fs'
 const {outputFiles}=await build({entryPoints:['launch-kit/app/projects.ts'],bundle:true,format:'esm',write:false})
@@ -13,8 +14,7 @@ for(const id of ids){
  if(!fs.existsSync(file)||fs.readFileSync(file,'utf8').length<800)fail('Complete the build guide')
  else {
   const guide=fs.readFileSync(file,'utf8')
-  if(!/## START PROMPT\s+[\s\S]{600,}## END PROMPT/.test(guide))fail('A standalone master prompt is required')
-  if(/github\.com|\bgit\s+clone|\brepo(?:sitory)?\b|\/Users\/|file:\/\//i.test(guide))fail('Remove private source references')
+  guideIssues(guide).forEach(fail)
  }
  for(const [kind,link] of [['site',p.live],['Google Doc',p.doc]]){
   if(!/^https:\/\//.test(link)||link===p.preview||kind==='Google Doc'&&!/^https:\/\/docs.google.com\/document\/d\/[\w-]+/.test(link)){

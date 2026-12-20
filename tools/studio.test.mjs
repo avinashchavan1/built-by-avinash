@@ -1,3 +1,4 @@
+import {guideIssues} from './guide.mjs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -15,6 +16,10 @@ test('create, discover, ask only missing questions and refuse overwrites',t=>{
  assert.equal(created.status,0,created.stderr)
  assert.equal(created.stdout.split('\n- ').length,5)
  assert.match(run('list').stdout,/night-arena Night Arena/)
+ const draft=fs.readFileSync(path.join(dir,'projects/night-arena/BUILD-GUIDE.md'),'utf8')
+ assert.match(draft,/Build Night Arena from scratch/)
+ assert.match(draft,/START PROMPT[\s\S]+END PROMPT[\s\S]+Optional follow-up/)
+ assert.ok(guideIssues(draft).some(e=>e.includes('placeholders')))
  const manifest=path.join(dir,'projects/night-arena/project.json')
  const data=JSON.parse(fs.readFileSync(manifest))
  data.references=['entrance.jpg']
@@ -40,4 +45,12 @@ test('create, discover, ask only missing questions and refuse overwrites',t=>{
  assert.equal(result.status,0,result.stderr)
  }
  assert.ok(fs.existsSync(path.join(dir,'outputs/night-arena/index.html')))
+})
+test('reader guides work independently and reject private setup',()=>{
+ const guide=fs.readFileSync('projects/aurelle/BUILD-GUIDE.md','utf8')
+ assert.deepEqual(guideIssues(guide),[])
+ for(const bad of ['git clone example','https://github.com/example','/Users/example','file:///private','localhost:3000','## START PROMPT','{{unfinished}}']){
+  assert.ok(guideIssues(guide+'\n'+bad).length,bad)
+ }
+ assert.ok(guideIssues(guide.replace('## END PROMPT','')).length)
 })

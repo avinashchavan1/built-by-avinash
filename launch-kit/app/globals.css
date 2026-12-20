@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@source "./";
+:root{color-scheme:dark}
+body{background:#000;color:#fafafa;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.panel{background:#0c0c0e;border:1px solid #27272ae6;border-radius:18px;padding:clamp(16px,1.7vw,24px);min-width:0}
+.well,textarea,input,.seg{background:black;border:1px solid #27272a;border-radius:12px;min-width:0}
+.well{padding:16px;font-size:13px;line-height:1.65}
+.row,.actions,.seg,h2,button,.pill,nav a,.avatar{display:flex;align-items:center;gap:8px}
+.row,.actions{flex-wrap:wrap}
+.row{justify-content:space-between;gap:12px}
+h2,h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#d4d4d8}
+h3,code{font:12px/1.5 var(--font-mono);color:#a1a1aa;letter-spacing:.03em}
+b{color:#6ee7b7;font:13px var(--font-mono)}
+button,.pill{background:#18181b;justify-content:center;padding:0 13px;min-height:39px;color:#e4e4e7;border:1px solid #2b2b2e;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;transition:.16s;white-space:nowrap}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:hover:enabled,.pill:hover,nav a:hover{background:#27272a;color:#fff}
+button svg,.pill svg,h2 svg{width:16px;height:16px;stroke-width:1.65}
+h2 svg{color:#a1a1aa}
+.primary,.seg button[aria-pressed=true]{background:#fafafa;color:#080808;font-weight:600}
+.primary:hover:enabled,.primary:hover{background:#dedee1;color:#111}
+.copied,.copied:hover:enabled{background:#002b20;color:#6ee7b7;border-color:#065f46}
+.seg{gap:2px;padding:4px}
+.seg button,.lock{border:0;background:none;color:#a1a1aa;font-size:12px;min-height:34px;padding:0 11px;border-radius:7px}
+.lock{justify-content:flex-start}
+textarea,input{display:block;margin-top:16px;padding:16px;width:100%;resize:vertical;line-height:1.65}
+textarea[rows="2"]{font-family:var(--font-mono)}
+:focus-visible{outline:2px solid #a1a1aa;outline-offset:2px}
+.hero{background:linear-gradient(transparent 12%,#0002 38%,#080809eb 97%);text-shadow:0 1px 6px #0009}
+.avatar{height:36px;width:36px;background:linear-gradient(140deg,#43372e,#161517);color:#ffdeaf;justify-content:center;border-radius:11px;border:1px solid #534638}
+nav a{padding:10px 12px;color:#a1a1aa;border-radius:11px;gap:11px;white-space:nowrap;border:1px solid transparent}
+nav a[aria-current]{background:#19191b;border-color:#303033;color:white}
+nav small{margin-left:auto;padding:0 6px;border-radius:5px;font-family:var(--font-mono)}
+nav a[aria-current] small{background:#303033}
+.gate{min-height:100dvh;display:grid;place-items:center;background:linear-gradient(#0006,#000c),url(/aurelle.webp) center/cover;padding:20px}
+.gate form{width:min(360px,100%);padding:32px;background:#08080aef;backdrop-filter:blur(18px)}
+.gate input{text-align:center;font-size:22px;letter-spacing:14px;padding-left:30px;margin:24px 0 12px}
+@media(max-width:1023px){nav a{font-size:11px;flex-direction:column;gap:4px;padding:7px 3vw}nav small{display:none}}
+@media(max-width:500px){.seg{width:100%}.seg button{flex:1;padding:0 5px;font-size:11px}.actions{gap:5px}button,.pill{font-size:12px;padding:0 9px}textarea,input{font-size:16px;padding:12px}.well{padding:12px}}
+@media(max-width:500px){.actions button[aria-label="Edit release links"]{padding:0 6px}.actions{gap:4px}.actions .pill,.actions button{padding-inline:7px}}

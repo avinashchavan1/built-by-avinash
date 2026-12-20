@@ -14,3 +14,9 @@ outputs/
 **/private/
 **/raw/
 **/captures/
+
+.next/
+.vercel/
+next-env.d.ts
+launch-kit/build-static/
+launch-kit/out/

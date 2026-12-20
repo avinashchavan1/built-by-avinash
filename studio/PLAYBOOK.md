@@ -79,3 +79,13 @@ If a window looks flat or blank, check every layer between the interior trim and
 - For dual-mode journeys, derive the film from the same geometry as live exploration. Verify the frame count against its pose table, test pause and scroll handoff, and measure actual decoder drops separately from the export frame rate.
 - A smooth Play benchmark can miss a slower scroll path. Test the actual wheel and touch handlers, count distinct full-resolution frames in both directions, and exercise a reversal inside a compressed frame group. Verify that the handoff to interactive geometry preserves framing and that navigation returns to the cached view.
 - Measure both the time between browser animation callbacks and the time between distinct submitted samples. A slow reversal can repeat the same decoded frame across several callbacks. Log decoder misses, sustained sweeps, rapid reversals and the first live frame separately. Browser callbacks can exceed the physical display rate, so report their limits.
+
+## Release
+
+Apply [the mandatory release checklist](RELEASE.md) to every design.
+
+## Launch Kit access and public guides
+
+- A browser-only PIN leaves exported files readable. Keep local development on localhost. Deploy the new Launch Kit with `npm run deploy:kit` only. Never publish build-static directly. Keep the public venues separate.
+- Production serves the export through a server function. Keep private/studio-pin.txt and private/session.key local, outside version control, and retain them between deployments. Rotate both together to invalidate existing sessions. The 30-day cookie is the access check. Failed attempts are throttled per function instance, so use stronger identity protection before storing sensitive data.
+- Verify anonymous page, script, image and Next data requests are blocked. Verify authenticated responses against the export and check Lock Studio clears the session. Check the Google Doc separately as an anonymous reader after sharing is authorized. The approved public guide must contain the complete from-scratch master prompt and no private repository references.

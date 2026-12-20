@@ -17,6 +17,8 @@ function create(){
  const dir=path.join(projects,id)
  fs.mkdirSync(dir)
  fs.cpSync(path.join(root,'templates/venue'),dir,{recursive:true})
+ const guide=path.join(dir,'BUILD-GUIDE.md')
+ fs.writeFileSync(guide,fs.readFileSync(guide,'utf8').replaceAll('{{TITLE}}',()=>title))
  fs.writeFileSync(path.join(dir,'project.json'),JSON.stringify({id,title,status:'starter',venue:'',references:[],layout:'',journey:'',media:''},null,2)+'\n')
  console.log('Created projects/'+id+'. Start with npm run dev -- '+id)
  console.log('Internal design direction: npm run direction -- '+id)

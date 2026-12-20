@@ -59,3 +59,7 @@ For a normal web bundle use an HTTP server. Only projects with a dedicated offli
 - `tools/` contains the project generator, runner and studio tests.
 
 This repository is private. The supplied trailer and poster frames are for private preview. Check permissions before distributing a build or Reel. Preserve scan credits. Put future unapproved media under a project's ignored private/ or raw/ folder. For large collections keep originals in approved storage and track an asset manifest with reproducible derivatives.
+
+## Launch Kit
+
+Run npm --prefix launch-kit ci and npm run kit. Open http://localhost:4321. Follow [the release checklist](studio/RELEASE.md) for every design.

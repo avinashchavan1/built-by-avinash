@@ -12,7 +12,10 @@
     "check": "node tools/studio.mjs check",
     "export": "node tools/studio.mjs export",
     "test:studio": "node --test tools/studio.test.mjs",
-    "direction": "node tools/studio.mjs direction"
+    "direction": "node tools/studio.mjs direction",
+    "solar": "node tools/public-cinema.mjs",
+    "kit": "npm --prefix launch-kit run dev -- -p 4321",
+    "release": "node tools/release.mjs"
   },
   "keywords": [],
   "author": "",

@@ -14,3 +14,7 @@ outputs/
 **/private/
 **/raw/
 **/captures/
+
+.next/
+.vercel/
+next-env.d.ts

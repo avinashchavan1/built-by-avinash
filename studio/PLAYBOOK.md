@@ -61,3 +61,7 @@ Extract a module into shared/ when it has another real consumer. Keep cinema coo
 - Derive the initial camera position, orientation and lens from the same first stop used by the journey. Apply responsive framing and scene visibility before drawing. Do not animate from a temporary pose on mount. With a custom renderer, reveal the interface after its first completed draw. Avoid timer-based splash screens.
 - Let the architecture fill the opening frame. Use one compact entry action. Keep the title in the browser tab and show booking details when visitors need them. Avoid stacked metadata, duplicate scroll prompts and heavy gradients. Preserve scroll, touch, keyboard and direct navigation where supported.
 - Compare the initial pose and projection against timeline zero at landscape and portrait aspect ratios. Check a cold reload and a warm reload in Chrome for a stray frame. Verify entry, return, skip and resize still work.
+
+## Release
+
+Apply [the mandatory release checklist](RELEASE.md) to every design.

@@ -32,3 +32,9 @@ For “Build a restaurant” ask for frontage, dining room, a table detail, tabl
 - Preserve a proven version before a visual experiment. Record the preferred variant and why. Keep personal facts, unrelated downloads and secrets out of this studio.
 - For fixes and follow-ups skip intake. Test the specific issue and adjacent behaviors.
 - Carry reusable fixes into the playbook and applicable starter code and tests in the same change. Run npm run test:studio after template edits. Keep opening frames aligned with the first journey stop and entry controls minimal.
+
+## Mandatory release package
+
+For every design follow studio/RELEASE.md. Never mark complete until npm run release -- <slug> passes and both public destinations are manually checked. Never use a private preview as the live link.
+
+Every reader-facing guide must let a stranger start from scratch. Lead with one complete, copyable master prompt. Never include internal setup instructions, repository names, clone commands or private URLs. Put optional refinement prompts afterwards.

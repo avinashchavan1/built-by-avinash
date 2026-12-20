@@ -8,7 +8,7 @@ export type Project={
 export const PROJECTS:Project[]=[
  {id:'aurelle',number:'001',title:'Aurelle Cinema',tagline:'Walk through a Bengaluru cinema and try all 180 recliners before booking.',
  hero:'/aurelle.webp',cover:'/aurelle-cover.jpg',emoji:'🍿',keyword:'CINEMA',live:'',doc:'https://docs.google.com/document/d/1NVq7evoUCKDBg2lHVix59KLyKFWVWZ3fzZ8-DuPKlx0/edit',
- preview:'https://aurelle-by-avinash.caringhornbill128.chatgpt.site',
+ preview:process.env.NEXT_PUBLIC_STATIC_KIT==='1'?undefined:'https://aurelle-by-avinash.caringhornbill128.chatgpt.site',
  dialogue:['Why are we still guessing from a seat map?','When we could sit there first. 👀'],
  caption:`What if BookMyShow let you try your seat before booking it? 🍿
 

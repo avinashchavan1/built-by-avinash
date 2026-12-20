@@ -1,1 +1,2 @@
-import {redirect} from 'next/navigation';import {PROJECTS} from './projects';export default function Home(){redirect('/project/'+PROJECTS[0].id)}
+import {Kit} from './kit'
+export default function Home(){return <Kit index={0}/>}

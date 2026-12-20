@@ -18,3 +18,5 @@ outputs/
 .next/
 .vercel/
 next-env.d.ts
+launch-kit/build-static/
+launch-kit/out/

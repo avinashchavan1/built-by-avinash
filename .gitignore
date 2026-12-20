@@ -20,3 +20,6 @@ outputs/
 next-env.d.ts
 launch-kit/build-static/
 launch-kit/out/
+
+# Local Next development hints generated on startup
+/launch-kit/AGENTS.md

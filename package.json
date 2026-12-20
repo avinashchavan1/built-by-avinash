@@ -14,7 +14,7 @@
     "test:studio": "node --test tools/studio.test.mjs tools/studio-gate.test.cjs",
     "direction": "node tools/studio.mjs direction",
     "solar": "node tools/public-cinema.mjs",
-    "kit": "npm --prefix launch-kit run dev -- -p 4321",
+    "kit": "npm --prefix launch-kit run dev -- -p 4321 --hostname 127.0.0.1",
     "release": "node tools/release.mjs",
     "deploy:kit": "bash tools/deploy-kit.sh",
     "public": "node tools/public.mjs",

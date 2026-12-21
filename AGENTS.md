@@ -25,6 +25,10 @@ For “Build a concert arena” a useful single reply is
 
 For “Build a restaurant” ask for frontage, dining room, a table detail, table sizes, service flow and menu assets. Skip seat-angle and screen questions. For a museum ask about galleries, exhibit order, room scale, collection images and the intended ending. Do not impose booking on a browsing experience.
 
+## GitHub push preference
+
+Avinash authorizes routine pushes of completed, reviewed studio work to `https://github.com/avinashchavan1/built-by-avinash.git` without another confirmation. Respect any later instruction to keep work local. Verify the remote, review outgoing changes for private files and unrelated edits, run relevant checks, push normally and verify the remote commit. This preference excludes force pushes, history rewrites, other destinations and deployments.
+
 ## Maintaining continuity
 
 - Always use the same root for new projects. Short requests like “make them more realistic” refer to the active project and the named detail only.

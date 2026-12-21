@@ -21,8 +21,15 @@ if(!process.argv.includes('--production')){
 }
 if(fs.existsSync('.env.local'))process.loadEnvFile('.env.local')
 const token=process.env.VERCEL_TOKEN?.trim()
-if(!token)throw Error('Run bash tools/set-vercel-token.sh to configure VERCEL_TOKEN locally')
 async function api(endpoint,body){
+ // Delegate authentication to the CLI when a project token isn't configured.
+ if(!token){
+  const args=['api','/'+endpoint,'--scope','avi-539d','--raw']
+  if(body)args.push('--method','POST','--input','-')
+  const cli=spawnSync('vercel',args,{encoding:'utf8',input:body?JSON.stringify(body):'',timeout:120000,maxBuffer:8*1024*1024})
+  if(cli.status!==0)throw Error('Vercel CLI request failed for '+endpoint+'. Check vercel whoami and team access. '+(cli.error?.message||''))
+  return JSON.parse(cli.stdout)
+ }
  const r=await fetch('https://api.vercel.com/'+endpoint+'?slug=avi-539d',{
   method:body?'POST':'GET',redirect:'error',signal:AbortSignal.timeout(120000),
   headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
@@ -38,6 +45,8 @@ for(const file of fs.readdirSync(dir,{recursive:true})){
  assert.ok(stat.isFile()&&/^(index\.html|assets\/[\w.-]+\.(js|css)|motera-map\.json|people\/[\w.-]+\.(json|webp|txt))$/.test(file),'Unexpected output '+file)
  files.push({file,data:fs.readFileSync(path).toString('base64'),encoding:'base64'})
 }
+const teamProject=await api('v9/projects/builtbyavinash-aurelle')
+assert.equal(teamProject.name,'builtbyavinash-aurelle','Verify the studio team before deploying')
 const deployed=await api('v13/deployments',{name,target:'production',files,projectSettings:{framework:null}})
 for(let i=0;i<90;i++){
  const state=await api('v13/deployments/'+deployed.id)

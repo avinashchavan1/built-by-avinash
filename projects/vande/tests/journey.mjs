@@ -1,13 +1,8 @@
 import assert from 'node:assert/strict'
 import {build} from 'esbuild'
 const bundle=await build({stdin:{contents:"export * from './src/passengers/people';export * from './src/playback/scroll-film';export * from './src/environment/vegetation';export * from './src/materials/upholstery';export * from './src/environment/landscape';export {Scene,MeshBasicMaterial,Box3,Vector3,Matrix4} from 'three';export * from './src/camera/layout';export * from '../../shared/view'",resolveDir:process.cwd()},bundle:true,write:false,format:'esm'})
-const {landscape,Box3,Vector3,Matrix4,nearest,readIndex,vegetation,routes,departure,cushion,Scene,MeshBasicMaterial,boardPosition,boarding,sample,entranceCamera,walkPace,stops,berths,sightlineToPlane}=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].contents).toString('base64'))
-for(const t of [-9,-4,0,5,25])assert.equal(walkPace(t),1.35)
-for(const t of [1.55,2.48,3.65,7,8,9,11,14,19,23,27,31])assert.equal(walkPace(t),1)
-for(let i=-900;i<3100;i++){
- const pace=walkPace(i/100)
- assert.ok(pace>=1&&pace<=1.35&&Math.abs(walkPace((i+1)/100)-pace)<.00875)
-}
+const {landscape,Box3,Vector3,Matrix4,nearest,readIndex,vegetation,routes,departure,cushion,Scene,MeshBasicMaterial,boardPosition,boarding,sample,entranceCamera,journeyRate,stops,berths,sightlineToPlane}=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].contents).toString('base64'))
+assert.equal(journeyRate,1.35)
 assert.equal(berths.length,8)
 assert.deepEqual(berths.slice(0,3),berths.slice(3,6))
 assert.deepEqual(berths.slice(6),["Side lower","Side upper"])

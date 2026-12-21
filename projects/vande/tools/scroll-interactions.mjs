@@ -72,7 +72,7 @@ try{
  await shot('fields')
  await p.click('#play')
  await p.locator('#film').waitFor({state:'visible'})
- await p.waitForFunction(()=>document.querySelector('#film').playbackRate===1)
+ assert.ok(Math.abs(await p.locator('#film').evaluate(v=>v.playbackRate)-1.35)<.001,'Same rate in the countryside')
  await p.click('#play')
  await seek(32)
  await button('Walk to cab')

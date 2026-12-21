@@ -6,14 +6,8 @@ function pose(name:string,x:number,y:number,z:number,heading:number,tilt:number,
  return {name,position,target,heading,tilt,lens}
 }
 export const approach=8
-// Use the same camera coordinates for live movement and the 4K pose table.
-// Fade back to normal before boarding, turning into the bay and entering the cab.
-export function walkPace(t:number){
- const station=1-MathUtils.smoothstep(t,.85,1.55)
- const aisle=MathUtils.smoothstep(t,3.65,4.25)*(1-MathUtils.smoothstep(t,5.95,6.65))
- const corridor=MathUtils.smoothstep(t,24,24.75)*(1-MathUtils.smoothstep(t,26.25,27))
- return 1+.35*(station+aisle+corridor)
-}
+// One clock for the entire route, independent of position and travel direction.
+export const journeyRate=1.35
 
 export const stops=[
  pose('KSR Bengaluru',-17.8,1.46,45.39,.5002,.301,66),

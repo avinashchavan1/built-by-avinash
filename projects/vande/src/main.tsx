@@ -1,7 +1,7 @@
 import {headTurn} from './camera/head-turn'
 import {nearest,type ScrollFilm} from './playback/scroll-film'
 import {preloadFilm,type Film} from './playback/film'
-import {end,routeLength,departure,sample,stops,walkPace} from './camera/layout'
+import {end,routeLength,departure,sample,stops,journeyRate} from './camera/layout'
 import {entrance} from './station/entrance'
 import {crowd} from './passengers/people'
 import * as T from 'three'
@@ -335,6 +335,7 @@ function playFilm(source:Film){
  const video=source.video
  cancelAnimationFrame(frame);frame=0;clearTimeout(settle)
  source.seek(t)
+ video.playbackRate=journeyRate
  playing=showingFilm=true;goal=end;velocity=0
  statusUI(false)
  const liveFallback=()=>{
@@ -347,9 +348,6 @@ function playFilm(source:Film){
  function sync(){
   if(!showingFilm)return
   t=source.position()
-  // Avoid reconfiguring the media clock for every fractional camera step.
-  const rate=Math.round(walkPace(t)*100)/100
-  if(Math.abs(video.playbackRate-rate)>.005)video.playbackRate=rate
   if(source.scroll&&!source.scroll.failed)source.scroll.request(nearest(source.scroll.poses,t),1)
   recordedUI()
   filmFrame=requestAnimationFrame(sync)
@@ -379,12 +377,12 @@ function scrollTick(track:ScrollFilm,dt:number){
  const distance=target-cursor,dir=Math.sign(distance)
  // A wheel gesture moves the target. Integrate motion in source-frame
  // coordinates so the original camera easing through the door is preserved.
- const limit=walkPace(t)*(120+72*T.MathUtils.smoothstep(Math.abs(distance),120,510))
+ const limit=120+72*T.MathUtils.smoothstep(Math.abs(distance),120,510)
  // Reverse on the next present. Ramping through zero used to repeat a
  // single sample over several refreshes even with a fully decoded cache.
  const prior=dir*scrollSpeed>0?Math.abs(scrollSpeed):120
- const speed=dir*T.MathUtils.clamp(limit,prior-dt*1600,prior+dt*1600)
- const delta=dir*Math.max(1,Math.abs(speed)*Math.min(dt,.022))
+ const speed=dir*T.MathUtils.clamp(limit,prior-dt*journeyRate*1600,prior+dt*journeyRate*1600)
+ const delta=dir*Math.max(1,Math.abs(speed)*Math.min(dt,.022)*journeyRate)
  const nextCursor=distance===0||dir*delta>=Math.abs(distance)?target:T.MathUtils.clamp(cursor+delta,0,track.poses.length-1)
  const i=Math.round(nextCursor)
  const presented=track.present(i,dir)
@@ -458,12 +456,12 @@ function tick(now:number){
  const rotateOnly=(t===goal||!!centreTime&&turnView.ready)&&stagedPose===t&&!showTwo&&controls.qualityIndex===2&&
   !lampOn&&!blindDown&&lampLevel===0&&blindLevel===0
  // Keep the same maximum movement per frame on a slow device.
- const travelDt=playing?dt:Math.min(dt,.07/Math.max(1.27*walkPace(t),Math.abs(velocity)))
+ const travelDt=Math.min(dt*journeyRate,playing ? .055*journeyRate : .055)
  const steps=Math.max(1,Math.ceil(travelDt*120)),h=travelDt/steps
  for(let k=0;!rotateOnly&&k<steps;k++){
   const delta=goal-t
   const turn=Math.max(1-T.MathUtils.smoothstep(Math.abs(t-2.48),.05,.9),T.MathUtils.smoothstep(t,7.87,8.54)*(1-T.MathUtils.smoothstep(t,9,9.65)))
-  const limit=(playing ? .395 : 1.27)*(1-.31*turn)*walkPace(t)
+  const limit=(playing ? .395 : 1.27)*(1-.31*turn)
   const desired=T.MathUtils.clamp(delta*6,-limit,limit)
   velocity+=(desired-velocity)*(1-Math.exp(-h*(playing?9:18)))
   t=T.MathUtils.clamp(t+velocity*h,origin,end)
@@ -529,7 +527,7 @@ el.onpointermove=e=>{
  const dx=e.clientX-x,dy=e.clientY-y;dragLength+=Math.hypot(dx,dy);x=e.clientX;y=e.clientY
  if(e.pointerType==='touch'&&Math.abs(dy)>Math.abs(dx)){
   const reverse=(goal-t)*dy>0
-  touchForward=dy<0;go((playing||reverse?t:goal)-dy/290)
+  touchForward=dy<0;go((playing||reverse?t:goal)-dy*journeyRate/290)
  }
  else {centreTime=0;lookX=T.MathUtils.clamp(lookX+dx*.004,-.88,.88);lookY=T.MathUtils.clamp(lookY+dy*.004,-.65,.65);animate()}
 }
@@ -547,7 +545,7 @@ function atBoardingDoor(position:number){return position>=1.55&&position<3.65}
 let wheelIdle=0
 window.onwheel=e=>{
  if(!e.deltaY||e.ctrlKey)return
- const delta=T.MathUtils.clamp(e.deltaY*(e.deltaMode?18:1)/540,-.55,.55)
+ const delta=journeyRate*T.MathUtils.clamp(e.deltaY*(e.deltaMode?18:1)/540,-.55,.55)
  const reverse=(goal-t)*delta<0
  go((playing||reverse?t:goal)+delta)
  clearTimeout(wheelIdle)

@@ -103,7 +103,11 @@ for(let i=0;i<90;i++){
  if(['ERROR','CANCELED'].includes(state.readyState))throw Error(state.readyState)
  if(state.readyState==='READY'&&state.alias?.includes(name+'.vercel.app')){
   const page=await fetch(live,{redirect:'error'})
-  assert.equal(await page.text(),fs.readFileSync(dir+'/index.html','utf8'))
+  // The alias may briefly serve the prior build after Vercel reports READY.
+  if(!page.ok||await page.text()!==fs.readFileSync(dir+'/index.html','utf8')){
+   await wait(3000)
+   continue
+  }
   run('tools/review.mjs',id,live)
   const entry='launch-kit/app/projects.ts'
   const src=fs.readFileSync(entry,'utf8')

@@ -1,7 +1,7 @@
 import {headTurn} from './camera/head-turn'
 import {nearest,type ScrollFilm} from './playback/scroll-film'
 import {preloadFilm,type Film} from './playback/film'
-import {end,routeLength,departure,sample,stops} from './camera/layout'
+import {end,routeLength,departure,sample,stops,walkPace} from './camera/layout'
 import {entrance} from './station/entrance'
 import {crowd} from './passengers/people'
 import * as T from 'three'
@@ -347,6 +347,9 @@ function playFilm(source:Film){
  function sync(){
   if(!showingFilm)return
   t=source.position()
+  // Avoid reconfiguring the media clock for every fractional camera step.
+  const rate=Math.round(walkPace(t)*100)/100
+  if(Math.abs(video.playbackRate-rate)>.005)video.playbackRate=rate
   if(source.scroll&&!source.scroll.failed)source.scroll.request(nearest(source.scroll.poses,t),1)
   recordedUI()
   filmFrame=requestAnimationFrame(sync)
@@ -376,7 +379,7 @@ function scrollTick(track:ScrollFilm,dt:number){
  const distance=target-cursor,dir=Math.sign(distance)
  // A wheel gesture moves the target. Integrate motion in source-frame
  // coordinates so the original camera easing through the door is preserved.
- const limit=120+72*T.MathUtils.smoothstep(Math.abs(distance),120,510)
+ const limit=walkPace(t)*(120+72*T.MathUtils.smoothstep(Math.abs(distance),120,510))
  // Reverse on the next present. Ramping through zero used to repeat a
  // single sample over several refreshes even with a fully decoded cache.
  const prior=dir*scrollSpeed>0?Math.abs(scrollSpeed):120
@@ -454,11 +457,13 @@ function tick(now:number){
  // damping. Use a slower turn rate when stepping across the gap and turning.
  const rotateOnly=(t===goal||!!centreTime&&turnView.ready)&&stagedPose===t&&!showTwo&&controls.qualityIndex===2&&
   !lampOn&&!blindDown&&lampLevel===0&&blindLevel===0
- const steps=Math.max(1,Math.ceil(dt*120)),h=dt/steps
+ // Keep the same maximum movement per frame on a slow device.
+ const travelDt=playing?dt:Math.min(dt,.07/Math.max(1.27*walkPace(t),Math.abs(velocity)))
+ const steps=Math.max(1,Math.ceil(travelDt*120)),h=travelDt/steps
  for(let k=0;!rotateOnly&&k<steps;k++){
   const delta=goal-t
   const turn=Math.max(1-T.MathUtils.smoothstep(Math.abs(t-2.48),.05,.9),T.MathUtils.smoothstep(t,7.87,8.54)*(1-T.MathUtils.smoothstep(t,9,9.65)))
-  const limit=(playing ? .395 : 1.27)*(1-.31*turn)
+  const limit=(playing ? .395 : 1.27)*(1-.31*turn)*walkPace(t)
   const desired=T.MathUtils.clamp(delta*6,-limit,limit)
   velocity+=(desired-velocity)*(1-Math.exp(-h*(playing?9:18)))
   t=T.MathUtils.clamp(t+velocity*h,origin,end)

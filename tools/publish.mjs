@@ -1,5 +1,8 @@
 // Explicit production command. No deployment on build, push or page load.
 import fs from 'node:fs'
+import path from 'node:path'
+import os from 'node:os'
+import {createHash} from 'node:crypto'
 import {spawnSync} from 'node:child_process'
 import {setTimeout as wait} from 'node:timers/promises'
 import assert from 'node:assert/strict'
@@ -43,11 +46,58 @@ for(const file of fs.readdirSync(dir,{recursive:true})){
  const path=dir+'/'+file,stat=fs.lstatSync(path)
  if(stat.isDirectory())continue
  assert.ok(stat.isFile()&&/^(index\.html|assets\/[\w.-]+\.(js|css)|motera-map\.json|people\/[\w.-]+\.(json|webp|txt))$/.test(file),'Unexpected output '+file)
- files.push({file,data:fs.readFileSync(path).toString('base64'),encoding:'base64'})
+ files.push(file)
 }
 const teamProject=await api('v9/projects/builtbyavinash-aurelle')
 assert.equal(teamProject.name,'builtbyavinash-aurelle','Verify the studio team before deploying')
-const deployed=await api('v13/deployments',{name,target:'production',files,projectSettings:{framework:null}})
+// The deployment API caps inline request bodies at 10 MB. Transfer assets
+// separately and send only the file manifest, including for a single large JS bundle.
+async function deploy(){
+ if(token){
+  const manifest=[]
+  for(const file of files){
+   const data=fs.readFileSync(path.join(dir,file))
+   const sha=createHash('sha1').update(data).digest('hex')
+   manifest.push({file,sha,size:data.length})
+  }
+  const payload={name,target:'production',files:manifest,projectSettings:{framework:null}}
+  for(let i=0;i<manifest.length;i+=4){
+   await Promise.all(manifest.slice(i,i+4).map(async ({file,sha})=>{
+    const r=await fetch('https://api.vercel.com/v2/files?slug=avi-539d',{
+     method:'POST',redirect:'error',signal:AbortSignal.timeout(120000),
+     headers:{Authorization:'Bearer '+token,'Content-Type':'application/octet-stream','x-vercel-digest':sha},
+     body:fs.readFileSync(path.join(dir,file))
+    })
+    if(!r.ok)throw Error('Vercel upload '+r.status+' for '+file)
+   }))
+  }
+  return api('v13/deployments',payload)
+ }
+ const project=await api('v9/projects/'+name)
+ assert.equal(project.name,name)
+ assert.ok(project.accountId&&project.accountId===teamProject.accountId&&project.id)
+ // Isolate the CLI from the studio repository and its environment files.
+ const stage=fs.mkdtempSync(path.join(os.tmpdir(),'venue-'))
+ try{
+  for(const file of files){
+   const dest=path.join(stage,file)
+   fs.mkdirSync(path.dirname(dest),{recursive:true})
+   fs.copyFileSync(path.join(dir,file),dest)
+  }
+  const cli=spawnSync('vercel',['deploy','--yes','--prod','--scope','avi-539d'],{
+   cwd:stage,env:{...process.env,VERCEL_ORG_ID:project.accountId,VERCEL_PROJECT_ID:project.id},
+   encoding:'utf8',stdio:['ignore','pipe','inherit'],timeout:300000
+  })
+  if(cli.status!==0)throw Error('Deployment failed for '+name)
+  const output=cli.stdout.trim()
+  // Agent mode returns JSON, while interactive CLI versions print a URL.
+  const host=new URL(output.startsWith('{')?JSON.parse(output).deployment.url:output).hostname
+  assert.ok(host.endsWith('.vercel.app'))
+  return api('v13/deployments/'+host)
+ }finally{fs.rmSync(stage,{recursive:true,force:true})}
+}
+const deployed=await deploy()
+assert.equal(deployed.name,name)
 for(let i=0;i<90;i++){
  const state=await api('v13/deployments/'+deployed.id)
  if(['ERROR','CANCELED'].includes(state.readyState))throw Error(state.readyState)

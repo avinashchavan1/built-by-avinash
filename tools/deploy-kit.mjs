@@ -39,22 +39,26 @@ const url='https://'+name+'.vercel.app'
 const project=await request('v9/projects/'+name)
 assert.equal(project.name,name)
 assert(project.targets.production.alias.includes(name+'.vercel.app'))
-fs.mkdirSync('private',{recursive:true,mode:0o700})
+const privateDir=process.env.STUDIO_PRIVATE||'private'
+const reuse=process.argv.includes('--reuse-access')
+if(!reuse)fs.mkdirSync(privateDir,{recursive:true,mode:0o700})
 function secret(file,generate){
- const dest='private/'+file
+ const dest=path.join(privateDir,file)
  if(!fs.existsSync(dest))fs.writeFileSync(dest,generate()+'\n',{mode:0o600,flag:'wx'})
  return fs.readFileSync(dest,'utf8').trim()
 }
-if(!fs.existsSync('private/studio-pin.txt')||!fs.existsSync('private/session.key')){
+if(!fs.existsSync(path.join(privateDir,'studio-pin.txt'))||(!reuse&&!fs.existsSync(path.join(privateDir,'session.key')))){
+ if(reuse)throw Error('Existing studio credentials required')
  const existing=await request('v10/projects/'+name+'/env')
  if(existing.envs.some(e=>['KIT_PIN','KIT_SECRET'].includes(e.key)))throw Error('Recover the studio credentials before deploying')
 }
 const pin=secret('studio-pin.txt',()=>String(randomInt(10000)).padStart(4,'0'))
-const key=secret('session.key',()=>randomBytes(32).toString('hex'))
-assert(/^\d{4}$/.test(pin)&&key.length===64)
+const key=reuse?null:secret('session.key',()=>randomBytes(32).toString('hex'))
+assert(/^\d{4}$/.test(pin)&&(reuse||key.length===64))
 const post=(action)=>fetch(url+'/api/gate',{method:'POST',headers:{Origin:url,'Content-Type':'application/json'},body:JSON.stringify({action,pin:action==='unlock'?pin:undefined}),redirect:'error'})
 async function verify(){
- const paths=['/','/designs/','/project/aurelle/','/project/aurelle/guide/','/'+files.find(f=>f.file.endsWith('.js')).file,'/'+files.find(f=>f.file.endsWith('.webp')).file,'/project/aurelle/index.txt']
+ const pages=files.filter(f=>/^project\/[a-z0-9-]+\/(guide\/)?index\.html$/.test(f.file))
+ const paths=['/','/designs/','/releases/',...pages.map(f=>'/'+f.file.slice(0,-'index.html'.length)),'/'+files.find(f=>f.file.endsWith('.js')).file,'/'+files.find(f=>f.file.endsWith('.webp')).file,'/project/aurelle/index.txt']
  await Promise.all(paths.map(async p=>{
   const r=await fetch(url+p)
   assert.equal(r.status,401,p+' signed out '+r.status)
@@ -74,7 +78,11 @@ async function verify(){
  console.log('Verified protected routes, signed-in assets and logout on',url)
 }
 if(process.argv.includes('--verify')){await verify();process.exit(0)}
-await request('v10/projects/'+name+'/env?upsert=true',Object.entries({KIT_PIN:pin,KIT_SECRET:key}).map(([key,value])=>({key,value,type:'sensitive',target:['production']})))
+if(reuse){
+ // A content-only release must not replace the deployed PIN or session secret.
+ const login=await post('unlock')
+ assert.equal(login.status,204,'Check the current studio PIN before deploying')
+}else await request('v10/projects/'+name+'/env?upsert=true',Object.entries({KIT_PIN:pin,KIT_SECRET:key}).map(([key,value])=>({key,value,type:'sensitive',target:['production']})))
 const packed=gzipSync(JSON.stringify(Object.fromEntries(files.map(f=>[f.file,f.data])))).toString('base64')
 const code=fs.readFileSync('tools/studio-gate.cjs','utf8')+
  "\nmodule.exports=createGate(JSON.parse(require('node:zlib').gunzipSync(Buffer.from('"+packed+"','base64')).toString()),process.env)"

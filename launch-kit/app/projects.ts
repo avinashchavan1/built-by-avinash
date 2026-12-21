@@ -24,7 +24,7 @@ Comment CINEMA and I’ll DM you the site and my step-by-step build guide.
  dm:'Hey! 🍿 Thanks for commenting CINEMA. Here’s Aurelle and my complete build guide. Try comparing a front corner seat with the middle of row F. Headphones on, lights down!',
  replies:['Check your DMs for Aurelle 🍿','Look in Message Requests if you missed it 🎬','Which row would you pick? Check your inbox!','Your cinema walkthrough and guide are in the chat ✨'],
  opening:'Want to try the cinema and see how I built it? Tap below for both links. 🍿',
- masters:[{file:'trailer.mp4',role:'Solar Drift · original projection',spec:'1144 × 480 · 18 s · 4.7 MiB',path:'projects/aurelle/solar/trailer.mp4'},{file:'Aurelle-Reel.mp4',role:'Private cut · original trailer',spec:'720 × 1280 · 22 s · 15.7 MiB',path:'../outputs/Aurelle-Reel.mp4'}],
+ masters:[{file:'trailer.mp4',role:'Solar Drift · original projection',spec:'1144 × 480 · 18 s · 4.7 MiB',path:'projects/aurelle/solar/trailer.mp4'},{file:'Aurelle-Reel.mp4',role:'Private cut · original trailer',spec:'720 × 1280 · 22 s · 15.7 MiB',path:'outputs/Aurelle-Reel.mp4'}],
  ideas:['F9 vs A1 with the same film frame','Show how the projector colours the walls','From a flat seat map to a seated view']},
  {id:'motera',number:'002',title:'Motera Stadium',tagline:'From the Ahmedabad skyline to your seat at the boundary.',
  hero:'/motera.jpg',cover:'/motera-cover.jpg',emoji:'🏏',keyword:'MOTERA',live:'',doc:'https://docs.google.com/document/d/1vU6AsfnXkYFbGgTiAF6cDsZLX-kKWtKZQJ5EWDM9GeA/edit',
@@ -34,20 +34,20 @@ Comment CINEMA and I’ll DM you the site and my step-by-step build guide.
  replies:['Check your inbox 🏏','Your stadium tour is in Message Requests!','See you at the boundary. Check your DMs!','The tour and guide are in your inbox.'],
  opening:'Ready to pick a stand? Tap below for the Motera walkthrough and build guide.',
  masters:[{file:'motera-reel.mp4',role:'Stadium walkthrough',spec:'1080 × 1920 · 24 fps',path:'outputs/motera-reel.mp4'}],ideas:['Compare the upper tier with the boundary','Follow the ball from a spectator’s seat']},
- {id:'vande',number:'003',title:'Vande Bharat Sleeper',tagline:'Walk from Bengaluru station to a sleeper berth and watch the journey turn to night.',
+ {id:'vande',number:'003',title:'Vande Bharat Sleeper',tagline:'Travel from Bangalore to Mumbai aboard a Vande Bharat Sleeper concept.',
  hero:'/vande.jpg',cover:'/vande-cover.jpg',emoji:'🚆',keyword:'VANDE',live:'',doc:'https://docs.google.com/document/d/1tkFKdtfVTpZS0J3fjTRm2i5l9CCwc5qltrJBbn6WCRU/edit',
  dialogue:['Upper berth or side lower?','Walk through the coach before you decide.'],
  caption:`I built an overnight train ride you can scroll through. 🚆
 
-Start at KSR Bengaluru, board the Vande Bharat Sleeper and explore an eight-berth bay. Switch between 3 Tier and 2 Tier, then watch the city turn to fields outside your window.
+Walk from KSR Bengaluru to Platform 5 and board the Vande Bharat Sleeper. Compare the 3 Tier and 2 Tier bays, watch dusk settle over the fields, then visit the driving cab after arrival in Mumbai.
 
 Which berth would you choose? Comment VANDE for the interactive concept and build guide.
 
-#VandeBharat #Bengaluru #ThreeJS #BuiltByAvinash`,
+#VandeBharat #Bengaluru #Mumbai #ThreeJS #BuiltByAvinash`,
  dm:'Thanks for commenting VANDE! Here’s the interactive train concept and my guide to building it. Try the side berth at dusk.',
  opening:'Want to step aboard and see how the journey was built?',
  replies:['The train tour is in your inbox 🚆','Check your DMs for the build guide.','Sent both links. Which berth did you pick?','Look in Message Requests for the walkthrough.'],
- masters:[{file:'vande-reel.mp4',role:'Platform to berth',spec:'1080 × 1920 · 24 fps',path:'outputs/vande-reel.mp4'},{file:'journey.mp4',role:'Optional local journey',spec:'3840 × 2160 · HEVC',path:'projects/vande/public/ride/journey.mp4'}],
+ masters:[{file:'vande-reel.mp4',role:'Bangalore to Mumbai',spec:'1080 × 1920 · 24 fps',path:'outputs/vande-reel.mp4'},{file:'journey.mp4',role:'Optional local journey',spec:'3840 × 2160 · 120 fps · HEVC',path:'projects/vande/public/ride/journey.mp4'}],
  ideas:['Compare a side lower berth with the upper bunk','Watch the view outside change from station to farmland','Reverse the boarding shot through the sliding door']}
 ]
 export const profile='https://instagram.com/builtbyavinash'

@@ -20,7 +20,7 @@ The generated city.png texture depicts an imagined aerial neighbourhood inspired
 
 ## Verification
 
-Run npm run export -- motera from the root, then node journey-check.mjs and node motion-check.mjs from projects/motera. These check manual flight, reverse scroll, desktop and portrait seat selection, checkout and ticket download. The previous build and controls are preserved locally in outputs/before-journey.
+Run npm run export -- motera from the root, then node tests/journey-check.mjs and node tests/motion-check.mjs from projects/motera. These check manual flight, reverse scroll, desktop and portrait seat selection, checkout and ticket download. The previous build and controls are preserved locally in outputs/before-journey.
 
 ## Team India practice replay
 
@@ -34,7 +34,7 @@ render.ts caches the static stadium colour and depth for stationary views. The m
 
 The camera samples a smoothed path with continuous heading and focal length. glide.ts varies travel speed with distance, turn rate and proximity to the entrance and practice delivery. Wheel and swipe input share momentum with a limited buffer so a fling settles locally. Home and End still request the full trip. Reduced motion skips interpolation. Detailed chairs load in cells around the camera, with folded shells for distant rows.
 
-The route tests sample every quarter scroll pixel against the tunnel, suite and tier dimensions and check separation near the bowler and striker. They also simulate forward and reverse input at 24, 60 and 120 Hz and a delayed frame. These checks use geometric envelopes and do not guarantee clearance from every animated mesh. Run motion-check.mjs and journey-check.mjs with local Chrome after exporting to check the animated and reduced-motion workflows.
+The route tests sample every quarter scroll pixel against the tunnel, suite and tier dimensions and check separation near the bowler and striker. They also simulate forward and reverse input at 24, 60 and 120 Hz and a delayed frame. These checks use geometric envelopes and do not guarantee clearance from every animated mesh. Run tests/motion-check.mjs and tests/journey-check.mjs with local Chrome after exporting to check the animated and reduced-motion workflows.
 
 ## Exterior, seating and player detail
 
@@ -123,7 +123,7 @@ The default opening now glides through 35.5 degrees from a low oblique angle to 
 
 - The [Infinite scan by Lee Perry-Smith / Infinite-Realities](https://github.com/keijiro/InfiniteScan/tree/master/Assets/InfiniteScan) is used under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The previous 1024 map remains for the officials. The players use a native 2048 square face crop from the 4096 lambertian texture. Nearest surface interpolation transfers scan coordinates and partial depth to the five existing Rocketbox rigs, with reduced weight around the eyes and lips. The shader extracts detail across mip levels. Tapered strand geometry responds to jaw motion. Iris pigmentation follows the existing gaze morphs. The source scan is shared, so the five original identities still repeat.
 - training.json is an adaptation of [PCAPH vs CERN CC – 20140911 – Bowling training 1](https://commons.wikimedia.org/wiki/File:PCAPH_vs_CERN_CC_-_20140911_-_Bowling_training_1.webm) by Clément Bucco-Lechat, supported by Wikimedia CH. The adapted scores are [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Face Landmarker tracked the foreground observer in two windows starting at 0.55 and 2.7 seconds, sampled at 24 fps. 27 and 29 usable frames respectively. Same channel order and units as performance.json. Only the preparation and reaction use these cricket samples. The release and contact still blend the previous performance with authored rig controls.
-- Red leather is the default. Options cycles through pink and white. Tracking draws a thin, tapered 61 ms trajectory. The ball retains a 72 mm diameter with tracking on or off. No trajectory or collision data changes. Test with node ball-check.mjs after export.
+- Red leather is the default. Options cycles through pink and white. Tracking draws a thin, tapered 61 ms trajectory. The ball retains a 72 mm diameter with tracking on or off. No trajectory or collision data changes. Test with node tests/ball-check.mjs after export.
 - Previous build and geometry preserved in outputs/pre-cricket. Development captures in outputs/motera-preview.
 
 ## Follow ball
@@ -134,7 +134,7 @@ The first cover drive now scores four. The simulation uses a 72 m rope and a 2.8
 
 The player revisions include procedural finger curl and a forearm-based ball grip, contoured shirts, higher-resolution kit panels, curved cap peaks, local face shading and moisture highlights. The same five heads and captured performance sources remain. Hand contact, fielding and garment deformation are approximations. Earlier sources and export are saved in outputs/pre-follow.
 
-Run npm run test -- motera for frame-by-frame projection, timing and position checks. After exporting, run node follow-check.mjs to test the offline camera, score, portrait layout and return to the map in Chrome.
+Run npm run test -- motera for frame-by-frame projection, timing and position checks. After exporting, run node tests/follow-check.mjs to test the offline camera, score, portrait layout and return to the map in Chrome.
 
 ## Individual player surfaces
 
@@ -166,20 +166,24 @@ Source conversions are under raw/roster. read.py extracts geometry, render.py wi
 
 The clay strip and outfield share a single surface and depth value. Mipmapped grain replaces per-pixel grass noise. Individual 3D blades taper away between 3 and 12 metres. Field shading stays static for a given time of day so cached field redraws no longer shift cloud patterns. The ball uses the original 36 mm radius everywhere with no emissive boost. Distant views can lose the ball at subpixel sizes. Use the existing Zoom or Follow ball view for detail. Previous version in outputs/pre-pitch-fix.
 
-Check node raw/pitch.mjs after on the development server. Compare the centre strip at 90 metres from square with a 5 mm camera movement, plus the low end-on and pitch-level views. Run ball-check.mjs and follow-check.mjs after exporting.
+Check node raw/pitch.mjs after on the development server. Compare the centre strip at 90 metres from square with a 5 mm camera movement, plus the low end-on and pitch-level views. Run tests/ball-check.mjs and tests/follow-check.mjs after exporting.
 
 ## Follow the ball from a seat
 
 Select a physical chair and use Follow ball in the seat header. The lens eases from the current view to a telephoto view over 1.45 seconds, then follows the delivery, stroke and return without translating the camera. It follows the bowler between deliveries. It uses the existing broadcast slow motion, preserves playback time and respects pause and reduced motion. Stop following restores the prior view. Manual panning, zooming, comparison or leaving the seat also turns it off. The separate #follow entry point still uses the moving broadcast camera.
 
-At this focal length a player or wicket may block the line of sight. No geometry is hidden, and neither the ball nor the player's position is altered. npm run test -- motera checks positions and projected ball framing for every section at desktop and phone aspect ratios. node seat-lens-check.mjs exercises the exported version. The prior variant is in outputs/pre-seat-lens.
+At this focal length a player or wicket may block the line of sight. No geometry is hidden, and neither the ball nor the player's position is altered. npm run test -- motera checks positions and projected ball framing for every section at desktop and phone aspect ratios. node tests/seat-lens-check.mjs exercises the exported version. The prior variant is in outputs/pre-seat-lens.
 
 ## Hospitality suite
 
-At scroll position 1190 the visitor looks over the backs of four two-seat sofas. The design is interpretive. In sofa.ts the upholstery grid swells between edges and compresses along crossed seams. A seeded leather map, piping, arm pads, teal cushions, recessed feet and soft contact shadows share geometry across the aisle. test.mjs checks ground contact and camera clearance. After export, run `node journey-check.mjs` from this folder and compare frames 1190 and 1220. The earlier single chairs remain in the local outputs/pre-sofa backup.
+At scroll position 1190 the visitor looks over the backs of four two-seat sofas. The design is interpretive. In sofa.ts the upholstery grid swells between edges and compresses along crossed seams. A seeded leather map, piping, arm pads, teal cushions, recessed feet and soft contact shadows share geometry across the aisle. test.mjs checks ground contact and camera clearance. After export, run `node tests/journey-check.mjs` from this folder and compare frames 1190 and 1220. The earlier single chairs remain in the local outputs/pre-sofa backup.
 
 The repository holds browser runtime assets and derived animation data for the local prototype. Raw captures, source photographs, offline bake inputs and older geometry stay local. Review the source restrictions above before distribution.
 
 ## Public edition
 
 The published approach and keeper poses are authored on top of the credited gait and club strokes. The three supplementary video tracks are excluded. Earlier local sessions with private inputs may replay the experiment via Vite mode private-replay. Removing a file from the current Git tree does not remove earlier revisions.
+
+## App structure
+
+[Source folders, build and browser tests](docs/README.md)

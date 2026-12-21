@@ -19,7 +19,24 @@ try{
   await page.setViewportSize({width,height:850})
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Check overflow '+width)
  }
- for(const id of ['motera','vande','aurelle']){
+ const projects=fs.readdirSync('launch-kit/build-static/project',{withFileTypes:true})
+  .filter(entry=>entry.isDirectory()).map(entry=>entry.name)
+ assert.ok(projects.length>0,'No project pages exported')
+ for(const id of projects){
+  await page.goto(url+'project/'+id+'/')
+  await page.getByRole('heading',{level:1}).first().waitFor()
+  const doc=page.getByRole('link',{name:'Google Doc',exact:true})
+  assert.match(await doc.getAttribute('href'),/^https:\/\/docs\.google\.com\/document\/d\//)
+  for(const width of [1400,390]){
+   await page.setViewportSize({width,height:850})
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),id+' overflow '+width)
+  }
+  const cover=page.locator('img[alt$=" reel cover"]')
+  await cover.evaluate(img=>img.decode())
+  assert.deepEqual(await cover.evaluate(img=>[img.naturalWidth,img.naturalHeight]),[1080,1920])
+  const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Save to Photos'}).click()])
+  assert.deepEqual(fs.readFileSync(await download.path()),fs.readFileSync('launch-kit/public/'+id+'-cover.jpg'))
+  console.log('Verified project and cover download',id)
   const guide=fs.readFileSync('projects/'+id+'/BUILD-GUIDE.md','utf8')
   await page.goto(url+'project/'+id+'/guide/')
   await page.getByText('Copy Master Prompt').click()

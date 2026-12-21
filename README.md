@@ -40,6 +40,20 @@ npm run dev -- night-arena
 
 This creates a runnable React and Three.js gallery with three camera stops. Edit the new project's `project.json` and `BRIEF.md`. The folder name is its permanent identifier. Discovery uses the manifests, so there is no manual registry to update. Slugs cannot contain paths or overwrite an existing folder.
 
+Each design is an independent app under `projects/<slug>/`. It has its own HTML entry, source, tests, assets, manifest and build output. The studio supplies the dependency installation, command runner and reusable libraries.
+
+| App path | Responsibility |
+| --- | --- |
+| `src/main.tsx` and `src/core/` | Mount the app and connect state to the scene |
+| `src/camera/` | Camera stops, travel and capture |
+| `src/environment/` | Starter scene and geometry |
+| `src/ui/` | Controls and styles |
+| `tests/` and `test.mjs` | Project checks and their studio entry point |
+| `docs/` | App structure and commands for this design |
+| `public/` and `tools/` | Runtime files and local production scripts |
+
+Add feature folders for each design as it grows. Keep the brief, guide, rights records and shot list at the app root. See the existing app maps for [Aurelle](projects/aurelle/docs/README.md), [Motera](projects/motera/docs/README.md) and [Vande](projects/vande/docs/README.md).
+
 | Command | Outcome |
 | --- | --- |
 | `npm run list` | Discover projects and status |

@@ -14,6 +14,9 @@ try{
  await p.evaluate(()=>{
   const el=document.querySelector('#scroll-film'),slider=document.querySelector('input')
   window.rows=[]
+  for(const type of ['wheel','pointerdown','keydown','input'])window.addEventListener(type,e=>{
+   if(type!=='wheel'||Math.abs(e.deltaY)!==450)console.log('input',type,e.target.tagName,e.key||e.deltaY||'',slider.value)
+  },true)
   function monitor(now){
    window.rows.push([now, +el.dataset.sample,+slider.value,el.hidden,performance.now(),+(el.dataset.misses||0)])
    requestAnimationFrame(monitor)
@@ -37,6 +40,8 @@ try{
   const times=unique.slice(1).map((a,i)=>[a[0]-unique[i][0],a[2]]).sort((a,b)=>a[0]-b[0])
   const duration=unique.at(-1)[0]-unique[0][0]
   console.log(sign,'samples',unique.length,'fps',(unique.length-1)*1000/duration,'rAF',(visible.length-1)*1000/duration,'p95',times[Math.floor(.95*times.length)],'peaks',times.slice(-5),'hidden',rows.filter(r=>r[3]&&r[2]>.001).length)
+  const unexpected=unique.findIndex((r,i)=>i&&sign*(r[1]-unique[i-1][1])<0)
+  if(unexpected>=0)console.log('Direction change',unique.slice(unexpected-2,unexpected+3))
   assert.ok(unique.every((r,i)=>!i||sign*(r[1]-unique[i-1][1])>0))
  }
 }finally{await b.close()}

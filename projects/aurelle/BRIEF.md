@@ -19,3 +19,7 @@ Run the studio test and build commands. For visual changes also inspect the foye
 ## Arrival
 
 Open directly on the concessions lounge. Canvas creation and the first tour frame use the same responsive flight at zero. Keep the single compact Enter cinema action, scroll navigation and seat shortcut. Keep film and show metadata off the lobby overlay. Check reloads for a flash of the doors.
+
+## App structure
+
+[Source folders, build and browser tests](docs/README.md)

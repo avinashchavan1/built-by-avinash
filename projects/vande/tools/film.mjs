@@ -32,6 +32,7 @@ try{
   }
   movie.requestVideoFrameCallback(observe)
  })
+ await page.click('#options')
  await page.click('#play')
  await page.waitForFunction(()=>document.querySelector('video').currentTime>.7)
  assert.equal((await state()).movie[4],true)

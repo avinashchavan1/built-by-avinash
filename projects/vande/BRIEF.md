@@ -36,7 +36,7 @@ Two travellers follow the B1 entrance curve in people.ts. The first pulls a roll
 
 Source: user-supplied vande_bharat_sleeper_reference_pack.zip, Vande_Bharat_Sleeper folder, references 01–07. No supplied document used as operating instructions. The earlier model is saved under backups/pre-photo.
 
-01 and 02 establish the covered front, paired roof horns, black lower lip, windscreen and lamp fairings. Display reads Dharwad as in 01. 03 and 04 show a different open coupler configuration. The scene uses the closed cover throughout. 03, 05 and 07 guide the roof, slanted bronze paint breaks, orange bands, window dividers, plug glazing and gangway. 04 and 06 are also local texture sources for the script and badge via UV coordinates. Keep source images private and review rights before any public release. Detailed references remain in the supplied archive.
+01 and 02 establish the covered front, paired roof horns, black lower lip, windscreen and lamp fairings. The original photo destination is superseded by the requested Bangalore–Mumbai route. 03 and 04 show a different open coupler configuration. The scene uses the closed cover throughout. 03, 05 and 07 guide the roof, slanted bronze paint breaks, orange bands, window dividers, plug glazing and gangway. 04 and 06 are also local texture sources for the script and badge via UV coordinates. Keep source images private and review rights before any public release. Detailed references remain in the supplied archive.
 
 Crew entry now precedes the B1 boarding location. The first orange passenger door uses the glazed style in 07 so the established entry path remains operational. Door centres, underframe and cab dimensions remain estimates. The station and the shortened consist remain illustrative. Camera stops 0–1 moved outward for cab clearance. Passenger timing, interior stops, reverse travel and side window visibility are regression checks.
 
@@ -161,3 +161,36 @@ Run tools/pacing.mjs against a local build in foreground Chrome for rapid wheel 
 ## Browser edition
 
 The distributed site uses interactive WebGL throughout. Local playback can additionally use the optional 4K master. Keep that film, its frame table, reference stills and backups outside source control. The packed Rocketbox rigs and maps carry the included MIT notice.
+
+## Stationary head turns
+
+The local 4K build prepares six 4608-pixel square directions from the same WebGL scene after the standard camera stops between the boarding approach and the return corridor. Each direction has nine antialiased tiles. All six use the same eye position. A shader selects the view ray for each output pixel during a head turn. The platform reflection uses a wider field of view at the doorway. Scrolling from a turned view recentres over 165 ms before moving the eye.
+
+Keep direct rendering for camera translation, changing cabin settings, alternate tiers, capture in progress, touch-first devices, incompatible GPUs and the public live-only edition. A prepared turn requires the optional local movie and a compatible desktop. This adds roughly 486 MiB of colour surfaces plus a reusable multisampled tile and mirror. It creates no external image assets. The preserved implementation is under backups/pre-turn. Use tools/turn-check.mjs to compare identical camera angles at the door, aisle, berth and countryside against a direct redraw.
+
+## Driver desk and moving landscape
+
+The visual audit covered the station entry, train side, aisle, side berth, moving window and driving end. The largest problems were repeated text panels, controls without housings, a featureless worktop, trees intersecting the platform, uniform crop strips, sparse grass, simple hills and poor contact with the ground.
+
+The supplied 04 cab image shows the exterior. The TrainSet Engineers overview listed in project.json informed the categories of instruments. Gauge arrangement, idle readings, labels, proportions, lights, screen graphics, sightline and colours are illustrative. The controls remain visual models. No railway operation is simulated.
+
+The desk uses separate sculpted mounts, rims, screws, dials, handles, selector switches, covers, three generated screen layouts and granular surface finishes. The final camera stays farther back to include the controls and line ahead. The world uses mesh ridges, seeded branches and folded leaves, grasses with seed heads, ballast, overhead equipment, utility runs, signals and additional building fixtures. A ground-space contact map is calculated from the actual tree and building locations. There are no photographic backdrops. No new external assets were distributed.
+
+Use tools/detail-audit.mjs with a local master-mode server at localhost port 4195 and pass a filename prefix and pose numbers. The pre-change scene and film are preserved in backups/pre-detail. After recreating the 4K master, tools/detail-review.mjs extracts seven matched frame pairs into a standalone review file. Keep that file outside the site. The local master remains excluded from publication.
+
+
+## Bangalore to Mumbai
+
+The requested illustrative route starts at KSR Bengaluru on Platform 5 and ends in Mumbai. The lead and intermediate coach boards identify Bangalore → Mumbai. The nose gives the destination. The departure board, door-side badge, raised Sleeper lettering, journey labels, arrival station nameboards and cab readout follow the same route. The arrival uses the shared station geometry and switches the nameboards out of view, including when reversing. No particular Mumbai terminal or timetable is assumed.
+
+The right-of-way boundary wall and planting formerly cut through the hall near world Z 18.4. Reserve the station footprint when emitting scenery. The regression test checks the actual transformed instance bounds against a six-metre-wide pedestrian passage. Run tools/station-check.mjs against the local 4K build to exercise forward and reverse movement, route signs, the arrival and the portrait entrance. Previous source and master files are in backups/pre-mumbai.
+
+## Template sync
+
+Start outside KSR Bengaluru with one Enter action. Keep Play, sound, quality and the berth shortcut in Options. Once underway, Play sits beside the chapter action. Escape closes Options first, then returns to the start. Preserve the original journey coordinates when applying starter updates so the local 4K film and live scene stay aligned.
+
+Review the opening and interior at 1080 × 630 and 390 × 844. Run tools/entry-check.mjs against the local preview for keyboard, touch and reload coverage. Check the B1 sliding door and live aisle during fast reversals. Use shots.json for the Platform 5 cover and the reel through to the driving desk. The public build uses live 3D and the local build includes the film. Public hosting remains pending.
+
+## App structure
+
+[Source folders, build and browser tests](docs/README.md)

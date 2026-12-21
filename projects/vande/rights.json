@@ -2,8 +2,8 @@
   "lettering.json": {
     "status": "approved",
     "terms": "Rendered station signage, outlines only",
-    "credit": "Bengaluru station study · tools/lettering.py",
-    "sha256": "b63b4386ca584a6f8a56790a5be3e887930f16f0dd61ac18069819193d1e5649"
+    "credit": "Bengaluru and Mumbai station studies · tools/lettering.py",
+    "sha256": "f0df5117f0f24b4b0d6aaf2b67fe4931a952624531ad30733b476d883f36b2b6"
   },
   "public/people/Female_Adult_04.json": {
     "status": "approved",

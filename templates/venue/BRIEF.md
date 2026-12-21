@@ -27,3 +27,5 @@ Every new guide begins with one standalone master prompt for an empty folder. Re
 ## Studio checks
 
 Record the two approved viewpoints, nearest moving detail, return path and slowest segment. Update shots.json to match the live camera path. Add each runtime asset and its source, terms and content hash to rights.json after review. Keep restricted material local. See studio/RELEASE.md for the commands.
+
+[App structure and commands](docs/README.md)

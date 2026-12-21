@@ -45,6 +45,12 @@ Check loading, reverse scroll, skip, resize, touch, keyboard, reduced motion and
 
 When requested, export a clean vertical 9:16 film. Aurelle's rhythm is a 3-second introduction, a threshold reveal, a sweep across the destination, a selected viewpoint and a short keepsake ending. Capture the render surface without controls. Keep audio opt-in. Check the saved file's frame size, duration, first shot, closest pass, last shot and credits. A preview button alone does not prove the export succeeded.
 
+## Independent apps
+
+When an entry file grows to include geometry, camera travel, controls and playback, changes to one feature can break another. Keep the entry small and put each feature under the app’s own src directory. Add domain folders as needed. Avoid importing from sibling projects. Promote reusable code into shared only when its interface is independent of the design.
+
+Keep test.mjs as the studio entry for tests/ and document the app in docs/README.md. Preserve root manifests and reviewed asset paths. Check each app separately and compare both viewport baselines after a move. Run npm run test:studio to verify that a second generated design leaves the first intact.
+
 ## Code map for reuse
 
 - `shared/view.ts` calculates horizontal distance, off-axis angle and angular span. Inputs are metres, outputs are metres and degrees.
@@ -52,7 +58,7 @@ When requested, export a clean vertical 9:16 film. Aurelle's rhythm is a 3-secon
 - `room.ts`, `foyer.ts`, `art.ts`, `upholstery.ts`, `guests.ts` and `popcorn.ts` demonstrate instancing, texture generation and detail modelling.
 - `projection.ts`, `beam.ts` and `audio.ts` demonstrate synchronized media, bounded haze and spatial stereo cues.
 - `layout.ts`, `Comparison.tsx`, `ticket.tsx` and `director.ts` demonstrate selection, map comparison, local passes and recording.
-- `test.mjs` demonstrates sampled paths, seat raycasts, sightlines, ticket data and geometry checks. Update the assertions for each new venue's actual dimensions.
+- Aurelle's `tests/journey.mjs` demonstrates sampled paths, seat raycasts, sightlines, ticket data and geometry checks. Update the assertions for each new venue's actual dimensions.
 
 Extract a module into shared/ when it has another real consumer. Keep cinema coordinates, availability, pricing, branding, personal files and guest-specific credits project-local.
 

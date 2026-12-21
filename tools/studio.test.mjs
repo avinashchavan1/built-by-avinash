@@ -16,6 +16,13 @@ test('create, discover, ask only missing questions and refuse overwrites',t=>{
  assert.equal(created.status,0,created.stderr)
  assert.equal(created.stdout.split('\n- ').length,5)
  assert.match(run('list').stdout,/night-arena Night Arena/)
+ const app=path.join(dir,'projects/night-arena')
+ for(const file of ['src/main.tsx','src/core/App.tsx','src/camera/layout.ts','src/camera/JourneyCamera.tsx','src/environment/Gallery.tsx','src/ui/Controls.tsx','src/ui/style.css','tests/journey.mjs','test.mjs','docs/README.md','public','tools']){
+  assert.ok(fs.existsSync(path.join(app,file)),file)
+ }
+ assert.match(fs.readFileSync(path.join(app,'docs/README.md'),'utf8'),/npm run check -- night-arena/)
+ assert.match(fs.readFileSync(path.join(app,'index.html'),'utf8'),/src="\/src\/main.tsx"/)
+ assert.deepEqual(audit(app),{})
  const draft=fs.readFileSync(path.join(dir,'projects/night-arena/BUILD-GUIDE.md'),'utf8')
  assert.match(draft,/Build Night Arena from scratch/)
  assert.match(draft,/START PROMPT[\s\S]+END PROMPT[\s\S]+Optional follow-up/)
@@ -45,6 +52,14 @@ test('create, discover, ask only missing questions and refuse overwrites',t=>{
  assert.equal(result.status,0,result.stdout+result.stderr)
  }
  assert.ok(fs.existsSync(path.join(dir,'outputs/night-arena/index.html')))
+ // A second design gets its own files and leaves existing edits alone.
+ const camera=path.join(app,'src/camera/layout.ts')
+ fs.appendFileSync(camera,'\n// custom stop\n')
+ assert.equal(run('new','second-room').status,0)
+ assert.match(fs.readFileSync(camera,'utf8'),/custom stop/)
+ assert.doesNotMatch(fs.readFileSync(path.join(dir,'projects/second-room/src/camera/layout.ts'),'utf8'),/custom stop/)
+ assert.equal(run('new','night-arena').status,1)
+ assert.match(fs.readFileSync(camera,'utf8'),/custom stop/)
 })
 test('reader guides work independently and reject private setup',()=>{
  const guide=fs.readFileSync('projects/aurelle/BUILD-GUIDE.md','utf8')

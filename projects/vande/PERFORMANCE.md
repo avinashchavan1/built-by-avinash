@@ -2,7 +2,59 @@
 
 Visible Chrome 159 on an Apple M1 Pro with a 16-core GPU, 32 GB of memory and the built-in 3456 × 2234 display. The browser viewport was 1440 × 900 CSS pixels. The production build ran from a local static server. Timings describe this device and run. A 120 FPS target allows about 8.33 ms per frame.
 
-## Full-resolution pacing pass
+## Bangalore to Mumbai
+
+The route correction produced 12,436 HEVC frames at 3840 × 2160 and 120 FPS. The file is 618,285,014 bytes. The three-dimensional clearance check covered 42,389 generated scenery instances. In the packaged Chrome test the concourse traversed source indices 1532 to 2200 and back without a direction error. The door-side sign, Mumbai arrival label and portrait hall were visually checked. Reversal, Play handoff, boarding, look, tier switching, lighting, cab and portrait touch passed. Run tools/station-check.mjs with the local URL and --headed to reproduce the entrance check. The timing results below are from prior builds.
+
+## Driver desk and landscape revision
+
+The rebuilt HEVC master contains 12,436 frames at 3840 × 2160, 120 FPS, 103.633 seconds and 618,510,505 bytes. The original and revised pose tables match. The review viewer loaded all seven pairs at full source size on desktop and passed a mobile width check. The comparison frames are independent of the scene.
+
+A foreground Chrome run reached the console and returned to the station with no decoder misses. The full-resolution source and 3840 × 2400 WebGL buffer stayed selected. Loading on the local server took 8.05 seconds.
+
+| Motion | Distinct submissions | Updates/s | p95 | Largest submission gap | Largest callback gap |
+|---|---:|---:|---:|---:|---:|
+| Forward | 7,880 | 120.04 | 9.2 ms | 11.6 ms | 19.2 ms |
+| Reverse | 7,883 | 120.05 | 9.2 ms | 16.7 ms | 19.7 ms |
+
+The first full-route attempt encountered two long holds of 1.47 and 6.55 seconds and failed the direction assertion, even though callbacks continued and the decoder reported zero misses. The rerun logged input and completed both directions. The original cause is unconfirmed. This is not a guarantee of a locked display rate.
+
+The separate short stress test recorded a first forward gap of 25.5 ms and a worst reverse interval of 9.3 ms. Prepared head-turn draws averaged 120.2, 120.0 and 120.1 per second at the door, aisle and side berth respectively. These numbers do not describe arbitrary live camera motion. The hardware and measurement limitations below still apply. The interaction test passed the Play handoff, reverse, boarding, camera look, tier change, lamp, blind, route to cab and portrait touch.
+
+## Earlier stationary head turns and return to scrolling
+
+The local 4K build retains the 3840 × 2160 source and 3840 × 2400 WebGL buffer. Startup took 7.72 seconds in this full-route run. The complete foreground wheel test reached the console and returned to the forecourt. Both legs recorded zero decoder misses and no intervening live frames.
+
+| Direction | Distinct submissions | Changes per second | p95 gap | Peak gap | Peak callback gap |
+|---|---:|---:|---:|---:|---:|
+| Forward | 7,888 | 120.2 | 9.2 ms | 9.5 ms | 18.7 ms |
+| Reverse | 7,882 | 120.1 | 9.2 ms | 16.7 ms | 12.8 ms |
+
+The changes and gaps above use animation timestamps for different source indices. Callback gaps use the actual time between script callbacks. The reverse peak was a repeated frame near the console. These are browser measurements. They cannot establish a physical 120 Hz lock. Fast swipes intentionally skip intermediate source samples.
+
+### Measured interaction windows
+
+The first production stress run used ten 450-pixel wheel events per burst, alternating direction. Neither reverse burst exceeded 9.4 ms between changed samples. One initial forward gap reached 18.3 ms. Each drag started 1.4 seconds after a seek to allow capture. The following values use browser animation timestamps. Return includes the recentering and the first part of the next scroll.
+
+| Location | Drag callbacks/s | Peak drag gap | Into drag | Back to scroll | Peak during return |
+|---|---:|---:|---:|---:|---:|
+| Boarding | 115.8 | 25.1 ms | 8.3 ms | 8.3 ms | 9.4 ms |
+| Aisle | 120.0 | 9.4 ms | 9.0 ms | 9.2 ms | 9.4 ms |
+| Berth | 120.2 | 9.4 ms | 8.3 ms | 8.3 ms | 9.3 ms |
+
+The boarding drag had a 40.1 ms wall-clock callback gap. There is no guarantee that every frame arrives within 8.33 ms.
+
+A separate run instrumented actual WebGL fullscreen draws during the prepared turn. Boarding logged 48 draws at 120.0/s, aisle 48 at 119.9/s and berth 49 at 119.9/s. All three returns peaked at 9.4 ms. The very short samples cover one mouse drag and release each.
+
+### Quality and limits
+
+The local build prepares a directional view from the real scene at an unchanged eye position. It uses six 4608 × 4608 faces, four-sample antialiasing and a wider boarding reflection. This uses about 486 MiB of additional colour storage plus temporary targets. A turn holds the eye fixed while recentering for 165 ms. The direct renderer remains available while preparation is incomplete, for motion, changed lighting, alternate tiers, touch-first devices and unsupported configurations. Performance on these paths can still be substantially slower.
+
+The four test views took 0.80–1.31 seconds from seek to prepared state. A direct redraw at the same angle differed slightly due to sampling, reflection projection and view-dependent effects. Across the four CSS-resolution screenshot pairs the mean maximum RGB channel difference ranged from 0.51 to 2.17 levels out of 255. Fewer than 0.67% of pixels in each pair differed by more than 30 levels. These checks cover boarding, aisle, berth and daytime countryside. They do not establish pixel identity at every angle.
+
+The production interaction test passed reversal, Play handoff, boarding, head turns, berth choice, lighting, blind, console and portrait touch. Reproduce with tools/turn-check.mjs and tools/pacing.mjs in separate foreground Chrome sessions.
+
+## Previous full-resolution pacing pass
 
 The complete foreground wheel run loaded in 7.74 seconds locally. It submitted 3840 × 2160 frames and retained a 3840 × 2400 live drawing buffer. No automatic quality reduction was enabled. The benchmark traversed the complete route in both directions with zero recorded cache misses during the sweeps.
 

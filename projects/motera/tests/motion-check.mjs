@@ -1,0 +1,38 @@
+import {chromium} from 'playwright-core'
+import {tmpdir} from 'node:os'
+import assert from 'node:assert/strict'
+const b=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+try{
+ const p=await b.newPage({viewport:{width:1090,height:680}})
+ const errors=[];p.on('pageerror',e=>{if(!errors.length)console.log(e.stack?.slice(0,420));errors.push(e.message)})
+ p.on('console',e=>{if(e.type()==='error')console.log(e.text().slice(0,180))})
+ await p.goto(new URL('../../../outputs/Motera.html',import.meta.url).href)
+ const click=name=>p.getByRole('button',{name,exact:true}).click({timeout:20000})
+ const snap=async name=>{await p.screenshot({path:tmpdir()+'/motion-'+name+'.jpg'});console.log(name)}
+ await p.waitForTimeout(2300)
+ assert.ok(await p.getByText('Scroll or swipe to explore').isVisible())
+ await snap('start')
+ await p.mouse.wheel(0,110)
+ await p.waitForTimeout(2400)
+ await p.goto(new URL('../../../outputs/Motera.html#match',import.meta.url).href)
+ await p.reload()
+ await p.mouse.wheel(0,36)
+ await p.waitForTimeout(4700)
+ await snap('bat')
+ await p.mouse.wheel(0,-36)
+ await p.waitForTimeout(1700)
+ await p.keyboard.press('End')
+ await p.getByText('Select a stand').waitFor({timeout:120000})
+ await click('Block G')
+ await p.locator('[data-seat="3-0"]').click()
+ await p.getByText(/Checkout ·/).waitFor()
+ await snap('seat')
+ await click('Back to stand')
+ await click('All stands')
+ await p.getByText('Select a stand').waitFor()
+ await snap('map')
+ await p.mouse.wheel(0,-370)
+ await p.waitForTimeout(2100)
+ await snap('back')
+ assert.equal(errors.length,0)
+}finally{await b.close()}

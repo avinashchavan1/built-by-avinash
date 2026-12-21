@@ -33,6 +33,7 @@ try{
   }
   requestAnimationFrame(sample)
  })
+ await page.click('#options')
  await page.locator('#play').press('Enter')
  for(let stop=1;stop<=40;stop++){
   await page.waitForFunction(goal=>Number(document.querySelector('input').value)>=goal,stop,{timeout:60000})

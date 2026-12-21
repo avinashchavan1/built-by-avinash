@@ -37,7 +37,7 @@ for(const id of ids){
   try{
    const response=await fetch(link,{signal:AbortSignal.timeout(15000)})
    if(!response.ok||new URL(response.url).hostname==='accounts.google.com')fail(kind+' unavailable without login')
-   else if(kind==='Google Doc'&&['motera','vande'].includes(id)){
+   else if(kind==='Google Doc'){
     const src=link.split('/edit')[0]+'/export?format=txt'
     const text=await fetch(src,{signal:AbortSignal.timeout(20000)})
     const clean=t=>t.replace(/^#+ /gm,'').replace(/\s+/g,' ').trim()

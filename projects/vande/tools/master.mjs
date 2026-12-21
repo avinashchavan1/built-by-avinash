@@ -22,7 +22,7 @@ try{
  page.on('console',msg=>{if(msg.type()!=='warning')console.log(msg.text().slice(0,400))})
  page.on('pageerror',e=>console.log(e.message))
  await page.exposeFunction('appendChunk',s=>writeSync(fd,Buffer.from(s,'base64')))
- await page.goto('http://127.0.0.1:4195/')
+ await page.goto(process.argv[3]||'http://127.0.0.1:4195/')
  await page.waitForSelector('canvas[data-ready]',{timeout:90000})
  await page.evaluate(async({fps,poses})=>{
   const c=document.querySelector('canvas')

@@ -19,8 +19,10 @@ try {
  const at=async v=>page.waitForFunction(v=>+document.querySelector('input').value===v,v,{timeout:65000})
  const button=text=>page.getByText(text,{exact:true}).click()
  await capture('facade')
+ await page.click('#options')
  await button('Sound off');await button('Mute')
  for(const mode of ['4K','Auto','Eco'])await button(mode)
+ await page.keyboard.press('Escape')
  await page.evaluate(()=>{
   const slider=document.querySelector('input')
   window.route=[]

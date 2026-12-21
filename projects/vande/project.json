@@ -1,8 +1,8 @@
 {
   "id": "vande",
   "title": "Vande Bharat Sleeper",
-  "status": "Full-resolution scroll pacing and live 3D handoff preview",
-  "venue": "AC 3 Tier",
+  "status": "Bangalore to Mumbai · Platform 5 and 4K route preview",
+  "venue": "KSR Bengaluru · Platform 5 · Bangalore to Mumbai Vande Bharat Sleeper concept",
   "layout": "AC 3 Tier bay with optional AC 2 Tier comparison",
   "references": [
     "User reference pack / Bangalore_Station / 03 facade and 04 fountain",
@@ -12,8 +12,9 @@
     "https://www.bemlindia.in/wp-content/uploads/2024/09/01092024.pdf",
     "https://www.team-bhp.com/news/i-took-indias-new-vande-bharat-sleeper-review-all-3-classes",
     "https://www.hindustantimes.com/photos/news/new-vande-bharat-sleeper-coach-unveiled-today-set-for-rollout-in-3-months-see-pics-101725181552550.html",
-    "https://st.indiarailinfo.com/kjfdsuiemjvcya23/0/8/2/7/5937827/0/img202206172133403637328.jpg"
+    "https://st.indiarailinfo.com/kjfdsuiemjvcya23/0/8/2/7/5937827/0/img202206172133403637328.jpg",
+    "https://www.youtube.com/watch?v=5iiGWcL47rs"
   ],
-  "journey": "KSR Bengaluru forecourt, fountain, hall, Platform 5 broadside, nose, boarding, aisle, bay and side berth, departure, city, fields, dusk, night, morning, arrival, return passage and driving cab",
-  "media": "Modelled station, fountain, fish, signs, rail yard and rolling stock. Procedural surface maps, extruded typography, procedural broadleaf trees, palms and grass, modelled fields and buildings, seven adapted Microsoft Rocketbox character meshes with baked vertex occlusion and higher resolution clothing and skin UV maps (MIT, public/people/Rocketbox-LICENSE.txt). Reference photographs excluded from live scene. The 4K film is rendered from the interactive scene. Forward and reverse scrolling reuse the preloaded master and its pose table. Interactive changes use live WebGL. Facial motion uses weights from the same Rocketbox source rigs."
+  "journey": "Bangalore (KSR Bengaluru) forecourt, fountain, hall, Platform 5 broadside, nose, boarding, aisle, bay and side berth, departure, city, fields, dusk, night, morning, Mumbai arrival, return passage and driving cab",
+  "media": "Modelled station, fountain, fish, signs, rail yard and rolling stock. Procedural surface maps, extruded typography, procedural broadleaf trees, palms and grass, modelled fields and buildings, seven adapted Microsoft Rocketbox character meshes with baked vertex occlusion and higher resolution clothing and skin UV maps (MIT, public/people/Rocketbox-LICENSE.txt). Reference photographs excluded from live scene. The 4K film is rendered from the interactive scene. Forward and reverse scrolling reuse the preloaded master and its pose table. Interactive changes use live WebGL. Facial motion uses weights from the same Rocketbox source rigs. The cab instruments are a visual study. Generated dial scales, legends and screens use the same scene as the animated route."
 }

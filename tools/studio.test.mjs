@@ -29,6 +29,12 @@ test('create, discover, ask only missing questions and refuse overwrites',t=>{
  assert.ok(guideIssues(draft).some(e=>e.includes('placeholders')))
  const manifest=path.join(dir,'projects/night-arena/project.json')
  const data=JSON.parse(fs.readFileSync(manifest))
+ assert.equal(data.guideVersion,2)
+ const filled=draft.replace(/\{\{([^}]+)\}\}/g,(_,hint)=>hint+' '+hint+' '+hint)
+ assert.deepEqual(guideIssues(filled,data),[])
+ assert.ok(guideIssues(filled.replace('## 04','## 03'),data).some(e=>e.includes('04')))
+ assert.ok(guideIssues(filled.replace(/## 08[^\n]*[\s\S]*?## 09/,'## 08 • Controls\nScroll.\n## 09'),data).some(e=>e.includes('08')))
+ assert.ok(guideIssues(filled.split('## Optional')[0],data).some(e=>e.includes('troubleshooting')))
  data.references=['entrance.jpg']
  fs.writeFileSync(manifest,JSON.stringify(data))
  assert.notEqual(run('new','night-arena').status,0)
@@ -63,7 +69,9 @@ test('create, discover, ask only missing questions and refuse overwrites',t=>{
 })
 test('reader guides work independently and reject private setup',()=>{
  const guide=fs.readFileSync('projects/aurelle/BUILD-GUIDE.md','utf8')
- assert.deepEqual(guideIssues(guide),[])
+ const existing=JSON.parse(fs.readFileSync('projects/aurelle/project.json','utf8'))
+ assert.deepEqual(guideIssues(guide,existing),[])
+ assert.ok(guideIssues(guide,{guideVersion:2}).length)
  for(const bad of ['git clone example','https://github.com/example','/Users/example','file:///private','localhost:3000','## START PROMPT','{{unfinished}}']){
   assert.ok(guideIssues(guide+'\n'+bad).length,bad)
  }

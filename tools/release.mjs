@@ -28,7 +28,7 @@ for(const id of ids){
  if(!fs.existsSync(file)||fs.readFileSync(file,'utf8').length<800)fail('Complete the build guide')
  else {
   const guide=fs.readFileSync(file,'utf8')
-  guideIssues(guide).forEach(fail)
+  guideIssues(guide,JSON.parse(fs.readFileSync('projects/'+id+'/project.json','utf8'))).forEach(fail)
  }
  for(const [kind,link] of [['site',p.live],['Google Doc',p.doc]]){
   if(!/^https:\/\//.test(link)||link===p.preview||kind==='Google Doc'&&!/^https:\/\/docs.google.com\/document\/d\/[\w-]+/.test(link)){

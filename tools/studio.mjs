@@ -22,7 +22,7 @@ function create(){
  fs.writeFileSync(docs,fs.readFileSync(docs,'utf8').replaceAll('{{SLUG}}',id))
  const guide=path.join(dir,'BUILD-GUIDE.md')
  fs.writeFileSync(guide,fs.readFileSync(guide,'utf8').replaceAll('{{TITLE}}',()=>title))
- fs.writeFileSync(path.join(dir,'project.json'),JSON.stringify({id,title,status:'starter',venue:'',references:[],layout:'',journey:'',media:''},null,2)+'\n')
+ fs.writeFileSync(path.join(dir,'project.json'),JSON.stringify({id,title,guideVersion:2,status:'starter',venue:'',references:[],layout:'',journey:'',media:''},null,2)+'\n')
  console.log('Created projects/'+id+'. Start with npm run dev -- '+id)
  console.log('Internal design direction: npm run direction -- '+id)
  intake(id)

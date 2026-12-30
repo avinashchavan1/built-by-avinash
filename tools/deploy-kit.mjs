@@ -21,6 +21,41 @@ for(const file of ['index.html','project/aurelle/index.html','project/aurelle/gu
 }
 console.log('Checked',files.length,'static files for',name)
 if(process.argv.includes('--check'))process.exit(0)
+import {execFileSync} from 'node:child_process'
+import {tmpdir} from 'node:os'
+const url='https://'+name+'.vercel.app'
+const packed=gzipSync(JSON.stringify(Object.fromEntries(files.map(f=>[f.file,f.data])))).toString('base64')
+import {build} from 'esbuild'
+const gate=await build({entryPoints:['tools/studio-gate.cjs'],bundle:true,platform:'node',format:'cjs',target:'node22',write:false})
+const code=gate.outputFiles[0].text+
+ "\nmodule.exports=module.exports(JSON.parse(require('node:zlib').gunzipSync(Buffer.from('"+packed+"','base64')).toString()),process.env)"
+const config={rewrites:[{source:'/(.*)',destination:'/api/gate?asset=$1'}]}
+
+if(process.argv.includes('--cli')){
+ assert(process.argv.includes('--reuse-access'),'CLI releases require existing access settings')
+ const stage=fs.mkdtempSync(path.join(tmpdir(),'studio-gate-'))
+ const cli=(...args)=>execFileSync('vercel',[...args,'--scope','avi-539d'],{cwd:stage,stdio:'inherit'})
+ try{
+  cli('link','--yes','--project',name)
+  const linked=JSON.parse(fs.readFileSync(path.join(stage,'.vercel/project.json'),'utf8'))
+  assert.equal(linked.projectName,name)
+  assert.equal(linked.projectId,'prj_JyuoqhLRCcynfEkabrYKFqHLbYDG')
+  assert.equal((await fetch(url+'/designs/')).status,401,'Check existing studio gate')
+  fs.mkdirSync(path.join(stage,'api'))
+  fs.writeFileSync(path.join(stage,'api/gate.js'),code)
+  fs.writeFileSync(path.join(stage,'vercel.json'),JSON.stringify(config))
+  cli('deploy','--prod','--yes')
+  for(const route of ['/ideas/','/designs/','/project/flight/','/project/flight/guide/','/flight.jpg','/flight-cover.jpg']){
+   const r=await fetch(url+route)
+   assert.equal(r.status,401,route)
+   if(route.endsWith('/'))assert((await r.text()).includes('Unlock Studio'),route)
+  }
+  const privateCheck=await fetch(url+'/api/gate',{method:'POST',headers:{Origin:url,'Content-Type':'application/json'},body:JSON.stringify({action:'shortlist'})})
+  assert.equal(privateCheck.status,401)
+  console.log('Gate verified. Check the signed-in Designs page and project before handoff.')
+ }finally{fs.rmSync(stage,{recursive:true,force:true})}
+ process.exit(0)
+}
 const token=process.env.VERCEL_TOKEN?.trim()
 if(!token)throw Error('A Vercel token is required.')
 async function request(endpoint,body){
@@ -35,7 +70,6 @@ async function request(endpoint,body){
 import {randomInt,randomBytes} from 'node:crypto'
 import {gzipSync} from 'node:zlib'
 import assert from 'node:assert/strict'
-const url='https://'+name+'.vercel.app'
 const project=await request('v9/projects/'+name)
 assert.equal(project.name,name)
 assert(project.targets.production.alias.includes(name+'.vercel.app'))
@@ -83,10 +117,6 @@ if(reuse){
  const login=await post('unlock')
  assert.equal(login.status,204,'Check the current studio PIN before deploying')
 }else await request('v10/projects/'+name+'/env?upsert=true',Object.entries({KIT_PIN:pin,KIT_SECRET:key}).map(([key,value])=>({key,value,type:'sensitive',target:['production']})))
-const packed=gzipSync(JSON.stringify(Object.fromEntries(files.map(f=>[f.file,f.data])))).toString('base64')
-const code=fs.readFileSync('tools/studio-gate.cjs','utf8')+
- "\nmodule.exports=createGate(JSON.parse(require('node:zlib').gunzipSync(Buffer.from('"+packed+"','base64')).toString()),process.env)"
-const config={rewrites:[{source:'/(.*)',destination:'/api/gate?asset=$1'}]}
 const deploy=await request('v13/deployments',{name,target:'production',files:[{file:'api/gate.js',data:code},{file:'vercel.json',data:JSON.stringify(config)}],projectSettings:{framework:null}})
 console.log('Deployment',deploy.id)
 for(let i=0;i<90;i++){

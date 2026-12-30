@@ -1,0 +1,176 @@
+{
+  "Assets/sky.png": {
+    "status": "approved",
+    "terms": "Original generated texture for the authorized public Avinash Airlines web experience",
+    "credit": "OpenAI ImageGen",
+    "sha256": "b9d5bbae6475d5492ca344ba8c718a83e48e739c259dd96052960736215d693f"
+  },
+  "public/surfaces/walnut-color.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "74688a5f9253e0d50c9f3f136d683ca20a3497b9b35a760877255ce70728222e"
+  },
+  "public/surfaces/walnut-rough.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "23103bdb252ea8e018b446dda23ba773eec0001aa0cb7ada3ce530a67f6b0ade"
+  },
+  "public/surfaces/walnut-normal.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "c523ce7f8f19c64c295308949b02112e6bfbb1a1c2c18dcee1407f37117d2ae1"
+  },
+  "public/surfaces/stone-color.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "380b95c03911e90669f82d0b87a2f8819038e1de4c0dded6c7de1633d245e8bf"
+  },
+  "public/surfaces/stone-rough.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "2adc7138581e8e6c1f07fd855eae3732c54c6233875737d4976587d9a2e28dfb"
+  },
+  "public/surfaces/stone-normal.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "9187bcf0fb3897a038415c82a7aae8e703416cf24f8fd1332da74f42e3c09b2c"
+  },
+  "public/surfaces/cement-color.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "52769cb032561383f8910d67ead205d62e134460e5854b39346224b836e8bde3"
+  },
+  "public/surfaces/cement-rough.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "660ade5a469499f3326ef11f8dda76ef32584a395914b7d3dc449e306fa087d1"
+  },
+  "public/surfaces/cement-normal.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "376c1021c7f53b83c8e9d4022b6877019ad968302505d1e677b539b73871093d"
+  },
+  "public/surfaces/satin-color.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "44d6407b0dac5fdecab0fa27d95395d0d9c625eb2bcfc6f2a2988b57e42737a5"
+  },
+  "public/surfaces/satin-rough.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "4b38a84d1135c22e0743d80766a83d1291fa9b959fc37292dbfc8e1cff23bb53"
+  },
+  "public/surfaces/satin-normal.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "462e57f60786b8473395b9484d2630e55c445fc19dcc8d672e7d735329de6467"
+  },
+  "public/surfaces/enamel-color.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "7cad1e633a2a62415f446d85ead7467f2e834a81616de923e4b7d4e3022a4b98"
+  },
+  "public/surfaces/enamel-rough.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "91ad223c136fd081293e88643181344e476beb654a9823259ab8145f367e47cb"
+  },
+  "public/surfaces/enamel-normal.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "ea4c73e7dfdf11f197de994852439b83911930751f8a1d5269e7ecb026504578"
+  },
+  "public/surfaces/hide-color.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "95bb79d724164a948cd0cdfd73aae1c74f90c2ff2df010da4c8011764385d92e"
+  },
+  "public/surfaces/hide-rough.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "cdab9a32ddd83bd8eb6173a0d1fb29a70a83cf6eb4d049708c8074faaf535b64"
+  },
+  "public/surfaces/hide-normal.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "83e6e705b536e74bda7460680f7ac546cc4e86ed9b514fe6f305700fbb5985eb"
+  },
+  "public/surfaces/linen-color.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "15831898844cfdcbd0219e4c96ab14e338511eec797978bc3484bd0687be404d"
+  },
+  "public/surfaces/linen-rough.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "35f71a2854be36f829b5a0e6e27b975d7bbb94dac644e6003be8b1b4476ebd1b"
+  },
+  "public/surfaces/linen-normal.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "b114252fa7a4e45dcd7af156fa467a376afe7fdd269d4e6ced2aeb00582e4fea"
+  },
+  "public/surfaces/velvet-color.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "fa2b22d7fcd08a4c2ddb0a2ce06b5e66ce9394a00bc2744f3786681eeea5b7b6"
+  },
+  "public/surfaces/velvet-rough.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "6116e144c6a99ae64c62e5dfdbd9f5a00408585e2bf54ade9f01c3167964940c"
+  },
+  "public/surfaces/velvet-normal.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "362866dedadcb34b76f53ebd4a4fac4fe78a6bf9b0db8f19cd95d56bf1b49d1f"
+  },
+  "public/surfaces/carpet-color.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "3750154c2a410a6dd213ac7d548091d7a4379f3f720094dc279d03d0dbe03a91"
+  },
+  "public/surfaces/carpet-rough.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "156669c9847f5fa91fbf051c901058bfcab20a749d26fb277c8826832b2788af"
+  },
+  "public/surfaces/carpet-normal.png": {
+    "status": "approved",
+    "terms": "Original procedural map from generate-finishes.py for the authorized public Avinash Airlines web experience",
+    "credit": "Avinash Airlines procedural materials",
+    "sha256": "6c12fbb49c015e05137ae00fb0464b2dc29b4f4e1cad5b3bd9b5482b14a6eff7"
+  },
+  "Assets/crew.png": {
+    "status": "approved",
+    "terms": "Original generated texture for the authorized public Avinash Airlines web experience",
+    "credit": "OpenAI ImageGen",
+    "sha256": "be59e70a941bcf67d5e6229ef3eddbab30d5118a03c15f1396c6ba2ed7246146"
+  }
+}

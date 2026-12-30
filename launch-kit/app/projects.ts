@@ -48,6 +48,74 @@ Which berth would you choose? Comment VANDE for the interactive concept and buil
  opening:'Want to step aboard and see how the journey was built?',
  replies:['The train tour is in your inbox 🚆','Check your DMs for the build guide.','Sent both links. Which berth did you pick?','Look in Message Requests for the walkthrough.'],
  masters:[{file:'vande-reel.mp4',role:'Bangalore to Mumbai',spec:'1080 × 1920 · 24 fps',path:'outputs/vande-reel.mp4'},{file:'journey.mp4',role:'Optional local journey',spec:'3840 × 2160 · 120 fps · HEVC',path:'projects/vande/public/ride/journey.mp4'}],
- ideas:['Compare a side lower berth with the upper bunk','Watch the view outside change from station to farmland','Reverse the boarding shot through the sliding door']}
+ ideas:['Compare a side lower berth with the upper bunk','Watch the view outside change from station to farmland','Reverse the boarding shot through the sliding door']},
+  {
+    "id": "flight",
+    "number": "004",
+    "title": "Avinash Airlines First Class",
+    "tagline": "From the Bengaluru lounge to London Heathrow, through the window of suite 1A.",
+    "hero": "/flight.jpg",
+    "cover": "/flight-cover.jpg",
+    "emoji": "🔥",
+    "keyword": "FLIGHT",
+    "live": "https://builtbyavinash-flight.vercel.app",
+    "doc": "https://docs.google.com/document/d/1tyZeXK9Nxxe8AxaTFz72rgfM_PkA047anTeGa5UWOq8/edit",
+    "dialogue": [
+      "A : You can’t fly first class by scrolling.",
+      "B : Take seat 1A."
+    ],
+    "caption": "What if your boarding pass to London was a scroll away? ✈️\n\nStart in the Bengaluru lounge. Scan your pass at Gate 01, cross the glass bridge and settle into 1A. Stay up for a drink at the sky bar or sleep through the night. Either way, wake up in time to spot the London Eye.\n\nWhich part would you replay? Comment 🔥 for the flight experience and step-by-step build guide.\n\n#FirstClass #Bengaluru #London #Aviation #WindowSeat #WebDesign #BuiltByAvinash",
+    "dm": "Thanks for commenting 🔥 Here’s your boarding pass for Avinash Airlines and the complete build guide. Give the 3D lounge a few seconds to load, then scroll from Bengaluru to Heathrow.",
+    "opening": "Want to fly from Bengaluru to London and see how the journey was built?",
+    "replies": [
+      "Sent both links ✈️",
+      "Check your DMs for the flight and the guide.",
+      "Your boarding pass is in your inbox. Which view did you like best?",
+      "Look in Message Requests for both links."
+    ],
+    "masters": [
+      {
+        "file": "A.mp4",
+        "role": "Lounge, departures and gate scan",
+        "spec": "2880 × 1800 HEVC, 120 fps, local only",
+        "path": "projects/flight/public/flight120/A.mp4"
+      },
+      {
+        "file": "B.mp4",
+        "role": "Jet bridge, suite 1A and pushback",
+        "spec": "2880 × 1800 HEVC, 120 fps, local only",
+        "path": "projects/flight/public/flight120/B.mp4"
+      },
+      {
+        "file": "C.mp4",
+        "role": "Takeoff, onboard service and London arrival",
+        "spec": "2880 × 1800 HEVC, 120 fps, local only",
+        "path": "projects/flight/public/flight120/C.mp4"
+      },
+      {
+        "file": "seekA.mp4",
+        "role": "Seek frames for Lounge, departures and gate scan",
+        "spec": "2880 × 1800 HEVC, every fourth pose, local only",
+        "path": "projects/flight/public/flight120/seekA.mp4"
+      },
+      {
+        "file": "seekB.mp4",
+        "role": "Seek frames for Jet bridge, suite 1A and pushback",
+        "spec": "2880 × 1800 HEVC, every fourth pose, local only",
+        "path": "projects/flight/public/flight120/seekB.mp4"
+      },
+      {
+        "file": "seekC.mp4",
+        "role": "Seek frames for Takeoff, onboard service and London arrival",
+        "spec": "2880 × 1800 HEVC, every fourth pose, local only",
+        "path": "projects/flight/public/flight120/seekC.mp4"
+      }
+    ],
+    "ideas": [
+      "Reverse the boarding pass scan at Gate 01",
+      "Show how dinner service folds away before the walk to the sky bar",
+      "Match the London Eye to its reflection in the Thames"
+    ]
+  }
 ]
 export const profile='https://instagram.com/builtbyavinash'

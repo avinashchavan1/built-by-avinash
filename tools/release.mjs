@@ -5,7 +5,8 @@ import {build} from 'esbuild'
 import fs from 'node:fs'
 const {outputFiles}=await build({entryPoints:['launch-kit/app/projects.ts'],bundle:true,format:'esm',write:false})
 const {PROJECTS}=await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].contents).toString('base64'))
-const ids=process.argv[2]?[process.argv[2]]:fs.readdirSync('projects').filter(id=>fs.existsSync('projects/'+id+'/project.json'))
+const local=fs.readdirSync('projects').filter(id=>fs.existsSync('projects/'+id+'/project.json'))
+const ids=process.argv[2]?[process.argv[2]]:[...new Set([...local,...PROJECTS.map(p=>p.id)])]
 for(const id of ids){
  const p=PROJECTS.find(p=>p.id===id)
  const fail=msg=>{console.error(id+' · '+msg);process.exitCode=1}
@@ -19,16 +20,19 @@ for(const id of ids){
   if(width!==1080||height!==1920)fail('Expected 1080 × 1920 cover')
   const hero=await sharp('launch-kit/public'+p.hero).metadata()
   if(hero.width<=hero.height)fail('Hero must be landscape')
-  audit('projects/'+id)
+  if(local.includes(id))audit('projects/'+id,id==='flight'?JSON.parse(fs.readFileSync('studio/flight-public.json')):{})
+  else if(id==='flight'&&!process.argv[2])console.log(id,'catalog check only. Source asset audit requires the private checkout.')
+  else fail('Project source is required for a release')
  }catch(e){fail(e.message)}
  for(const size of [390,1080])for(const shot of ['opening','inside']){
-  if(!fs.existsSync('projects/'+id+'/visual/'+size+'-'+shot+'.jpg'))fail('Missing '+size+' '+shot+' baseline')
+  if(!fs.existsSync((id==='flight'?'studio/visual/flight/':'projects/'+id+'/visual/')+size+'-'+shot+'.jpg'))fail('Missing '+size+' '+shot+' baseline')
  }
- const file='projects/'+id+'/BUILD-GUIDE.md'
+ const published='studio/guides/'+id+'.md'
+ const file=fs.existsSync(published)?published:'projects/'+id+'/BUILD-GUIDE.md'
  if(!fs.existsSync(file)||fs.readFileSync(file,'utf8').length<800)fail('Complete the build guide')
  else {
   const guide=fs.readFileSync(file,'utf8')
-  guideIssues(guide,JSON.parse(fs.readFileSync('projects/'+id+'/project.json','utf8'))).forEach(fail)
+  guideIssues(guide,file===published?{guideVersion:2}:JSON.parse(fs.readFileSync('projects/'+id+'/project.json','utf8'))).forEach(fail)
  }
  for(const [kind,link] of [['site',p.live],['Google Doc',p.doc]]){
   if(!/^https:\/\//.test(link)||link===p.preview||kind==='Google Doc'&&!/^https:\/\/docs.google.com\/document\/d\/[\w-]+/.test(link)){

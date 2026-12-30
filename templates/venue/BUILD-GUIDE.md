@@ -50,7 +50,7 @@ Build {{TITLE}} from scratch. Create every file, install dependencies, run the a
 
 ## 11 • Performance and quality
 
-{{Give the target devices, resolutions, frame or response budgets, caching strategy, cleanup and fallback triggers. Include asset generation and playback mapping if used. Describe how to preserve interaction state when quality or rendering mode changes.}}
+{{Measure cold start, fast scrubbing and reversal at full detail against the 120 Hz target. Distinguish unique source frames from callbacks. Give the target devices, resolutions, frame or response budgets, caching strategy, cleanup and fallback triggers. Include asset generation and playback mapping if used. Describe how to preserve interaction state when quality or rendering mode changes.}}
 
 ## 12 • Verification
 

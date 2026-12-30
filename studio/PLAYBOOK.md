@@ -4,13 +4,17 @@ Start with [internal direction](DIRECTION.md) and use the [Motera field notes](M
 
 ## Defaults that carry forward
 
+Every design inherits the refresh, full-detail 3D and 120 fps preferences in studio/DIRECTION.md. Use shared/start.ts and shared/motion.ts from the starter. Use shared/playback.ts for prepared HEVC camera tracks. Confirm a newly generated project starts at zero after reload and reverses immediately under wheel or touch input. The rate is a performance target to verify on hardware.
+
 Aim for a believable place at human scale. Start full-screen with a clear physical destination. Use restrained typography, floating controls, a single obvious next action and material-specific lighting. Keep controls readable over both bright and dark scenes. Use real sample data without placeholder marketing copy. Match the venue's character. Bengaluru, INR, 24-hour internal timestamps and local simulated transactions are defaults when relevant.
 
 Start with React, strict TypeScript, Vite, Three.js, React Three Fiber, Drei and GSAP. Use Chrome on desktop, test touch and portrait layouts and prefer local playback. Prefer immediate implementation over a planning-only response. Keep the release compact and usable offline where practical.
 
 ## Reference pass
 
-Translate each useful reference into a decision. A straight-on entry shot establishes proportions. A wide view from the back reveals tier heights, aisles and focal point. A close detail shows seams, trim, wear, surface sheen and approximate scale. Ask for a plan only when it improves the result. Write down which dimensions are estimates. Use the supplied clip and timestamp where authorized. Keep a list of provenance, credit, permitted use, transformations and replacement paths. Do not embed machine-specific paths or automatically reuse a prior project's media.
+If a prototype ends early, its shot list can leave later scenes uncovered. Map the whole story before requesting photos. Check that the first Gemini prompt covers each missing view through the final reveal, including transitions and lighting changes. For Mumbai, bag drop ends the prototype and the view over the coastline ends the story.
+
+Translate each useful reference into a decision. A straight-on entry shot establishes proportions. A wide view from the back reveals tier heights, aisles and focal point. A close detail shows seams, trim, wear, surface sheen and approximate scale. Infer a layout unless a required plan is missing and blocks the task. Write down which dimensions are estimates. Use the supplied clip and timestamp where authorized. Keep a list of provenance, credit, permitted use, transformations and replacement paths. Do not embed machine-specific paths or automatically reuse a prior project's media.
 
 ## Journey
 
@@ -103,3 +107,15 @@ A short visual outline leaves builders guessing about intermediate states. For n
 - [Camera and material presets](../shared/craft.ts) give starting parameters. Calibrate roughness, scale, height and lens against the new references. Use frameFromSeat when the eye must stay anchored.
 - [Character rigs](../shared/people.ts) load the seven Vande avatars, morph channels, textured skin and clothing. Reuse only the required files from projects/vande/public/people with Rocketbox-LICENSE.txt and register them in rights.json. Use the two-link solver for knees and elbows. The gait, luggage interaction and boarding path remain in Vande.
 - [Project history](history.json) powers the release desk. Each lesson should name the design, describe a specific failure or technique and include a check. Keep a private rendition optional and prove that a fresh checkout runs without it.
+
+### Idea Vault
+
+If the Vault shows only project snippets, check that the signed-in /ideas/ route reads studio/reel-ideas.html at build time. Keep the numbered ideas stable for existing browser shortlists. Keep project follow-ups separate from the backlog count. Run npm run check:kit before publishing to verify the count, search, filters, picking, refresh and removal on desktop and mobile.
+
+The hosted Idea Vault uses one private shortlist per Launch Kit. Preserve its store and existing PIN gate during redeploys. Keep numbered IDs stable, merge legacy browser picks once and preserve explicit removals. Run the two-browser sync check with every Kit check. To test private storage, run node tools/shortlist-check.mjs --private-store-test with the Launch Kit Blob environment. It uses a temporary object separate from the live shortlist.
+
+## Cross-device saves by default
+
+Every durable save in the signed-in 3D Studio must sync across devices automatically. This includes picks, drafts, edits, links, status, preferences and future saved content. Apply this to new features and changes without another request. Use the private Launch Kit store behind the existing session gate. Keep credentials, device permissions, sign-in sessions and transient camera or navigation state device-specific. Never expose private Studio data to public experiences.
+
+Use stable project and record IDs. Merge field changes and preserve removals. Import older local data once without replacing newer shared edits. Browser storage is a cache and offline queue only. Show pending or failed saves, retry after reconnection and refresh on focus. Show synced only after server confirmation. Verify with two independent browser sessions, concurrent changes, reload, offline recovery and signed-out denial before release.

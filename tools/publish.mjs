@@ -7,7 +7,7 @@ import {spawnSync} from 'node:child_process'
 import {setTimeout as wait} from 'node:timers/promises'
 import assert from 'node:assert/strict'
 const id=process.argv[2]
-assert.ok(['motera','vande'].includes(id),'Expected motera or vande')
+assert.ok(['motera','vande','flight'].includes(id),'Expected motera, vande or flight')
 const name='builtbyavinash-'+id
 const dir='outputs/'+id+'-public'
 const live='https://'+name+'.vercel.app'
@@ -45,7 +45,8 @@ const files=[]
 for(const file of fs.readdirSync(dir,{recursive:true})){
  const path=dir+'/'+file,stat=fs.lstatSync(path)
  if(stat.isDirectory())continue
- assert.ok(stat.isFile()&&/^(index\.html|assets\/[\w.-]+\.(js|css)|motera-map\.json|people\/[\w.-]+\.(json|webp|txt))$/.test(file),'Unexpected output '+file)
+ const flightAsset=id==='flight'&&/^(assets\/(sky|crew)-[\w-]+\.png|surfaces\/[a-z]+-(color|normal|rough)\.png)$/.test(file)
+ assert.ok(stat.isFile()&&(flightAsset||/^(index\.html|assets\/[\w.-]+\.(js|css)|motera-map\.json|people\/[\w.-]+\.(json|webp|txt))$/.test(file)),'Unexpected output '+file)
  files.push(file)
 }
 const teamProject=await api('v9/projects/builtbyavinash-aurelle')
@@ -91,7 +92,10 @@ async function deploy(){
   if(cli.status!==0)throw Error('Deployment failed for '+name)
   const output=cli.stdout.trim()
   // Agent mode returns JSON, while interactive CLI versions print a URL.
-  const host=new URL(output.startsWith('{')?JSON.parse(output).deployment.url:output).hostname
+  const result=output.startsWith('{')?JSON.parse(output):null
+  const address=result?(result.deployment?.url||result.url):output
+  assert.ok(address,'Missing deployment URL')
+  const host=new URL(address.startsWith('https://')?address:'https://'+address).hostname
   assert.ok(host.endsWith('.vercel.app'))
   return api('v13/deployments/'+host)
  }finally{fs.rmSync(stage,{recursive:true,force:true})}
@@ -111,10 +115,10 @@ for(let i=0;i<90;i++){
   run('tools/review.mjs',id,live)
   const entry='launch-kit/app/projects.ts'
   const src=fs.readFileSync(entry,'utf8')
-  const pattern=new RegExp("(\\{id:'"+id+"',[^}]*?live:')([^']*)'")
+  const pattern=id==='flight'?/("id": "flight",[^}]*?"live": ")([^"]*)"/:new RegExp("(\\{id:'"+id+"',[^}]*?live:')([^']*)'")
   const found=src.match(pattern)
   assert.ok(found&&(!found[2]||found[2]===live),'Review existing link')
-  fs.writeFileSync(entry,src.replace(pattern,'$1'+live+"'"))
+  fs.writeFileSync(entry,src.replace(pattern,(_,prefix)=>prefix+live+prefix.at(-1)))
   run('tools/release.mjs',id)
   console.log('Verified',live)
   process.exit(0)

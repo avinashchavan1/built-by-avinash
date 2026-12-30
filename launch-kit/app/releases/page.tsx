@@ -1,19 +1,21 @@
+import {guidePath} from '../guide-source'
 import Link from 'next/link'
 import {readFileSync,existsSync,readdirSync} from 'node:fs'
 import {PROJECTS} from '../projects'
 import history from '../../../studio/history.json'
 export default function Releases(){
  const root=process.cwd()+'/../projects/'
- const ids=readdirSync(root).filter(id=>existsSync(root+id+'/project.json'))
+ const ids=[...new Set([...PROJECTS.map(p=>p.id),...readdirSync(root).filter(id=>existsSync(root+id+'/project.json'))])]
  return <>
   <div className="mb-8"><h1 className="text-3xl font-semibold">Release desk</h1>
   <p className="mt-2 text-zinc-400">Saved project links and files at build time. Run the release check to verify public access.</p></div>
   <div className="grid gap-4 xl:grid-cols-3">{ids.map(id=>{
    const p=PROJECTS.find(x=>x.id===id)
-   const project=JSON.parse(readFileSync(root+id+'/project.json','utf8'))
-   const file=root+id+'/BUILD-GUIDE.md'
+   const project=p??JSON.parse(readFileSync(root+id+'/project.json','utf8'))
+   const file=guidePath(id)
    const guide=existsSync(file)&&!readFileSync(file,'utf8').includes('{{')
-   const tasks:[string,boolean][]=[['Launch copy',!!p?.caption],['Cover and hero',!!p&&[p.cover,p.hero].every(f=>existsSync('public'+f))],['Master prompt',guide],['Public guide',!!p?.doc],['Live site',!!p?.live],['Visual baselines',existsSync(root+id+'/visual/390-inside.jpg')]]
+   const visuals=id==='flight'?process.cwd()+'/../studio/visual/flight':root+id+'/visual'
+   const tasks:[string,boolean][]=[['Launch copy',!!p?.caption],['Cover and hero',!!p&&[p.cover,p.hero].every(f=>existsSync('public'+f))],['Master prompt',guide],['Public guide',!!p?.doc],['Live site',!!p?.live],['Visual baselines',[390,1080].every(size=>['opening','inside'].every(shot=>existsSync(visuals+'/'+size+'-'+shot+'.jpg')))]]
    const remaining=tasks.filter(([,ok])=>!ok).length
    return <section key={id} className="panel">
     {p&&<img className="w-full aspect-video rounded-lg object-cover mb-5" src={p.hero} alt=""/>}

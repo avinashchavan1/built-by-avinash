@@ -1,12 +1,12 @@
 # Built by Avinash
 
-A private home for immersive venues and interactive projects. Start a Codex session in this folder and say what to build. For example, **“Build a 2,000-seat live music venue in Bengaluru with a backstage entrance.”** The studio instructions ask once for missing details and carry forward your defaults.
+A shared home for immersive venues and interactive projects. Start a Codex session in this folder and say what to build. For example, **“Build a 2,000-seat live music venue in Bengaluru with a backstage entrance.”** The generator applies studio defaults without a questionnaire. Record any assumptions in the project brief.
 
 [Studio instructions](AGENTS.md) · [Production playbook](studio/PLAYBOOK.md) · [Kickoff questions](studio/kickoff.json) · [Aurelle Cinema](projects/aurelle/README.md)
 
 ## Content plan
 
-[Reel backlog](studio/reel-ideas.html) · Open locally in a browser to shortlist ideas. Original concepts 01–25 and second batch 26–45 include sources, hooks, interactions and production notes. Keep IDs stable for saved picks.
+[Reel backlog](studio/reel-ideas.html) · Use the [signed-in Idea Vault](https://builtbyavinash-launch-kit.vercel.app/ideas/) for a shared shortlist. The standalone HTML file has local storage only. Original concepts 01–25 and second batch 26–45 include sources, hooks, interactions and production notes. Keep IDs stable for saved picks.
 
 ## Start here
 
@@ -38,7 +38,7 @@ npm run brief -- night-arena
 npm run dev -- night-arena
 ```
 
-This creates a runnable React and Three.js gallery with three camera stops. Edit the new project's `project.json` and `BRIEF.md`. The folder name is its permanent identifier. Discovery uses the manifests, so there is no manual registry to update. Slugs cannot contain paths or overwrite an existing folder.
+This creates a runnable React and Three.js walkthrough with a reversible route, doors, seating, changing light and replay. See [the experience audit](studio/EXPERIENCE-AUDIT.md) for the location workflow. Edit the new project's `project.json` and `BRIEF.md`. The folder name is its permanent identifier. Discovery uses the manifests, so there is no manual registry to update. Slugs cannot contain paths or overwrite an existing folder.
 
 Each design is an independent app under `projects/<slug>/`. It has its own HTML entry, source, tests, assets, manifest and build output. The studio supplies the dependency installation, command runner and reusable libraries.
 
@@ -57,7 +57,7 @@ Add feature folders for each design as it grows. Keep the brief, guide, rights r
 | Command | Outcome |
 | --- | --- |
 | `npm run list` | Discover projects and status |
-| `npm run brief -- <slug>` | Show unanswered kickoff questions |
+| `npm run brief -- <slug>` | Show inferred fields. Add `--questions` for optional prompts |
 | `npm run direction -- <slug> "goal"` | Generate internal design direction from the current project |
 | `npm run test -- <slug>` | Run project checks |
 | `npm run build -- <slug>` | Type-check and create a production build |
@@ -76,7 +76,7 @@ For a normal web bundle use an HTTP server. Only projects with a dedicated offli
 - `studio/` records defaults, design lessons and reusable questions. Codex reads the root AGENTS.md when working in this repo.
 - `tools/` contains the project generator, runner and studio tests.
 
-This repository is private. The supplied trailer and poster frames are for private preview. Check permissions before distributing a build or Reel. Preserve scan credits. Put future unapproved media under a project's ignored private/ or raw/ folder. For large collections keep originals in approved storage and track an asset manifest with reproducible derivatives.
+This GitHub repository is public. Keep saved workspace data, credentials and unpublished material outside Git. The supplied trailer and poster frames are for private preview. Check permissions before distributing a build or Reel. Preserve scan credits. Put future unapproved media under a project's ignored private/ or raw/ folder. For large collections keep originals in approved storage and track an asset manifest with reproducible derivatives.
 
 ## Launch Kit
 

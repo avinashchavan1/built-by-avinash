@@ -33,3 +33,61 @@ Run `npm run test -- motera` and `npm run export -- motera` from the root. From 
 ## How to apply the lesson elsewhere
 
 For a restaurant banquette, keep the upholstered rear, change seat height to suit the table and check knee clearance from a seated view. For a museum, use the same optical framing to inspect a small exhibit while preserving the visitor's position. For a stage, synchronize body, instrument and sound, then verify a distant balcony sightline. Reuse the constraint and its test. Give each place its own materials, rhythm and ending.
+
+### When a detailed interior still looks like a game
+
+Compare a doorway view, a detail and a seated view with the same moments in the reference footage. Trace the silhouette, visible negative space, window brightness and reflected surroundings before increasing texture resolution. Shape the cushion as a continuous surface with local compression. Size area lights to the windows. Check the mirror from both sides, including the final reverse angle. Save paired captures privately and verify the phone crop.
+
+### Chrome loads the title but the page stays blank
+
+Check the actual browser profile. Automated tests with SwiftShader can hide a failed WebGL context. Probe WebGL 2 before creating the renderer and exercise the fallback with --disable-webgl. Verify rendered pixels, chapter navigation and reversal.
+
+### When the user wants the look of their actual footage
+
+Check source coverage and cuts before remodeling. When requested, tie the original frames to scroll position and reserve the modeled scene for uncovered movement. Test rapid reversal, caption framing and the exact frame at rest. Keep private clips and derivatives out of published bundles.
+
+### Vertical lines across smooth curved materials
+
+Check an unscaled crop under each target pixel ratio. When calculating occlusion at reduced resolution, snap the centre sample to the full-resolution depth texel centre before offsetting the four neighbours. Otherwise rounded samples can duplicate depth values and introduce stripes. Compare the same frame at 1920 × 1200 and 2880 × 1800 before installing the sequence.
+
+### Walking at eye level
+
+Measure distance along the camera path before adding stride. Couple lateral motion to a two-step cycle and vertical motion to each footfall, then taper both around stopped tasks. Integrate distance, viewing angle and zoom for guided movement so turns have enough time. Interrupt guided movement on direct input and verify the reverse journey, stillness at stops and intermediate views in the WebGL fallback.
+
+### Procedural materials along a walking route
+
+Set the physical tile width before tuning contrast. Use the same underlying pattern for relief, pigment and roughness so reflections break up at the actual pores and fibres. Inspect the closest approach and a distant view under the same lights. When replacing photographic inputs, check the reflection environment as well as surface maps, then rebuild and verify any rendered fallback sequence.
+
+### Checking scroll performance
+
+Record the actual graphics adapter when comparing live rendering with generated frames. A browser launch flag alone cannot identify which GPU is drawing. Measure distinct camera samples alongside animation callbacks and frame times. Test fast reversals, cancel stale requests and release decoded bitmaps outside the active window. Verify image dimensions in the build to catch accidental downsampling.
+
+### Camera stability and long journeys
+
+Separate the base path from short physical events. Verify every sampled pose against a stabilized version outside the event window. A gait term affects every cached frame, even after the runtime camera changes. Check a render on each side of the batch boundary and replay the entire transition in reverse. For a return visit, test the same doorway twice with the moving door and furniture in their actual states.
+
+### Checking views through moving windows
+
+Inspect the neighbouring window at both ends of a camera turn. A panorama can fill the main view while its edge or a repeated landmark appears in the next opening. Check the relative motion of the wing, runway markings and distant buildings in both directions before rendering the full sequence.
+
+### Fast scroll freezes
+
+When the progress bar moves but the picture hangs, measure time between distinct displayed samples during a long fling and sudden reversal. An eviction radius smaller than the distance travelled during decoding can discard every useful frame. Keep the closest completed sample between the displayed and requested positions through paint. Verify exact settling as well as the longest visual hold.
+
+### Smooth camera delivery
+
+A 120 Hz callback can show the same image repeatedly. Count changes of the decoded source index, measure holds and check reverse motion with the encoder idle. Keep a frame group behind the camera, prefetch ahead and preserve an independent seek path for abrupt jumps. Test a narrow viewport at the sides of windows where rectangular backdrops can visibly compress.
+
+### First movement and aerial scale
+
+A high average frame rate can hide a pause on first input. Time the first change to the drawn source index from the first wheel event, then measure the next 48 intervals separately with an empty and a warm cache. When idle, submit an adjacent decoded pose on the scroll event and avoid a second update in that same display tick. Stream the seek cache in chunks to avoid a single large copy.
+
+For an aerial view that reads as a model, compare several positions on the flight path. Check the scale of the roofs, vehicles and road markings against each other. Give streets a purpose, check that junctions meet and vary block shapes, materials and roof heights. Allocate extra time with new camera samples through the clear portion of the approach.
+
+### Exterior shells and interior cutaways
+
+A contrasting rectangle on the outside of a curved vehicle can be the flooring, ceiling or flat wall of a more detailed interior crossing the hull. Inspect the exterior from the first view, the closest side view and both edges of the doorway. Keep the skin and the window pitch continuous. Change visibility only when an opaque part of the vehicle or doorway fully hides the affected geometry. Verify the neighbouring frames in both directions. Check the same detail in normal playback, direct seeking and the fallback.
+
+### Lighting large exteriors through windows
+
+When buildings have a painted-on look, inspect the silhouette of a shadow under a bridge or parked vehicle. A roof-height proxy fills holes in wheel spokes and ignores cantilevers. Render the casters from the sun in local coordinates and transform the sun vector for each rotated district. Check that a pole, a roof and a vehicle cast in the same world direction. Test reflections at more than one camera angle. Keep detail passes in the offline capture when the experience follows a fixed path.

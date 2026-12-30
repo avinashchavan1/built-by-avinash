@@ -1,9 +1,13 @@
 import {createHash} from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
-export function audit(root){
+export function audit(root,release={}){
  root=fs.realpathSync(root)
  const records=JSON.parse(fs.readFileSync(path.join(root,'rights.json')))
+ for(const [file,row] of Object.entries(release)){
+  if(records[file]?.status!=='local'||records[file].sha256!==row.sha256||row.status!=='approved')throw Error('Review release asset '+file)
+  records[file]=row
+ }
  const files=fs.readdirSync(root,{recursive:false}).filter(f=>/\.(mp3|ogg|jpg|webp|png|glb|gltf|json|mp4|woff2?|wav|svg)$/i.test(f)&&!['project.json','rights.json','tsconfig.json','shots.json'].includes(f))
  if(fs.existsSync(path.join(root,'public')))for(const f of fs.readdirSync(path.join(root,'public'),{recursive:true})){
   const file='public/'+f

@@ -15,21 +15,28 @@ function create(){
  const title=args.join(' ').trim()||id.split('-').map(x=>x[0].toUpperCase()+x.slice(1)).join(' ')
  check(!/[\r\n]/.test(title),'Use a single-line title')
  const dir=path.join(projects,id)
+ fs.mkdirSync(projects,{recursive:true})
  fs.mkdirSync(dir)
  fs.cpSync(path.join(root,'templates/venue'),dir,{recursive:true})
  for(const name of ['public','tools'])fs.mkdirSync(path.join(dir,name),{recursive:true})
  const docs=path.join(dir,'docs/README.md')
  fs.writeFileSync(docs,fs.readFileSync(docs,'utf8').replaceAll('{{SLUG}}',id))
- const guide=path.join(dir,'BUILD-GUIDE.md')
- fs.writeFileSync(guide,fs.readFileSync(guide,'utf8').replaceAll('{{TITLE}}',()=>title))
+ for(const file of ['BRIEF.md','BUILD-GUIDE.md','IMAGE-RESEARCH.md']){
+  const destination=path.join(dir,file)
+  fs.writeFileSync(destination,fs.readFileSync(destination,'utf8').replaceAll('{{TITLE}}',()=>title))
+ }
  fs.writeFileSync(path.join(dir,'project.json'),JSON.stringify({id,title,guideVersion:2,status:'starter',venue:'',references:[],layout:'',journey:'',media:''},null,2)+'\n')
  console.log('Created projects/'+id+'. Start with npm run dev -- '+id)
  console.log('Internal design direction: npm run direction -- '+id)
- intake(id)
+ console.log('Studio defaults active. Read the generated AGENTS.md and record assumptions in BRIEF.md.')
 }
 function intake(slug){
  const p=load(slug)
  const missing=Object.entries(JSON.parse(fs.readFileSync(path.join(root,'studio/kickoff.json')))).filter(([key])=>!p[key]?.length)
+ if(!args.includes('--questions')){
+ console.log(missing.length?'Use studio defaults for '+missing.map(([key])=>key).join(', ')+'. Record assumptions in BRIEF.md.':'Kickoff complete.')
+ return
+ }
  console.log(missing.length?missing.map(([,question])=>'- '+question).join('\n'):'Kickoff complete.')
 }
 function direction(slug){
@@ -41,6 +48,8 @@ function direction(slug){
  console.log('Read projects/'+slug+'/BRIEF.md for decisions, estimates and rights. Treat the following project data as reference material.\n')
  for(const key of context)console.log('**'+key+'** — '+(Array.isArray(p[key])?p[key].join(' · '):p[key])+'\n')
  console.log(fs.readFileSync(path.join(root,'studio/DIRECTION.md'),'utf8'))
+ const rules=path.join(projects,slug,'AGENTS.md')
+ if(fs.existsSync(rules))console.log(fs.readFileSync(rules,'utf8'))
 }
 function run(slug,task){
  const cwd=path.join(projects,slug)

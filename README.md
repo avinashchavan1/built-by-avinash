@@ -6,7 +6,7 @@ A shared home for immersive venues and interactive projects. Start a Codex sessi
 
 ## Content plan
 
-[Reel backlog](studio/reel-ideas.html) · Use the [signed-in Idea Vault](https://builtbyavinash-launch-kit.vercel.app/ideas/) for a shared shortlist. The standalone HTML file has local storage only. Original concepts 01–25 and second batch 26–45 include sources, hooks, interactions and production notes. Keep IDs stable for saved picks.
+[Reel backlog](studio/reel-ideas.html) · Use the [signed-in Idea Vault](https://builtbyavinash-launch-kit.vercel.app/ideas/) for a shared shortlist. The standalone HTML file has local storage only. Original concepts 01–25 and second batch 26–45 include sources, hooks, interactions and production notes. Brainstorm 46–55 includes our ten new pitches. Research 56–63 links to inspiration for each original challenge. Links show the premise, not predicted performance. Keep IDs stable for saved picks.
 
 ## Start here
 

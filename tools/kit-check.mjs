@@ -69,23 +69,30 @@ try{
   await page.goto(url+'project/'+id+'/')
   await page.getByRole('heading',{level:1}).first().waitFor()
   const doc=page.getByRole('link',{name:'Google Doc',exact:true})
-  assert.match(await doc.getAttribute('href'),/^https:\/\/docs\.google\.com\/document\/d\//)
   const project=PROJECTS.find(p=>p.id===id)
-  assert.equal(await doc.getAttribute('href'),project.doc)
-  const site=page.getByRole('link',{name:'Live Site',exact:true})
-  if(project.live){
-   assert.equal(await site.getAttribute('href'),project.live)
-   await page.getByRole('button',{name:'Plain Full DM'}).click()
-   const message=await page.evaluate(()=>navigator.clipboard.readText())
-   assert.deepEqual(message.match(/https:\/\/\S+/g),[project.live,project.doc],id+' DM links')
-   console.log('Verified Live Site, Google Doc and both DM links',id)
+  if(project.draft && !project.doc && !project.live){
+   assert.equal(await doc.count(),0)
+   assert.equal(await page.getByRole('link',{name:'Live Site',exact:true}).count(),0)
+   assert.ok(await page.getByRole('button',{name:'Plain Full DM'}).isDisabled())
+   console.log('Verified unpublished draft',id)
   }else{
-   assert.equal(await site.count(),0)
-   await page.getByRole('button',{name:'Plain Full DM'}).click()
-   const message=await page.evaluate(()=>navigator.clipboard.readText())
-   assert.equal(message.split('https://').length,2,'A guide-only DM should contain one link')
-   assert.ok(message.endsWith(await doc.getAttribute('href')))
-   assert.doesNotMatch(message,/both links|live website/i)
+   assert.match(await doc.getAttribute('href'),/^https:\/\/docs\.google\.com\/document\/d\//)
+   assert.equal(await doc.getAttribute('href'),project.doc)
+   const site=page.getByRole('link',{name:'Live Site',exact:true})
+   if(project.live){
+    assert.equal(await site.getAttribute('href'),project.live)
+    await page.getByRole('button',{name:'Plain Full DM'}).click()
+    const message=await page.evaluate(()=>navigator.clipboard.readText())
+    assert.deepEqual(message.match(/https:\/\/\S+/g),[project.live,project.doc],id+' DM links')
+    console.log('Verified Live Site, Google Doc and both DM links',id)
+   }else{
+    assert.equal(await site.count(),0)
+    await page.getByRole('button',{name:'Plain Full DM'}).click()
+    const message=await page.evaluate(()=>navigator.clipboard.readText())
+    assert.equal(message.split('https://').length,2,'A guide-only DM should contain one link')
+    assert.ok(message.endsWith(await doc.getAttribute('href')))
+    assert.doesNotMatch(message,/both links|live website/i)
+   }
   }
   for(const width of [1400,390]){
    await page.setViewportSize({width,height:850})

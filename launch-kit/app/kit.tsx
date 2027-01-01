@@ -44,7 +44,8 @@ export function Kit({index}:{index:number}){
  const {d,change,syncStatus}=useProjectRecord(p.id,defaults)
  const live=isWeb(d.live)?d.live:'',doc=isWeb(d.doc,true)?d.doc:''
  const guideOnly=!!doc&&!live
- const openingLabel=guideOnly?'Send me the guide ':'Send me the links '
+ const draft=p.draft&&!doc&&!live
+ const openingLabel=draft?'Show me the progress ':guideOnly?'Send me the guide ':'Send me the links '
  const links=[['🌐 Live Website',live],['📄 Full Prompt Doc',doc]].filter((_,i)=>!guideOnly||i===1)
  const dm=d.dm.replace(/https?:\/\/\S+/gi,'').trim()
  const full=doc&&dm?dm+'\n\n'+links.map(([name,url])=>name+'\n'+url).join('\n\n'):''
@@ -52,7 +53,7 @@ export function Kit({index}:{index:number}){
  function field(name:'caption'|'dm'|'dialogue',rows:number,label:string){
  return <textarea aria-label={label} rows={rows} value={d[name]} onChange={e=>change(name,name==='dialogue'?e.target.value.split('\n').slice(0,2).join('\n'):e.target.value)} onBlur={()=>{if(name==='dm')change('dm',dm)}}/>
  }
- const follow=guideOnly?'Follow @builtbyavinash and tap “I’m following ✅” to get the guide.':'Follow @builtbyavinash for more builds, then tap “I’m following ✅” to get both links.'
+ const follow=draft?'Follow @builtbyavinash for updates on this build.':guideOnly?'Follow @builtbyavinash and tap “I’m following ✅” to get the guide.':'Follow @builtbyavinash for more builds, then tap “I’m following ✅” to get both links.'
  function pill(url:string,name:string){return url?<a className={'pill '+(name==='Live Site'?'primary':'')} href={url} target="_blank" rel="noreferrer">{name==='Live Site'?<ExternalLink/>:<FileText/>}{name}</a>:<button onClick={()=>configure(true)}>+ {name}</button>}
  return <>
  <div className="row mb-6"><Link className="pill" href="/designs"><ArrowLeft/>Designs</Link><div className="actions font-mono">{[index-1,index+1].map(i=>PROJECTS[i]&&<Link key={i} className="pill" href={'/project/'+PROJECTS[i].id}>{i<index&&<ChevronLeft/>}#{PROJECTS[i].number}{i>index&&<ChevronRight/>}</Link>)}</div></div>
@@ -70,7 +71,7 @@ export function Kit({index}:{index:number}){
  <div className="lg:col-span-7 min-w-0 flex flex-col gap-6">
  <section className="panel"><div className="row"><h2><Film/>On-screen reel dialogue · 2-line POV</h2><div className="actions">{[0,1].map(i=><CopyButton key={i} label={'Line '+(i+1)} value={lines[i]||''}/>)}<CopyButton primary label="Copy Dialogue" value={d.dialogue}/></div></div>{field('dialogue',2,'Reel dialogue')}</section>
  <section className="panel"><div className="row"><h2><Camera/>Reel caption · {p.emoji}</h2><div className="actions"><CopyButton label="Copy Emoji" value={p.emoji}/><CopyButton primary label="Copy Caption" value={d.caption}/></div></div>{field('caption',9,'Reel caption')}</section>
- <section className="panel"><div className="row"><h2><MessageCircle/>Send a DM · {guideOnly?'1 link':'2 links'}</h2><div className="actions"><CopyButton label="Plain Full DM" value={full}/><CopyButton primary label="Copy DM Message" value={dm}/></div></div>{field('dm',4,'Direct message without URLs')}
+ <section className="panel"><div className="row"><h2><MessageCircle/>Send a DM · {draft?'Draft':guideOnly?'1 link':'2 links'}</h2><div className="actions"><CopyButton label="Plain Full DM" value={full}/><CopyButton primary label="Copy DM Message" value={dm}/></div></div>{field('dm',4,'Direct message without URLs')}
  <h3 className="my-4">Link buttons · Zorcha / ManyChat</h3>
  <div className="well">{links.map(([name,url],i)=><div key={name} className="space-y-2 first:border-b first:border-zinc-800 first:pb-4 last:pt-4"><div className="row"><span>Button {i+1} · <b>{name}</b></span><CopyButton label="Copy Title" value={name}/></div><div className="row"><code className="flex-1 truncate">{url||'Link pending'}</code>{url?<CopyButton label="Copy URL" value={url}/>:<button onClick={()=>{configure(true);window.scrollTo(0,0)}}>Add URL</button>}</div></div>)}</div></section>
  </div></div>

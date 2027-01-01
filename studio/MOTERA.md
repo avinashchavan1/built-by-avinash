@@ -91,3 +91,7 @@ A contrasting rectangle on the outside of a curved vehicle can be the flooring, 
 ### Lighting large exteriors through windows
 
 When buildings have a painted-on look, inspect the silhouette of a shadow under a bridge or parked vehicle. A roof-height proxy fills holes in wheel spokes and ignores cantilevers. Render the casters from the sun in local coordinates and transform the sun vector for each rotated district. Check that a pole, a roof and a vehicle cast in the same world direction. Test reflections at more than one camera angle. Keep detail passes in the offline capture when the experience follows a fixed path.
+
+### When luggage appears to float during a transfer
+
+Keep one object from pickup to handoff. Track the handle against the hand while held, then derive the height from the lowest wheel, shell or strap as the case rotates. Hold the object still while the scale responds. Move it only after the display confirms acceptance. Sample the door sweep and belt lip in both directions and check the hand and readout at phone width.

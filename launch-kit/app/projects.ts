@@ -1,6 +1,6 @@
 export type Master={file:string,role:string,spec:string,path:string}
 export type Project={
- id:string,number:string,title:string,tagline:string,hero:string,cover:string,
+ draft?:boolean,id:string,number:string,title:string,tagline:string,hero:string,cover:string,
  emoji:string,keyword:string,live:string,doc:string,preview?:string,dialogue:[string,string],
  caption:string,dm:string,replies:[string,string,string,string],opening:string,
  masters:Master[],ideas:string[]

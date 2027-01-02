@@ -1,6 +1,6 @@
 # Ram Mandir walkthrough · realism checklist
 
-**Pass 29** · 18 visual tasks verified, 12 camera timings tested and 15 visual items still open. See the latest notes at the end for limitations. Current timings supersede the earlier passes.
+**Pass 30** · 18 visual tasks verified, 12 camera timings tested and 15 visual items still open. See the latest notes at the end for limitations. Current timings supersede the earlier passes.
 
 Work from the top down. An unchecked item is still open, including work under review. Record the evidence and remaining discrepancies after each pass. Keep the previous working version until the new one has been checked.
 
@@ -284,3 +284,11 @@ All 2,355 visitors were present in the scene. Across 341 camera positions there 
 - Compared direct and reflected WebGL output at nine positions from the entrance through the return. All pixel channels matched with and without the new visibility checks in 1080 × 680 and 390 × 844. At Singh Dwar the combined triangle count fell from 7,594,082 to 7,385,675 on desktop and from 6,495,136 to 5,934,787 in portrait. Run node tools/visibility.mjs and repeat with --phone.
 - P03 now uses three circles in 36 seconds. The same phase moves the pujari’s wrists, elbows, body and tray. The hands rise and settle over five seconds each. The camera holds, offering duration and exit time are unchanged. Updated the timing tests, desktop and mobile replay records and both guides.
 - Production Chrome recorded 14.3 advancing callbacks/s at Singh Dwar, 23.7 during aarti and 16.3 in orbit. Although the triangle count fell, this run was slower than pass 28. Keep performance open.
+
+## Pass 30 · Portrait and carving draw ranges
+
+- R01 and R02 remain open. Compared the supplied 02_06 crop with the previous and revised 3D portraits. Flattened the iris domes slightly, lowered the corners of the mouth and softened the dimple and upper lip. Smoothed neighbouring facets where their normals agree, preserving the eyelid crease and lip notch. Reviewed the frontal hold and both side angles. The measured differences are small and the other views still need better source matches.
+- Mean absolute grayscale differences on the registered frontal crops fell from 1.73 to 1.63 and 1.57 to 1.51 for the eyes, and from 1.88 to 1.81 for the lips on a 0–255 scale. These values describe brightness in this view only. See the local comparison in outputs/ram-mandir/darshan-pass30.jpg and the angle checks in outputs/ram-mandir/angles-pass30.jpg.
+- The resolution experiment gave 16–18 updates/s at 53% linear resolution compared with 13–16 at full resolution in that session. Kept full resolution. Use the box enclosing each carving batch to skip collapsed triangles once every vertex is beyond the shader transition. Tested both sides of the cutoff and the return to close range.
+- Across passes 29 and 30 the Singh Dwar triangle count fell from 7,594,082 to 6,977,817 in landscape and from 6,495,136 to 5,605,889 in portrait. Both archived entrance PNGs were byte-identical. The camera visibility test also found no differing pixels at nine positions in either layout. Regenerated both 120 Hz tracks and verified 36 full-size PNGs. Only the six shrine PNGs changed in this pass.
+- Production Chrome at 1080 × 680 gave 15.1 advancing callbacks/s at the entrance, 24.0 during aarti and 20.2 in orbit. The 95th percentile intervals were 100, 66.7 and 83.3 ms. Forward motion, pause, resume, the project build, seven studio tests and ZIP navigation checks passed. No sustained improvement over pass 28 is established. Entrance speed remains the priority.

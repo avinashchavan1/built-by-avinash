@@ -57,13 +57,13 @@ export function carvedFace(){
   bevel[2*i+1]=edge
   // Broad lower lid and a shallow turn at the corners of the smile.
   const corner=bell((x-66)/21)+bell((x+53)/17)
-  p.setY(i,p.getY(i)+.00110*corner*bell(seam/11)-(x<0?.00022:.00014)*bell(lower/9)+(x<0?.00021:.00009)*lidEnd*bell(lid/10))
-  const irisDome=(x<0?.00096:.00068)*bell(r/18)*T.MathUtils.smoothstep(-lid,0,6)*T.MathUtils.smoothstep(lower,0,6)
-  const lipRoll=.00078*bell((seam-6)/6)*bell(x/48)-.00032*corner*bell((seam-2)/6)
+  p.setY(i,p.getY(i)+.00088*corner*bell(seam/12)-(x<0?.00022:.00014)*bell(lower/9)+(x<0?.00021:.00009)*lidEnd*bell(lid/10))
+  const irisDome=(x<0?.00084:.00059)*bell(r/19)*T.MathUtils.smoothstep(-lid,0,6)*T.MathUtils.smoothstep(lower,0,6)
+  const lipRoll=.00072*bell((seam-6)/6.8)*bell(x/52)-.00032*corner*bell((seam-2)/6)
   // A low padded ridge blends the lower lid into the cheek. Taper the
   // smile before the dimple to avoid a pinched point at either end.
   const cushion=(x<0?.00061:.00039)*bell((lower+7)/8)*bell((Math.abs(x)-108)/43)
-  const dimple=.00069*corner*bell((seam+6)/10)
+  const dimple=.00057*corner*bell((seam+6)/11)
   p.setZ(i,p.getZ(i)+cushion+dimple+irisDome+lipRoll-.00112*groove+.004*edge+.00206*soft*bell((lip-6)/9)+.00172*bell((lower+4)/8)-.00039*lipEnd*bell(seam/8))
  }
  geo.computeVertexNormals()
@@ -130,6 +130,26 @@ export function carvedFace(){
    from.fromBufferAttribute(normals,i).lerp(fitted.normalize(),weights[j]*.68).normalize().toArray(scratch,3*j)
   }
   for(let j=0;j<feather.length;j++)normals.setXYZ(feather[j],scratch[3*j],scratch[3*j+1],scratch[3*j+2])
+ }
+ // Ease fine tool marks inside each eye and across the lip planes.
+ // Weight neighbouring facets by their angle to keep the silhouette
+ // of the upper lid and the central notch of the mouth sharp.
+ const polish=normals.array.slice()
+ for(let i=pitch+1;i<p.count-pitch-1;i++){
+  if(p.getZ(i)<.2)continue
+  const x=p.getX(i),y=p.getY(i)
+  const eye=bell((Math.abs(x)-.103)/.066)*bell((y-.007)/.033)
+  const lips=bell(x/.073)*bell((y+.16)/.031)
+  const weight=Math.max(eye,lips)
+  if(weight<.025)continue
+  from.fromArray(polish,i*3)
+  fitted.copy(from)
+  for(const d of [-1,1,-pitch,pitch]){
+   to.fromArray(polish,(i+d)*3)
+   fitted.addScaledVector(to,T.MathUtils.smoothstep(from.dot(to),.91,.999))
+  }
+  from.lerp(fitted.normalize(),weight*.64).normalize()
+  normals.setXYZ(i,from.x,from.y,from.z)
  }
  geo.setAttribute('bevel',new T.BufferAttribute(bevel,2))
  const mat=head.material

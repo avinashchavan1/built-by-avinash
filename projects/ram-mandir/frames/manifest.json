@@ -217,7 +217,7 @@
         },
         {
           "path": "frames/web/11-darshan.png",
-          "sha256": "eb64a46b859b48b52bdfe614c8cf630131e796213284cf2349a5d98da83c9482",
+          "sha256": "8c6ceab50b3783ce0caa547acefdcfff67aaf9a931b2290132eee7429307aa2b",
           "pose": [
             85,
             10,
@@ -236,7 +236,7 @@
         },
         {
           "path": "frames/web/12-tilak.png",
-          "sha256": "535950d4659986f349e4104e2f01a7408fd4cdf8f27a25361aa09c08b30a6024",
+          "sha256": "c424724fb49e6a082dabcbe1f284ceb3583d22f91b8e63a05e0d685e0d645eb6",
           "pose": [
             100,
             11,
@@ -255,7 +255,7 @@
         },
         {
           "path": "frames/web/13-aarti.png",
-          "sha256": "ec3339b1144ee7cf8cce4414ae96f35e6eeec192ef4074b81d94d71f2a94659f",
+          "sha256": "e46d0fc247a93de06fbc14ab533b88c4d53b38df73d4e8f119daa15b43ab6e75",
           "pose": [
             126,
             12,
@@ -567,7 +567,7 @@
         },
         {
           "path": "frames/mobile/11-darshan.png",
-          "sha256": "4851c33a99b2a9490b8c321123af01c2403bb42075823e719f28a7b1f1756ade",
+          "sha256": "7e0d5aeba7f4cc4bea7e42f55b78cf891d025878244a2581fa88ae947e5c3b72",
           "pose": [
             85,
             10,
@@ -586,7 +586,7 @@
         },
         {
           "path": "frames/mobile/12-tilak.png",
-          "sha256": "535b2e0f3cf6a2253c324fd0cfa6eff38b7c91b1d4bc1e3028bfbde51d45dfd7",
+          "sha256": "d58735ee8fe827ca649143545c19fc71b0c73db4c9c9b121d6a47070ae131987",
           "pose": [
             100,
             11,
@@ -605,7 +605,7 @@
         },
         {
           "path": "frames/mobile/13-aarti.png",
-          "sha256": "039e95d54a39b7495c2ae01cfdc2edfafc064eb2d11c8a0e0915d19a6f1ba72b",
+          "sha256": "24b9d1d390bbb96355da7e7816cb45b4e8f89f9be8d3a5d48eb85a31b65ebcfe",
           "pose": [
             126,
             12,

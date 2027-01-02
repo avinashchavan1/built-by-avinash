@@ -36,17 +36,15 @@ function cluster(g:T.BufferGeometry,cell:number){
 export function prepareRelief(mesh:T.Mesh,cell:number){
  const g=mesh.geometry
  const {full,small}=installed.get(g)??cluster(g,cell)
- const sphere=new T.Sphere(),eye=new T.Vector3()
+ // Long carving bands have large spheres that extend into the aisle.
+ // Test the transformed box against the shader's outer radius instead.
+ // Every point of every instance must have completed the fold.
+ const bounds=new T.Box3(),eye=new T.Vector3()
+ const source=mesh instanceof T.InstancedMesh?mesh:g
+ if(!source.boundingBox)source.computeBoundingBox()
  mesh.onBeforeRender=(_gl,_scene,camera)=>{
-  if(mesh instanceof T.InstancedMesh){
-   if(!mesh.boundingSphere)mesh.computeBoundingSphere()
-   sphere.copy(mesh.boundingSphere!)
-  }else{
-   if(!g.boundingSphere)g.computeBoundingSphere()
-   sphere.copy(g.boundingSphere!)
-  }
-  sphere.applyMatrix4(mesh.matrixWorld)
-  const far=sphere.distanceToPoint(eye.setFromMatrixPosition(camera.matrixWorld))>14
+  bounds.copy(source.boundingBox!).applyMatrix4(mesh.matrixWorld)
+  const far=bounds.distanceToPoint(eye.setFromMatrixPosition(camera.matrixWorld))>13.01
   g.setDrawRange(far?full:0,far?small:full)
  }
 }

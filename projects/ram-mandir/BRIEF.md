@@ -72,3 +72,5 @@ Pass 27. Derive the near plane from route position with nearPlane in src/camera/
 Pass 28. Preserve the closer bow grip and continuous gold cuff in Shrine.ts. Check the silhouette against both hand crops and inspect the wrist chain in the oblique darshan view before marking R07 or R09 complete.
 
 Pass 29. Use three slow circles in the 36-second aarti, with a five-second lift and return. Preserve the independent camera holds. Keep entrance visibility conservative and compare both viewports with the optimization disabled whenever the solid plinth or sanctuary openings change.
+
+Pass 30. Check both eye highlights and the lip notch from the three portrait holds. Preserve the same mesh throughout. Test the relief cutoff against the nearest point of the carving bounds and compare entrance images in both layouts.

@@ -150,14 +150,15 @@ for(let i=0;i<coords.count;i++){
 }
 const reliefMesh=new Mesh(panel),view=new PerspectiveCamera()
 const originalCount=panel.index.count
+const maxZ=Math.max(...Array.from({length:coords.count},(_,i)=>coords.getZ(i)))
 prepareRelief(reliefMesh,.06)
 const indices=panel.index
-for(const z of [5,30,5]){
+for(const z of [5,maxZ+13.005,maxZ+13.02,30,5]){
  view.position.z=z
  view.updateMatrixWorld()
  reliefMesh.onBeforeRender(null,null,view)
  assert.equal(panel.index,indices)
- if(z===5)assert.deepEqual(panel.drawRange,{start:0,count:originalCount})
+ if(z<=maxZ+13.01)assert.deepEqual(panel.drawRange,{start:0,count:originalCount})
  else{
   const target=panel.attributes.reliefTarget
   const key=i=>[target.getX(i),target.getY(i),target.getZ(i)].join(',')

@@ -51,3 +51,11 @@ export function offeringPhase(sec:number){
  const cycle=rounds*(t<.5?eased:1-eased)
  return cycle
 }
+
+// Smooth display intervals, never route coordinates. The same time value
+// must continue to drive the lens, the lamp, the arms and the sky.
+// Bound the input first so hidden-tab time never builds a catch-up queue.
+export function playbackInterval(previous:number,measured:number){
+ const ms=Math.min(42,Math.max(0,measured))
+ return previous===0?ms:previous+.21*(ms-previous)
+}

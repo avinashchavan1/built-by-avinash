@@ -41,3 +41,7 @@ To deliberately replace the archives after editing the model or route, run node 
 ## Guide
 
 Upload BUILD-GUIDE.docx to Google Drive and open it with Google Docs. Keep BUILD-GUIDE.md as the editable text source. Neither file requires the private references. The instructions describe how to make a comparable study from scratch. The versioned 3D source is the route to the actual model. Check DESIGN-REVIEW.md for known limitations before publishing.
+
+### Optional playback checks
+
+After the build, from projects/ram-mandir run node tools/playback.mjs with Chrome installed. This measures camera advancement, pause and resume at the entrance, aarti and closing orbit. For pixel comparisons around the old reflection boundaries, run node tools/continuity.mjs and then node tools/continuity.mjs --phone. The phone test uses a portrait browser viewport.

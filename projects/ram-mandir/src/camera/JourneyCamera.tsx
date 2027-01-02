@@ -1,5 +1,5 @@
 import {prepareWalk} from './prepare'
-import {atTime,timeAt,duration} from './tour'
+import {atTime,timeAt,duration,playbackInterval} from './tour'
 import {useLayoutEffect,useRef} from 'react'
 import {useThree} from '@react-three/fiber'
 import {PerspectiveCamera} from 'three'
@@ -48,13 +48,10 @@ export function JourneyCamera({command,onStep,onPlaying}:{command:{step:Destinat
   raf=0
   const delta=last?Math.min(34,now-last):1000/motionDefaults.fps
   if(playing){
-   // Filter uneven frame times during the orbit and offering. A stalled
-   // tab must never advance the camera by an entire missed interval.
-   const dt=last?Math.min(42,now-last):delta
-   travelDelta=travelDelta?travelDelta+.24*(dt-travelDelta):dt
-   const u=position(current)
-   const orbitBlend=Math.max(0,Math.min(1,(u-15.75)*4),Math.min(1,(u-9.5)*3,(12.6-u)*3))
-   elapsed=Math.min(duration,elapsed+(delta+(travelDelta-delta)*orbitBlend)/1000)
+   // Keep the same filter through the entrance, the turn after aarti
+   // and the closing circuit. Pausing clears its history in restore().
+   travelDelta=playbackInterval(travelDelta,last?now-last:delta)
+   elapsed=Math.min(duration,elapsed+travelDelta/1000)
    current=target=cursor(atTime(elapsed))
    if(elapsed>=duration)pause()
   }else{

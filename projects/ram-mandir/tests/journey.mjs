@@ -77,8 +77,8 @@ for(let frame=1;frame<=duration*120;frame++){
 console.log('Guided playback, scrub recovery and exit clearance passed')
 assert.ok(sample(11,.46).fov<25)
 
-// Keep a full-length view for the first seven seconds. Complete five
-// 7.2-second offerings before turning towards the southern portico.
+// Keep a full-length view for the first seven seconds. Complete three
+// 12-second offerings before turning towards the southern portico.
 assert.equal(times[1],10)
 assert.equal(times[10],85)
 assert.equal(times[12],126)
@@ -110,10 +110,10 @@ for(const aspect of [.46,1.6]){
  }
 }
 assert.equal(offeringPhase(0),0)
-assert.equal(offeringPhase(36),5)
+assert.equal(offeringPhase(36),3)
 for(let i=1;i<=3600;i++){
  const step=offeringPhase(i/100)-offeringPhase((i-1)/100)
- assert.ok(step>=0&&step<.0017)
+ assert.ok(step>=0&&step<.00091)
 }
 for(const aspect of [.46,1.6]){
  for(let i=0;i<=48*4;i++){

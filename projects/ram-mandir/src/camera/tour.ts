@@ -1,13 +1,13 @@
 import {end} from '../location'
 
 // Preserve the same chapter coordinates for links, manual scrubbing and playback.
-export const offeringSeconds=36,quietSeconds=12,rounds=5
+export const offeringSeconds=36,quietSeconds=12,rounds=3
 const seconds=[10,12,8,7,8,7.5,7.5,9,8,8,15,26,offeringSeconds+quietSeconds+8,10,7,15,35]
 export const times=[0]
 for(const duration of seconds)times.push(times[times.length-1]+duration)
 export const duration=times[end]
 
-// Slow, continuous pushes at the full figure and the face. Allow five
+// Slow, continuous pushes at the full figure and the face. Allow three
 // circles of the lamp before starting the turn towards the portico.
 const knots=times.map((time,p)=>({time,p}))
 knots.push(
@@ -45,7 +45,7 @@ export function timeAt(position:number){
 // without accelerating through the upper part of each circle.
 export function offeringPhase(sec:number){
  const t=Math.max(0,Math.min(1,sec/offeringSeconds))
- const edge=.055
+ const edge=.08
  const q=Math.min(t,1-t)
  const eased=(q<edge?q*q/(2*edge):q-edge/2)/(1-edge)
  const cycle=rounds*(t<.5?eased:1-eased)

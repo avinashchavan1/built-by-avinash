@@ -107,3 +107,7 @@ Hold the camera still and toggle each suspected group in a local test. A doorway
 ### Shimmer in distant stonework
 
 If a tiny camera movement produces large changes on distant paving, freeze animated figures and compare the same movement with two near-plane distances. Measure how many RGB channels change sharply. Where the camera has clear air ahead, increase the near distance smoothly and release it before close approaches. Verify both viewport orientations and check for clipped foreground edges. Keep the path and artwork fixed for the comparison.
+
+### Testing occlusion on a moving route
+
+For an expensive entrance view, count triangles across the main and reflection cameras. Only skip a batch if its entire padded bound is outside the view or screened by solid architecture. Account for opening doors and keep secondary camera layers intact. Freeze motion and compare pixel readbacks with the optimization on and off at the same route positions in portrait and landscape. Test playback separately because a lower triangle count alone does not establish smoother movement.

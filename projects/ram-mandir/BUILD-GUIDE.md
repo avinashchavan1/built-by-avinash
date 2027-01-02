@@ -36,7 +36,7 @@ Use warm pink sandstone, pale marble, dark polished stone and gold with differen
 
 ## 07 • Visitors and ritual
 
-Instance original or licensed rigged figures. Keep the crowd reproducible with a fixed random seed. Reserve the central path and vary height, dress, posture and walking phase. Scale up toward 2,355 visitors only after profiling. Place the pujari beside the altar. Drive the brass tray, elbows, wrists, flames and lamp light from one clock. Perform five circles in 36 seconds, hold quiet darshan for 12 seconds and take eight seconds to turn away.
+Instance original or licensed rigged figures. Keep the crowd reproducible with a fixed random seed. Reserve the central path and vary height, dress, posture and walking phase. Scale up toward 2,355 visitors only after profiling. Place the pujari beside the altar. Drive the brass tray, elbows, wrists, flames and lamp light from one clock. Perform three circles in 36 seconds, hold quiet darshan for 12 seconds and take eight seconds to turn away.
 
 ## 08 • Navigation and framing
 

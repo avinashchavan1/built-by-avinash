@@ -23,7 +23,7 @@
       "width": 1920,
       "height": 1080,
       "track": "frames/web/frames.json.gz",
-      "sha256": "5d1cd32faabab234994495120c4c0735ff9ab2e9551a0451e83933f1e1207583",
+      "sha256": "5a58c1cb511639ea3f71976092a4e95c44edc69e549209b417278084d3ae5c81",
       "stops": [
         {
           "path": "frames/web/01-temple.png",
@@ -217,7 +217,7 @@
         },
         {
           "path": "frames/web/11-darshan.png",
-          "sha256": "412c95807c0accde8a80a441a6569d5fe7e1711a18730a450b019a67b7794f69",
+          "sha256": "eb64a46b859b48b52bdfe614c8cf630131e796213284cf2349a5d98da83c9482",
           "pose": [
             85,
             10,
@@ -255,7 +255,7 @@
         },
         {
           "path": "frames/web/13-aarti.png",
-          "sha256": "4349c60c17225dd9bd70590a1a49b936242461522eac28d0b07d903fce8cb708",
+          "sha256": "ec3339b1144ee7cf8cce4414ae96f35e6eeec192ef4074b81d94d71f2a94659f",
           "pose": [
             126,
             12,
@@ -288,7 +288,7 @@
             0,
             0,
             0,
-            5
+            3
           ]
         },
         {
@@ -307,7 +307,7 @@
             0,
             0,
             0,
-            5
+            3
           ]
         },
         {
@@ -326,7 +326,7 @@
             0,
             0,
             0,
-            5
+            3
           ]
         },
         {
@@ -345,7 +345,7 @@
             0,
             0,
             0,
-            5
+            3
           ]
         },
         {
@@ -364,7 +364,7 @@
             1,
             0,
             0,
-            5
+            3
           ]
         }
       ]
@@ -373,7 +373,7 @@
       "width": 1080,
       "height": 1920,
       "track": "frames/mobile/frames.json.gz",
-      "sha256": "9a921427222a8542bebb9d5ed49c841b09f5c3e9d6100f40394c65cd65fc6bfd",
+      "sha256": "732c11bb3815f4bf4956334942cb9c2148ac873c9628d292e04a17c3690c4234",
       "stops": [
         {
           "path": "frames/mobile/01-temple.png",
@@ -605,7 +605,7 @@
         },
         {
           "path": "frames/mobile/13-aarti.png",
-          "sha256": "6dde32f52ce6c9cb85a1eb52fd44b8ad06f9a7b586903f6995f78f3d84317221",
+          "sha256": "039e95d54a39b7495c2ae01cfdc2edfafc064eb2d11c8a0e0915d19a6f1ba72b",
           "pose": [
             126,
             12,
@@ -638,7 +638,7 @@
             0,
             0,
             0,
-            5
+            3
           ]
         },
         {
@@ -657,7 +657,7 @@
             0,
             0,
             0,
-            5
+            3
           ]
         },
         {
@@ -676,7 +676,7 @@
             0,
             0,
             0,
-            5
+            3
           ]
         },
         {
@@ -695,7 +695,7 @@
             0,
             0,
             0,
-            5
+            3
           ]
         },
         {
@@ -714,7 +714,7 @@
             1,
             0,
             0,
-            5
+            3
           ]
         }
       ]

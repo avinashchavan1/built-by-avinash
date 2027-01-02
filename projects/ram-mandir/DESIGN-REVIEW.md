@@ -1,6 +1,6 @@
 # Ram Mandir walkthrough · realism checklist
 
-**Pass 28** · 18 visual tasks verified, 12 camera timings tested and 15 visual items still open. See the latest notes at the end for limitations. Current timings supersede the earlier passes.
+**Pass 29** · 18 visual tasks verified, 12 camera timings tested and 15 visual items still open. See the latest notes at the end for limitations. Current timings supersede the earlier passes.
 
 Work from the top down. An unchecked item is still open, including work under review. Record the evidence and remaining discrepancies after each pass. Keep the previous working version until the new one has been checked.
 
@@ -45,7 +45,7 @@ Use 02_06 for the portrait, dress and hands. Use 02_13 for scale and the altar. 
 
 - [ ] P01 Refine the pujari's anatomy, posture, elbow and wrist movement, hand contact with the tray and finger articulation.
 - [x] P02 Fit authentic clothing with weighted folds, woven borders and motion. Check shoulder clipping through a full cycle.
-- [x] P03 Slow the ritual to five circles in 36 seconds with a gentle start and stop. Check tray continuity on reverse and scrubbing.
+- [x] P03 Slow the ritual to three circles in 36 seconds with a gentle start and stop. Check tray continuity on reverse and scrubbing.
 - [x] P04 Improve flame motion, reflected light, moving shadows, subtle incense smoke and atmospheric illumination.
 - [ ] P05 Match altar relief, vessels, flowers, offerings and placement. Add attendants only where the chosen occasion supports them.
 - [ ] P06 Vary faces, ages, heights, builds, sarees, kurtas and regional clothing.
@@ -278,3 +278,9 @@ All 2,355 visitors were present in the scene. Across 341 camera positions there 
 - Checked the eyes and smile against the same frontal photograph. Their geometry is unchanged. The local comparison boards are outputs/ram-mandir/hands-pass28.png and outputs/ram-mandir/darshan-pass28.jpg. The photographs stay outside the repository and the live scene.
 - Rebuilt and verified both 120 Hz tracks and all 36 lossless images. Only Darshan, Surya Tilak and Sandhya Aarti changed in each layout. Reviewed all six, ran the project check and seven studio tests, then tested navigation and reload from the extracted responsive ZIP.
 - Production Chrome at 1080 × 680 measured 18.0 advancing callbacks/s at Singh Dwar, 26.3 during aarti and 26.2 in orbit. The 95th percentile intervals were 83.3, 50.1 and 50.1 ms respectively. All three pause, resume and forward travel checks passed. These rates were below the previous run. The 60 FPS target remains open.
+
+## Pass 29 · Entrance visibility and aarti timing
+
+- Compared direct and reflected WebGL output at nine positions from the entrance through the return. All pixel channels matched with and without the new visibility checks in 1080 × 680 and 390 × 844. At Singh Dwar the combined triangle count fell from 7,594,082 to 7,385,675 on desktop and from 6,495,136 to 5,934,787 in portrait. Run node tools/visibility.mjs and repeat with --phone.
+- P03 now uses three circles in 36 seconds. The same phase moves the pujari’s wrists, elbows, body and tray. The hands rise and settle over five seconds each. The camera holds, offering duration and exit time are unchanged. Updated the timing tests, desktop and mobile replay records and both guides.
+- Production Chrome recorded 14.3 advancing callbacks/s at Singh Dwar, 23.7 during aarti and 16.3 in orbit. Although the triangle count fell, this run was slower than pass 28. Keep performance open.

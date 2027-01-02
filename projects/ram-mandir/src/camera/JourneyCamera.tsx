@@ -1,8 +1,9 @@
+import {entranceVisibility} from "./visibility"
 import {prepareWalk} from './prepare'
 import {atTime,timeAt,duration,playbackInterval} from './tour'
 import {useLayoutEffect,useRef} from 'react'
 import {useThree} from '@react-three/fiber'
-import {PerspectiveCamera} from 'three'
+import {DirectionalLight,Group,PerspectiveCamera} from 'three'
 import {advanceJourney,motionDefaults} from '../../../../shared/motion'
 import {stops,end,placeCamera} from './layout'
 import {animateHall} from '../environment/Gallery'
@@ -19,6 +20,8 @@ export function JourneyCamera({command,onStep,onPlaying}:{command:{step:Destinat
  const position=(v:number)=>v<=16*samples?v/samples:16+(v/samples-16)/8
  const max=cursor(end)
  const surface=gl.domElement
+ const trim=entranceVisibility(scene.getObjectByName("Temple") as Group)
+ const sun=scene.getObjectByName("sun") as DirectionalLight
  let current=0,target=0,speed=0,raf=0,last=0,touch=0,step=-1
  let playing=false,elapsed=0,yaw=0,tilt=0,dragging=false,startX=0,startY=0
  let travelDelta=0
@@ -42,6 +45,7 @@ export function JourneyCamera({command,onStep,onPlaying}:{command:{step:Destinat
   camera.rotation.x+=tilt
 
   animateHall(scene,u)
+  if(!sun.shadow.needsUpdate)trim(camera)
   invalidate()
  }
  function frame(now:number){

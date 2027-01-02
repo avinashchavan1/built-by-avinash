@@ -880,7 +880,7 @@ export function pujari(tray:T.Group){
  root.userData.offer=(t:number)=>{
   if(!root.visible)return
   const sec=timeAt(t)-times[12]
-  const k=T.MathUtils.smoothstep(sec,-5,0)*(1-T.MathUtils.smoothstep(sec,offeringSeconds,offeringSeconds+3))
+  const k=T.MathUtils.smoothstep(sec,-5,0)*(1-T.MathUtils.smoothstep(sec,offeringSeconds,offeringSeconds+5))
   const cycle=offeringPhase(sec)
   const phase=cycle-Math.floor(cycle)
   // Periodic cubic interpolation preserves velocity through all joints

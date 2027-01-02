@@ -241,3 +241,10 @@ All 2,355 visitors were present in the scene. Across 341 camera positions there 
 5. **A01, A02, A04, A05, A06, A08.** Reviewed the opening, Jagati, pillars, lotus ceiling, end circuit and roof from both frame sets. Preserved the existing gallery layout. Guardian profiles, plinth scenes, tower shape, ceiling variation and individual carved figures need further work.
 6. **P01, P05, P06, P09.** The tray follows the same transform in reverse. The offering placement, wrist motion, visible repetition in the crowd and the skyline still need refinement. No new landmarks inferred.
 7. **Exports.** Checked 29,880 numeric samples per view, both sets of 18 lossless stops and their hashes. The stop frames are in [web](frames/web/) and [mobile](frames/mobile/). The reference comparisons remain local in outputs/ram-mandir as darshan-pass25.jpg, angles-pass25.jpg, hands-pass25.png and door-pass25.jpg. Private reference photos are excluded from the portable set.
+
+### Handoff verification
+
+- Replayed web frame 4,440 at 37 seconds. Its PNG matched the archived Singh Dwar image byte for byte. Reviewed the 36 stop frames in landscape and portrait. The 120 Hz archive is independent of live rendering speed.
+- Tried a lower subdivision count on the live flowers and pillars. The short entrance sample came to 17 fps, with less detail. Kept the higher fidelity version in both the live build and the archive. Repeated longer entrance tests still recorded 14–16 fps. All 15 visual items remain open.
+- The production build and project tests passed. Seven studio tests passed. The build warns about the 3.45 MB JavaScript chunk. A clean extraction of the responsive ZIP opened in Chrome at 1366 × 768. Verified keyboard reversal, six direct chapter links at 390 × 844 and a reload back to the opening. No physical phone was tested.
+- Validated the 14-part guide structure and text equivalence of the Word and Markdown copies. Inspected all three rendered pages. A recreation using the prompt alone has not been tested.

@@ -116,6 +116,21 @@ Which berth would you choose? Comment VANDE for the interactive concept and buil
       "Show how dinner service folds away before the walk to the sky bar",
       "Match the London Eye to its reflection in the Thames"
     ]
-  }
+  },
+ {id:'ram-mandir',number:'006',title:'Ram Mandir',tagline:'Climb the 32 steps in Ayodhya, pause for darshan and watch the temple light up at dusk.',
+ hero:'/ram-mandir.jpg',cover:'/ram-mandir-cover.jpg',emoji:'🪔',keyword:'AYODHYA',live:'https://builtbyavinash-ram-mandir.vercel.app/',doc:'https://docs.google.com/document/d/1khYFzSuufh_RXEblLB7NQlhXThoRbML42KT2aEdTNl4/edit',
+ dialogue:['Did you look up on the way in?','There’s a lotus carved into the ceiling.'],
+ caption:`On the way to darshan, pause at Nritya Mandap and look up. 🪔
+
+I built a 3D interpretation of Ram Mandir in Ayodhya. Follow the 32 steps through Singh Dwar, stay for Sandhya Aarti and see the temple at dusk.
+
+Comment AYODHYA for the walkthrough and the step-by-step build guide.
+
+#RamMandir #Ayodhya #ThreeJS #BuiltByAvinash`,
+ dm:'Here’s my Ram Mandir walkthrough and the guide I used to build it. Tap Begin journey for the full visit or choose Ram Lalla from Chapters to go straight to darshan.',
+ replies:['Sent both links. Look for the lotus ceiling!','Check your DMs for the walkthrough and guide. 🪔','Both links are in your inbox. Try the dusk view too.','Sent the guide and tour. Check Message Requests if you don’t see them.'],
+ opening:'Would you like the Ram Mandir walkthrough and the guide to building it in 3D?',
+ masters:[{file:'01-temple.png',role:'Opening view · landscape',spec:'PNG',path:'projects/ram-mandir/frames/web/01-temple.png'},{file:'11-darshan.png',role:'Darshan · portrait',spec:'PNG',path:'projects/ram-mandir/frames/mobile/11-darshan.png'}],
+ ideas:['Follow the steps from Jagati to Singh Dwar','Tilt up to reveal the lotus ceiling','Compare the opening view with the dusk orbit']}
 ]
 export const profile='https://instagram.com/builtbyavinash'

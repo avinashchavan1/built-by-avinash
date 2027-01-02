@@ -2,6 +2,14 @@
 
 The public application is one responsive WebGL build. Desktop supports wheel, keyboard and pointer input. Mobile uses vertical swipes, a compact chapter bar, adjusted lens and separate portrait camera offsets. Use a browser with WebGL 2 and hardware acceleration. No server, service credentials or photo directory is needed for rendering.
 
+Guided playback covers the 249-second source timeline in 39 seconds of active play. Pause and resume preserve the current position. Manual controls and the 120 Hz frame archive use the original chapter positions.
+
+Press Space to play or pause. Hover or focus the faint Space hint to reveal the control. Touch screens show a dim icon. The live canvas renders at 3840 pixels on the long edge, including 3840 × 2160 on a 16:9 screen. This can reduce the frame rate on lower-powered devices. The existing archival PNGs keep their original dimensions.
+
+The production loader counts decoded JavaScript bytes, so the total can exceed the compressed network transfer. ETA uses average download speed plus the previous local setup duration, initially estimated at four seconds. For this loader, run the production build and use Vite preview. The development server loads separate modules and only shows the preparation state.
+
+After building, run `node tools/visit.mjs` from `projects/ram-mandir` to test a blocked download, first-frame visibility, desktop playback duration and mobile controls in Chrome.
+
 ## Transfer
 
 If the branch has reached the remote, use git pull --ff-only on main. Otherwise copy ram-mandir.bundle to the other machine. Keep the bundle private because it includes the entire project history. For a fresh checkout, run from the folder containing the bundle.

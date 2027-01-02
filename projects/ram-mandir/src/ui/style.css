@@ -35,3 +35,14 @@ footer.shrine small{display:none}
  button{height:36px;width:36px}
 }
 @media(max-height:500px){small{display:none}header{top:9px}h1{font-size:18px}footer{padding-top:12px}}
+.next.subtle{position:relative}
+.next.subtle:before{position:absolute;content:"Space";font:11px system-ui;letter-spacing:.5px;border:1px solid currentColor;border-radius:5px;padding:3px 9px;opacity:0}
+.next.subtle:not(:hover,:focus-visible,:active){background:transparent;border-color:transparent;backdrop-filter:none}
+.next.subtle:not(:hover,:focus-visible,:active)>*{opacity:0}
+.next.subtle:not(:hover,:focus-visible,:active):before{opacity:.34}
+@media(max-width:680px),(hover:none){
+ .next.subtle:before{display:none}
+ .next.subtle:not(:focus-visible,:active){background:transparent;border-color:transparent;backdrop-filter:none}
+ .next.subtle:not(:focus-visible,:active)>span{display:none}
+ .next.subtle:not(:focus-visible,:active)>svg{opacity:.36}
+}

@@ -1,6 +1,6 @@
 import {entranceVisibility} from "./visibility"
 import {prepareWalk} from './prepare'
-import {atTime,timeAt,duration,playbackInterval} from './tour'
+import {atTime,timeAt,duration,advancePlayback} from './tour'
 import {useLayoutEffect,useRef} from 'react'
 import {useThree} from '@react-three/fiber'
 import {DirectionalLight,Group,PerspectiveCamera} from 'three'
@@ -23,11 +23,9 @@ export function JourneyCamera({command,onStep,onPlaying}:{command:{step:Destinat
  const trim=entranceVisibility(scene.getObjectByName("Temple") as Group)
  const sun=scene.getObjectByName("sun") as DirectionalLight
  let current=0,target=0,speed=0,raf=0,last=0,touch=0,step=-1
- let playing=false,elapsed=0,yaw=0,tilt=0,dragging=false,startX=0,startY=0
- let travelDelta=0
- function restore(){travelDelta=0}
+ let playing=false,yaw=0,tilt=0,dragging=false,startX=0,startY=0
+ let startedAt=0,startPosition=0
  function pause(){
-  restore()
   delete surface.dataset.moving
   playing=false
   target=current
@@ -52,10 +50,7 @@ export function JourneyCamera({command,onStep,onPlaying}:{command:{step:Destinat
   raf=0
   const delta=last?Math.min(34,now-last):1000/motionDefaults.fps
   if(playing){
-   // Keep the same filter through the entrance, the turn after aarti
-   // and the closing circuit. Pausing clears its history in restore().
-   travelDelta=playbackInterval(travelDelta,last?now-last:delta)
-   elapsed=Math.min(duration,elapsed+travelDelta/1000)
+   const elapsed=advancePlayback(startPosition,now-startedAt)
    current=target=cursor(atTime(elapsed))
    if(elapsed>=duration)pause()
   }else{
@@ -80,7 +75,8 @@ export function JourneyCamera({command,onStep,onPlaying}:{command:{step:Destinat
  function toggle(){
   if(playing)return pause()
   if(current>=max)jump(0)
-  elapsed=timeAt(position(current))
+  startPosition=timeAt(position(current))
+  startedAt=performance.now()
   playing=true
   onPlaying(true)
   schedule()
@@ -119,7 +115,11 @@ export function JourneyCamera({command,onStep,onPlaying}:{command:{step:Destinat
  }
  function release(){dragging=false;schedule()}
  function key(e:KeyboardEvent){
-  if(e.code==='Space'&&!(e.target instanceof HTMLButtonElement)){e.preventDefault();toggle()}
+  if(e.code==='Space'&&!(e.target instanceof HTMLButtonElement&&e.target.matches(':focus-visible')&&!e.target.matches('.next'))){
+   e.preventDefault()
+   if(!e.repeat)toggle()
+   return
+  }
   if(e.ctrlKey||e.altKey||e.metaKey)return
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();scrub((e.key==='ArrowDown'?1:-1)*samples*.22)}
   if(e.key==='Home'||e.key==='End'){e.preventDefault();go(e.key==='Home'?0:max)}
@@ -166,7 +166,6 @@ export function JourneyCamera({command,onStep,onPlaying}:{command:{step:Destinat
   surface.removeEventListener('pointerdown',startLook)
   surface.removeEventListener('pointermove',look)
   surface.removeEventListener('lostpointercapture',release)
-  restore()
   delete surface.dataset.moving
   cancelAnimationFrame(raf);Reflect.deleteProperty(window,'capturePose')
   window.removeEventListener('hashchange',link)

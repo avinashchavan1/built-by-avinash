@@ -31,6 +31,7 @@ export function Controls({step,onSelect,playing}:{step:number,playing:boolean,on
  },[])
  useEffect(()=>{if(sound)chime()},[step,sound])
  function visit(i:Destination){show(false);onSelect(i)}
+ const playbackLabel=playing?'Pause':step===0?'Begin journey':step===end?'Replay':'Play'
  if(hidden)return null
  return <>
  <header><button onClick={()=>{if(playing)onSelect("pause");show(!menu)}} aria-label="Chapters">{menu?<X/>:<Menu/>}</button>
@@ -46,8 +47,8 @@ export function Controls({step,onSelect,playing}:{step:number,playing:boolean,on
  <h1 aria-live="polite">{stops[step].name}</h1></section>
  <aside>{step>0&&<button aria-label="Previous" onClick={()=>visit(step-1)}><ArrowLeft/></button>}
  {step>0&&step<end&&!playing&&<button aria-label="Next" onClick={()=>visit(step+1)}><ArrowRight/></button>}
- <button className="next" onClick={()=>visit(playing?'pause':'play')}>
- {playing?'Pause':step===0?'Begin journey':step===end?'Replay':'Play'}
+ <button className={playing||(step>0&&step<end)?'next subtle':'next'} aria-label={playbackLabel} aria-keyshortcuts="Space" title="Play or pause (Space)" onClick={()=>visit(playing?'pause':'play')}>
+ <span>{playbackLabel}</span>
  {playing?<Pause/>:step===end?<RotateCcw/>:<Play/>}</button></aside>
  <div>{stops.map((s,i)=><button key={s.id} aria-label={s.name} onClick={()=>visit(i)} aria-current={i<=step}/>)}</div></footer>
  </>

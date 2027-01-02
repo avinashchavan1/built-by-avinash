@@ -7,6 +7,12 @@ export const times=[0]
 for(const duration of seconds)times.push(times[times.length-1]+duration)
 export const duration=times[end]
 
+// Keep chapter positions and the 120 Hz archive on the original timeline.
+export const guidedSeconds=39
+export function advancePlayback(start:number,activeMs:number){
+ return Math.min(duration,start+Math.max(0,activeMs)*duration/(guidedSeconds*1000))
+}
+
 // Slow, continuous pushes at the full figure and the face. Allow three
 // circles of the lamp before starting the turn towards the portico.
 const knots=times.map((time,p)=>({time,p}))
@@ -50,12 +56,4 @@ export function offeringPhase(sec:number){
  const eased=(q<edge?q*q/(2*edge):q-edge/2)/(1-edge)
  const cycle=rounds*(t<.5?eased:1-eased)
  return cycle
-}
-
-// Smooth display intervals, never route coordinates. The same time value
-// must continue to drive the lens, the lamp, the arms and the sky.
-// Bound the input first so hidden-tab time never builds a catch-up queue.
-export function playbackInterval(previous:number,measured:number){
- const ms=Math.min(42,Math.max(0,measured))
- return previous===0?ms:previous+.21*(ms-previous)
 }

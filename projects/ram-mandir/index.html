@@ -1,1 +1,93 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Built by Avinash</title></head><body style="margin:0;background:#100f11"><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Shri Ram Janmabhoomi Mandir</title>
+<style>
+body{margin:0;background:#180e0a}
+#arrival{position:fixed;inset:0;z-index:1000;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse at center,#492417,#180e0a 75%);color:#ffe6b6;font:15px/1.5 system-ui,sans-serif}
+#arrival strong{font:normal clamp(36px,6vw,58px) Georgia,serif;margin:12px 0 6px}
+#arrival small{letter-spacing:.32em;color:#f1b564}
+#arrival p{margin:0;max-width:32ch;color:#f5d9bc}
+#arrival i{margin-top:26px;display:block;background:#ffffff26;overflow:hidden}
+#arrival i{width:min(280px,76vw);height:3px}
+#arrival i:before{content:"";display:block;background:#ffc674;width:var(--loaded,0%);height:100%}
+#arrival output{font:13px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#ffdaa1;margin-top:12px}
+#arrival.ready i:before{width:45%;animation:travel 1.25s ease-in-out infinite alternate}
+@keyframes travel{to{transform:translateX(123%)}}
+@media(prefers-reduced-motion:reduce){#arrival.ready i:before{animation:none;width:100%}}
+#arrival a{color:#ffd089;margin-top:18px}
+#arrival a[hidden]{display:none}
+</style>
+</head>
+<body>
+<div id="arrival" role="status">
+<small>AYODHYA</small>
+<strong>Ram Mandir</strong>
+<p>Loading the walkthrough…</p><i aria-hidden="true"></i>
+<output aria-live="off">Connecting…</output>
+<a hidden href="">Try again</a>
+</div>
+<div id="root" inert></div>
+<script>
+function loadingError(){
+ const panel=document.getElementById('arrival')
+ if(!panel)return
+ panel.querySelector('p').textContent='The 3D view couldn’t load. Check your connection and use a browser with WebGL 2 enabled.'
+ panel.querySelector('i')?.remove()
+ panel.querySelector('output')?.remove()
+ panel.querySelector('a').hidden=false
+}
+window.addEventListener('error',loadingError,{once:true})
+async function loadEntry(src,total){
+ const panel=document.getElementById('arrival')
+ const status=panel.querySelector('output')
+ const mb=bytes=>(bytes/1e6).toFixed(2)+' MB'
+ const started=performance.now()
+ // First-run estimate from a cold Chrome render. Learn this device's
+ // preparation time once the first frame has been presented.
+ let setupMs=4000
+ try{setupMs=Number(localStorage.getItem('mandir.setupMs'))||setupMs}catch{}
+ let loaded=0
+ function report(){
+  const ms=performance.now()-started
+  const seconds=loaded?Math.ceil((ms*(total-loaded)/loaded+setupMs)/1000):0
+  const eta=loaded&&(ms>150||loaded===total)?'ETA ~'+Math.max(1,seconds)+'s':'Estimating…'
+  status.textContent=mb(loaded)+' / '+mb(total)+' · '+eta
+  panel.style.setProperty('--loaded',100*loaded/total+'%')
+ }
+ report()
+ const timer=setInterval(report,300)
+ const chunks=[]
+ try{
+  const response=await fetch(src)
+  if(!response.ok||!response.body)throw Error('Walkthrough unavailable')
+  const reader=response.body.getReader()
+  for(;;){
+   const {done,value}=await reader.read()
+   if(done)break
+   chunks.push(value)
+   loaded+=value.byteLength
+   report()
+  }
+  if(loaded!==total)throw Error('Incomplete walkthrough')
+ }finally{clearInterval(timer)}
+ const preparing=performance.now()
+ window.addEventListener('mandir-ready',()=>{
+  const elapsed=performance.now()-preparing
+  if(elapsed>0&&elapsed<60000&&!document.hidden){
+   try{localStorage.setItem('mandir.setupMs',String(Math.round(elapsed)))}catch{}
+  }
+ },{once:true})
+ panel.classList.add('ready')
+ panel.querySelector('p').textContent='Preparing the temple…'
+ const moduleUrl=URL.createObjectURL(new Blob(chunks,{type:'text/javascript'}))
+ try{await import(moduleUrl)}finally{URL.revokeObjectURL(moduleUrl)}
+}
+/* load-entry */
+</script>
+<script type="module" src="/src/main.tsx" onerror="loadingError()"></script>
+</body>
+</html>

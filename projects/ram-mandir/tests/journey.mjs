@@ -62,7 +62,7 @@ assert.equal(sceneAt(16).night,0)
 assert.equal(sceneAt(16.5).night,.5)
 assert.equal(sceneAt(17).night,1)
 const tourBundle=await build({entryPoints:['src/camera/tour.ts'],bundle:true,write:false,format:'esm'})
-const {times,duration,atTime,timeAt,offeringPhase,playbackInterval}=await import('data:text/javascript;base64,'+Buffer.from(tourBundle.outputFiles[0].contents).toString('base64'))
+const {times,duration,atTime,timeAt,offeringPhase,guidedSeconds,advancePlayback}=await import('data:text/javascript;base64,'+Buffer.from(tourBundle.outputFiles[0].contents).toString('base64'))
 assert.equal(times.length,stops.length)
 times.forEach((time,i)=>assert.equal(atTime(time),i))
 for(let frame=1;frame<=duration*120;frame++){
@@ -85,6 +85,13 @@ assert.equal(times[12],126)
 assert.equal(atTime(times[12]+36),12.21)
 assert.equal(atTime(times[12]+48),12.34)
 assert.equal(duration,249)
+assert.equal(guidedSeconds,39)
+assert.equal(advancePlayback(0,19500),duration/2)
+assert.equal(advancePlayback(duration/2,19500),duration)
+assert.equal(advancePlayback(0,39000),duration)
+assert.equal(advancePlayback(0,41000),duration)
+assert.equal(advancePlayback(12,-5),12)
+
 assert.ok(atTime(times[10]+7)<10.07)
 for(const a of [.46,1.6]){
  for(const start of [0,6.5,14.5]){
@@ -183,24 +190,14 @@ for(const [a,b] of [[3.55,3.91],[9.62,9.84],[12.39,12.60],[13.24,13.51]]){
 for(const i of [0,3,10,11,12,14,17])assert.equal(floorWeight(i),0)
 for(const i of [4,7,9,13])assert.equal(floorWeight(i),1)
 
-// Uneven callbacks on the stairs used to move the lens by alternating
-// long and short steps. Check both local jitter and long-term timing.
-for(const hz of [24,30,60,120]){
- const ms=1000/hz
- assert.equal(playbackInterval(0,ms),ms)
- assert.equal(playbackInterval(ms,ms),ms)
+// Irregular display callbacks must not extend the guided visit.
+for(const hz of [15,24,30,60,120]){
+ let ms=0
+ for(let i=0;ms<39000;i++)ms+=(i%2?1.3:.7)*1000/hz
+ assert.equal(atTime(advancePlayback(0,ms)),end)
+ assert.ok(ms<40000)
 }
-let filtered=25,total=0,worst=0
-for(let i=0;i<600;i++){
- const next=playbackInterval(filtered,i%2?17:33)
- worst=Math.max(worst,Math.abs(next-filtered))
- total+=next
- filtered=next
-}
-assert.ok(worst<2.3&&Math.abs(total-15000)<5)
-assert.ok(playbackInterval(filtered,5000)<30)
-assert.equal(playbackInterval(0,5000),42)
-console.log('Guided playback interval smoothing and stall limits passed')
+console.log('Guided visit finishes within 40 seconds')
 
 // Keep the entrance, hands, tray and doorway on the original near plane.
 // Out on the orbit a millimetre at 100 m must span a full depth step.

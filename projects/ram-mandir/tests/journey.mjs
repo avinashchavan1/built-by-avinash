@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {build} from 'esbuild'
 const bundle=await build({stdin:{contents:"export * from './src/camera/layout';export * from '../../shared/view';export * from './src/location'",resolveDir:process.cwd()},bundle:true,write:false,format:'esm'})
-const {entranceCamera,stops,sightlineToPlane,sample,end,sceneAt,locationDesign}=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].contents).toString('base64'))
+const {entranceCamera,stops,sightlineToPlane,sample,end,sceneAt,floorWeight,locationDesign}=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].contents).toString('base64'))
 assert.ok(stops.length>1)
 for(const aspect of [1.78,.46,.412]){
  const camera=entranceCamera(aspect)
@@ -170,3 +170,15 @@ for(let i=300;i<=3300;i++){
  assert.ok(Math.abs(offeringPhase(t+.01)-offeringPhase(t)-angularStep)<1e-10)
 }
 console.log('Dusk circuit and steady aarti cadence passed')
+
+// Scrub over every reflection boundary in both directions.
+for(const [a,b] of [[3.55,3.91],[9.62,9.84],[12.39,12.60],[13.24,13.51]]){
+ const direction=Math.sign(floorWeight(b)-floorWeight(a))
+ assert.equal(Math.abs(direction),1)
+ for(let i=1;i<=240;i++){
+  const t=a+(b-a)*i/240,delta=direction*(floorWeight(t)-floorWeight(t-(b-a)/240))
+  assert.ok(delta>=-1e-12&&delta<.007)
+ }
+}
+for(const i of [0,3,10,11,12,14,17])assert.equal(floorWeight(i),0)
+for(const i of [4,7,9,13])assert.equal(floorWeight(i),1)

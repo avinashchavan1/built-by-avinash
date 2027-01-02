@@ -99,3 +99,7 @@ Keep one object from pickup to handoff. Track the handle against the hand while 
 ### Slow frames at a polished floor
 
 When a doorway runs slower than a large exterior despite a low triangle count, count submissions across the whole frame. A mirror can reset renderer statistics halfway through the main pass. Group decorations by physical location and exclude only shapes hidden from the reflected view. Compare the approach and reverse path at each boundary. If distant relief folds continuously, test that every triangle skipped by the shorter index range has already collapsed and that the surviving vertices keep their normals and colours.
+
+### Doorways that flash during a slow approach
+
+Hold the camera still and toggle each suspected group in a local test. A doorway may frame distant surfaces through a narrow opening even after the viewer has crossed its threshold. Split long arcades into smaller spatial batches. Fade the contribution of a reflected floor to zero before retiring its secondary camera. Compare adjacent frames on both sides of the old and new boundaries at landscape and portrait aspect ratios. Check ordinary camera motion nearby as a control.

@@ -149,9 +149,11 @@ export function marble(){
  mirror.position.set(0,5.173,-17)
  mirror.name='Polished floor'
  const mat=mirror.material as T.ShaderMaterial
+ mat.uniforms.floorWeight={value:1}
+ mirror.userData.weight=mat.uniforms.floorWeight
  mat.transparent=true
  mat.depthWrite=false
- mat.fragmentShader=mat.fragmentShader.replace('gl_FragColor = vec4( blendOverlay( base.rgb, color ), 1.0 );',`
+ mat.fragmentShader='uniform float floorWeight;\n'+mat.fragmentShader.replace('gl_FragColor = vec4( blendOverlay( base.rgb, color ), 1.0 );',`
   vec2 uv=vUv.xy/vUv.w;
   vec3 light=base.rgb*.2;
   for(int i=0;i<8;i++){
@@ -160,7 +162,7 @@ export function marble(){
   }
   // More light returns at grazing angles on the polished floor.
   float grazing=1.-clamp(1.6/max(.01,vUv.w),0.,1.);
-  gl_FragColor=vec4(light,.13+.265*grazing*grazing);
+  gl_FragColor=vec4(light,floorWeight*(.13+.265*grazing*grazing));
  `)
  return mirror
 }

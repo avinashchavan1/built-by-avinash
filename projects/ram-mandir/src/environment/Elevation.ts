@@ -114,6 +114,7 @@ export function elevations(root:T.Group){
   install(root,wing,15.33*s,11.87,-29,s*Math.PI/2)
   install(root,upper,12.76*s,11.87,-17.1,s*Math.PI/2)
  }
+ root.userData.pavilions=root.children.slice()
  // Repeated scalloped arcades along the enclosure, with stone finials.
  put(arch,pink,0,0,0,4.96,5,4)
  put(cube,trim,0,5.04,0,5,.3,1.94)
@@ -208,16 +209,21 @@ export function elevations(root:T.Group){
    for(let n=0;n<9;n++)put(petal,trim,k*.449,.031+n*.045,z,.019,.027,.015,.47*k)
   }
  }
- const arcade=new T.InstancedMesh(finish(),new T.MeshStandardMaterial({vertexColors:true}),36)
+ // Bound each run independently. The front arch remains in the
+ // frustum after the camera has crossed the first step inside.
+ const gallery=finish()
+ const stone=new T.MeshStandardMaterial({vertexColors:true})
+ const runs=new Map<string,T.Matrix4[]>()
 
  const node=new T.Object3D()
- let count=0
  function span(x:number,z:number,width:number,yaw=0){
   node.position.set(x,7.99,z)
   node.rotation.y=yaw
   node.scale.set(width,3.35,3.5)
   node.updateMatrix()
-  arcade.setMatrixAt(count++,node.matrix)
+  const key=[Math.round(x/8),Math.round(z/8)].join('/')
+  if(!runs.has(key))runs.set(key,[])
+  runs.get(key)!.push(node.matrix.clone())
  }
  span(0,-1.12,5.64)
  for(const s of sides){
@@ -229,7 +235,10 @@ export function elevations(root:T.Group){
    span(s*15.22,-7-i*4,4,s*Math.PI/2)
   }
  }
- arcade.count=count
- arcade.castShadow=arcade.receiveShadow=true
- root.add(arcade)
+ for(const poses of runs.values()){
+  const arcade=new T.InstancedMesh(gallery,stone,poses.length)
+  poses.forEach((pose,i)=>arcade.setMatrixAt(i,pose))
+  arcade.castShadow=arcade.receiveShadow=true
+  root.add(arcade)
+ }
 }

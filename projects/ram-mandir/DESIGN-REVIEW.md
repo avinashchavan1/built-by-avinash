@@ -1,6 +1,6 @@
 # Ram Mandir walkthrough · realism checklist
 
-**Pass 25** · 18 visual tasks verified, 12 camera timings tested and 15 visual items still open. See the latest notes at the end for limitations. Current timings supersede the earlier passes.
+**Pass 26** · 18 visual tasks verified, 12 camera timings tested and 15 visual items still open. See the latest notes at the end for limitations. Current timings supersede the earlier passes.
 
 Work from the top down. An unchecked item is still open, including work under review. Record the evidence and remaining discrepancies after each pass. Keep the previous working version until the new one has been checked.
 
@@ -248,3 +248,11 @@ All 2,355 visitors were present in the scene. Across 341 camera positions there 
 - Tried a lower subdivision count on the live flowers and pillars. The short entrance sample came to 17 fps, with less detail. Kept the higher fidelity version in both the live build and the archive. Repeated longer entrance tests still recorded 14–16 fps. All 15 visual items remain open.
 - The production build and project tests passed. Seven studio tests passed. The build warns about the 3.45 MB JavaScript chunk. A clean extraction of the responsive ZIP opened in Chrome at 1366 × 768. Verified keyboard reversal, six direct chapter links at 390 × 844 and a reload back to the opening. No physical phone was tested.
 - Validated the 14-part guide structure and text equivalence of the Word and Markdown copies. Inspected all three rendered pages. A recreation using the prompt alone has not been tested.
+
+## Pass 26 · Entrance and exit continuity
+
+- Split the outer arcade into spatial batches. Kept the side openings and visible arches in view after crossing the threshold. Removed two coincident corner pillars. Only the overhead pavilions are screened separately while looking up from the aisle.
+- The marble reflection now fades over four intervals in both directions. The reflection camera can stop once its contribution reaches zero. The same floor, lamps and columns remain resident.
+- Compared pairs of WebGL frames separated by 0.00002 route units with the visitors held still. Counted RGB channels changing by more than 22 levels out of 255. At 1080 × 680, the crossing at 3.70 fell from 49,768 to 1,779, at 3.92 from 13,917 to 1,606, and at 13.37 from 13,449 to 1,789. The corresponding portrait results at 390 × 844 were 781, 608 and 513. This measures local changes including ordinary movement of edges. It cannot certify flicker-free playback. The fast turn near 12.48 still shows a larger difference and needs a separate camera check.
+- Singh Dwar measured 18–19 fps across three short runs on Chrome. The full geometry including the visible arch sections cost 7.59 million submitted triangles in both passes combined. The lamp shader experiment gave no repeatable gain and was reverted. The 60 fps target remains open.
+- Both 120 Hz tracks and all 36 stop frames verified. The exporter now writes to a temporary directory first. The original archive survives a failed capture. Run node tools/continuity.mjs and node tools/continuity.mjs --phone from the project directory for the two browser checks. All 15 visual items remain in review.

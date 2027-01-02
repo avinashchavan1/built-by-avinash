@@ -7,7 +7,7 @@ import {elevations} from './Elevation'
 import {createCarving} from './Carving'
 import {useMemo} from 'react'
 import * as T from 'three'
-import {sceneAt} from '../location'
+import {floorWeight,sceneAt} from '../location'
 
 const stone=0xe9ae96,light=0xffdfbc,shade=0xb97458,gold=0xffae32,red=0xa01d19,flame=0xffec99
 const sides=[-1,1],tau=Math.PI*2
@@ -249,7 +249,7 @@ function temple(){
   for(let i=0;i<=10;i++)if(i!==6) pillar(s*15.22,5.12,-5-i*4)
   for(let i=0;i<7;i++)pillar(s*6.22,5.12,-1-i*4)
   pillar(s*2.8,5.12,-1)
-  for(const x of [10.72,15.22])pillar(s*x,5.12,-5)
+  pillar(s*10.72,5.12,-5) // The outer corner already starts the long colonnade.
   for(let i=0;i<6;i++)pillar(s*3.6,5.12,-6-i*4)
   cornice(s*10.27,11.12,-25.25,11.85,40.5)
   block(stone,s*10.27,11.44,-7.94,11.2,.75,5.92)
@@ -723,12 +723,14 @@ export function animateHall(scene:T.Scene,position:number){
  const temple=scene.getObjectByName('Temple')!
  temple.userData.floodlight.value=T.MathUtils.smoothstep(night,.04,.95)
  const parts=temple.userData.sections
- // Beyond the front arch the sandstone walls screen the exterior friezes.
- const aisle=position>3.92&&position<12.48
+ // Only the upper pavilions are screened by the mandap ceiling.
+ // Side openings still reveal the court, especially in portrait.
+ const shell=scene.getObjectByName('Outer masonry')!
+ for(const pavilion of shell.userData.pavilions)pavilion.visible=position<3.68||position>12.48
  for(const part of parts.sealed)part.visible=!sanctuary
  for(const name of ['Outer masonry','Interior garlands','visitors']){
   const obj=scene.getObjectByName(name)
-  if(obj)obj.visible=!sanctuary&&!(aisle&&name==="Outer masonry")
+  if(obj)obj.visible=!sanctuary
  }
  // The hall ceiling occludes the upper storeys and roof garlands.
  const underRoof=position>3.92&&position<13.1
@@ -736,7 +738,9 @@ export function animateHall(scene:T.Scene,position:number){
  for(const part of parts.upper)part.visible=!underRoof
  for(const part of flowers.exterior)part.visible=!sanctuary
  for(const part of flowers.roofs)part.visible=!underRoof
- scene.getObjectByName('Polished floor')!.visible=position>3.7&&position<13.37 && (position<9.84 || position>12.39)
+ const floor=scene.getObjectByName('Polished floor')!
+ floor.userData.weight.value=floorWeight(position)
+ floor.visible=floor.userData.weight.value>0
  scene.getObjectByName('Sanctuary panels')!.visible=position>8.85 && position<13.38
  scene.getObjectByName('Ram Lalla')!.visible=open>0 && position<13.54
  const festival=scene.getObjectByName('festival') as T.Mesh<T.BufferGeometry,T.MeshBasicMaterial>

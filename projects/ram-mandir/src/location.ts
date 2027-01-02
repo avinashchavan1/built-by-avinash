@@ -33,3 +33,12 @@ export function sceneAt(position:number){
  const t=position-1
  return {open:fade(t,8,8.48),night:fade(position,16,17),tilak:fade(t,9,10)*(1-fade(t,10,11)),bell:Math.sin(t*19)*fade(t,2.7,3)*(1-fade(t,3,3.6))}
 }
+
+// The floor can still occupy the bottom of the frame while stepping
+// through a doorway. Change its contribution before retiring the pass.
+export function floorWeight(position:number){
+ const enter=fade(position,3.55,3.91)
+ const retreat=1-fade(position,9.62,9.84)
+ const exit=fade(position,12.39,12.60)*(1-fade(position,13.24,13.51))
+ return enter*retreat+exit
+}

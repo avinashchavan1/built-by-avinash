@@ -1,6 +1,6 @@
 # Ram Mandir walkthrough · realism checklist
 
-**Pass 26** · 18 visual tasks verified, 12 camera timings tested and 15 visual items still open. See the latest notes at the end for limitations. Current timings supersede the earlier passes.
+**Pass 27** · 18 visual tasks verified, 12 camera timings tested and 15 visual items still open. See the latest notes at the end for limitations. Current timings supersede the earlier passes.
 
 Work from the top down. An unchecked item is still open, including work under review. Record the evidence and remaining discrepancies after each pass. Keep the previous working version until the new one has been checked.
 
@@ -263,3 +263,10 @@ All 2,355 visitors were present in the scene. Across 341 camera positions there 
 - Alternating 17 and 33 ms test callbacks over 15 seconds produced a maximum adjacent interval change of 2.03 ms and cumulative drift of 3.53 ms. This is a controlled timing test. A long stall is capped at 42 ms before filtering, so slow devices can take longer than 249 seconds.
 - On the production build at 1080 × 680, 120 sampled callbacks per chapter gave 28.1 advancing callbacks/s at Singh Dwar, 45.8 at aarti and 40.8 on the orbit. The 95th percentile intervals were 50, 33.4 and 33.4 ms. Pause, hold and resume passed at each location. These are live camera callback measurements, separate from the fixed-position renderer probes. They do not establish a constant displayed frame rate.
 - Recheck after building with node tools/playback.mjs from the project directory. The live clock change preserves every pose in both frame archives. Project checks, seven studio tests and the extracted responsive ZIP passed.
+
+## Pass 27 · Forecourt and orbit shimmer
+
+- At an exterior viewing distance of 100 metres the old 35 mm near plane could place surfaces about 17 mm apart in the same 24-bit depth interval. Increased the near distance to one metre in the opening and closing wide shots. It returns smoothly to 35 mm before the guardian encounter and stays there through the exit stairs. Position, lens, geometry, artwork and timings are unchanged.
+- With crowd movement paused, compared the same pair of frames at each of 0.5, 16.25, 16.5 and 16.75. A camera change of 0.000001 route units produced 21,540 sharp RGB channel changes with the old projection and 3,461 with the new one at 1080 × 680. At 390 × 844 the corresponding totals were 13,352 and 1,511. This is a test of depth stability during small camera movements. It does not measure frame rate or prove the entire tour is free of flicker.
+- Tested the camera near plane at 17,001 points and reviewed the front and closing frames at both aspect ratios. Both frame archives, all 36 stop images, production build, extracted ZIP, mobile navigation checks and seven studio tests passed.
+- Two performance experiments were discarded. Equivalent folded triangles accounted for only 32,092 of 7.59 million submissions at the entrance. Changing opaque draw order produced roughly 28 callbacks/s with both strategies. Entrance performance and the 15 visual items remain open.

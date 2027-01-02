@@ -103,3 +103,7 @@ When a doorway runs slower than a large exterior despite a low triangle count, c
 ### Doorways that flash during a slow approach
 
 Hold the camera still and toggle each suspected group in a local test. A doorway may frame distant surfaces through a narrow opening even after the viewer has crossed its threshold. Split long arcades into smaller spatial batches. Fade the contribution of a reflected floor to zero before retiring its secondary camera. Compare adjacent frames on both sides of the old and new boundaries at landscape and portrait aspect ratios. Check ordinary camera motion nearby as a control.
+
+### Shimmer in distant stonework
+
+If a tiny camera movement produces large changes on distant paving, freeze animated figures and compare the same movement with two near-plane distances. Measure how many RGB channels change sharply. Where the camera has clear air ahead, increase the near distance smoothly and release it before close approaches. Verify both viewport orientations and check for clipped foreground edges. Keep the path and artwork fixed for the comparison.

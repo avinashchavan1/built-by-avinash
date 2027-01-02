@@ -131,10 +131,19 @@ export function sample(t:number,aspect:number){
   heading:aim+.021*portrait*(1-MathUtils.smoothstep(p,0,1))-.046*space,
   pitch:pitch(i,u)+.062*Math.sin(Math.PI*u)**2*(i===15?1:0),fov:lens(i,u)-4.6*still+MathUtils.clamp((1.25-aspect)*24,0,22)*(1-.93*closeup)}
 }
+// A 35 mm near plane resolves the doorway and the close portrait, but at
+// 100 metres two surfaces 17 mm apart can share a 24-bit depth value.
+// Move the plane out only in the open court and on the high orbital rail.
+export function nearPlane(t:number){
+ const approach=1-MathUtils.smoothstep(t,1.55,1.96)
+ const orbit=MathUtils.smoothstep(t,15.24,15.88)
+ return MathUtils.lerp(.035,1,Math.max(approach,orbit))
+}
 export function placeCamera(camera:PerspectiveCamera,t:number){
  const p=sample(t,camera.aspect)
  camera.position.set(p.x,p.y,p.z)
  camera.rotation.set(p.pitch,-p.heading,0,'YXZ')
+ camera.near=nearPlane(t)
  camera.fov=p.fov
  camera.updateProjectionMatrix()
 }

@@ -66,3 +66,5 @@ Pass 24. Preserve the entrance view of Swarna Dwar. Model the paired elephants a
 Pass 25. The interactive build uses a continuous responsive camera. The offline frame archive covers the same 249-second route at 120 samples per second for 16∶9 and 9∶16. Each stream contains 29,880 records and each set of 18 PNGs includes the exact 249-second endpoint. Keep the archive outside the public web files. The Google Docs handoff uses BUILD-GUIDE.docx and BUILD-GUIDE.md. See HANDOFF.md for the other machine.
 
 Pass 26. Keep the arcade visible through its natural exit from the frame. Fade the reflected floor before stopping the second camera. Check both portrait and landscape playback around the threshold. The stop images and deployment ZIP are refreshed with the source in this pass.
+
+Pass 27. Derive the near plane from route position with nearPlane in src/camera/layout.ts, including when replaying archived rows. Keep a one-metre near plane for the high views and 35 mm from the guardians through the exit stairs. Measure depth shimmer separately from playback speed.

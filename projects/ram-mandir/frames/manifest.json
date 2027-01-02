@@ -27,7 +27,7 @@
       "stops": [
         {
           "path": "frames/web/01-temple.png",
-          "sha256": "9110ca7e5fbc93cbb95eabec8d840eaeb977597142367aab24367b998dd01628",
+          "sha256": "381ece581af33aeabf73a41d61d0b28c72f5b5d515de970a9e21fb90db475471",
           "pose": [
             0,
             0,
@@ -46,7 +46,7 @@
         },
         {
           "path": "frames/web/02-approach.png",
-          "sha256": "a11f7a5d4b79db0ea60e295907ccacca0efe8b0d2dd3080ef2d61217af436424",
+          "sha256": "17de34c0d7f754cdf245468948ffe3782e82cf8e5d75c0bd5cb23116db84e514",
           "pose": [
             10,
             1,
@@ -217,7 +217,7 @@
         },
         {
           "path": "frames/web/11-darshan.png",
-          "sha256": "9063115dbc278c7b67be4f49dc09fb78bad0379c487125b808115c47e66a74c9",
+          "sha256": "e3b67e549cd2ecb797f397a545bfc4f276d25aebf0d86d3a967702da2a1356ed",
           "pose": [
             85,
             10,
@@ -255,7 +255,7 @@
         },
         {
           "path": "frames/web/13-aarti.png",
-          "sha256": "dbde30b70cce6ed90f7c88a442acc83da56a37736eac82c09409396e81cdb063",
+          "sha256": "02eb31706e203b611fa207a5c9b4523845328bd77349758605f0755a0eb2a8e3",
           "pose": [
             126,
             12,
@@ -331,7 +331,7 @@
         },
         {
           "path": "frames/web/17-orbit.png",
-          "sha256": "87d525791625f6c43bba23b16dc02cc3444a18faba13a99ac7c6f56015944f4b",
+          "sha256": "051fae9455af0566bef1812b7916b3cb3bfc44c64ad0ecafbc33d5b555a09356",
           "pose": [
             214,
             16,
@@ -350,7 +350,7 @@
         },
         {
           "path": "frames/web/18-twilight.png",
-          "sha256": "97434689c08ca806029ef60e5594b0fdedcaa6f02a5ff160ac16176df1cfe9e2",
+          "sha256": "21f4bd2761c2a61cfce333f9502c57b70b3b8455d9b4a0929dfff26e7b77bb0c",
           "pose": [
             249,
             17,
@@ -377,7 +377,7 @@
       "stops": [
         {
           "path": "frames/mobile/01-temple.png",
-          "sha256": "bcc52e320c7bf2e74a871de4bf4363ffcfa67dfe9af77bd1cd6330e603343c1c",
+          "sha256": "b0bcbc926092fa5ba63ef5be0e16c73699a63cea253973f9bcf83e77ac4e9e79",
           "pose": [
             0,
             0,
@@ -396,7 +396,7 @@
         },
         {
           "path": "frames/mobile/02-approach.png",
-          "sha256": "85357a6ad1bb02c2e2a80c7f3b258e0b1631c1195be4b329e12e7557d5e06df3",
+          "sha256": "6e8c6838dec461e6407c6ef67b67549eb3785246cfd302f9667337a6fcc8d4e9",
           "pose": [
             10,
             1,
@@ -605,7 +605,7 @@
         },
         {
           "path": "frames/mobile/13-aarti.png",
-          "sha256": "a42847fc2dcf587a9a9c8af8494716b45bf82c535990393c89519c399bb03905",
+          "sha256": "f9eb79e09139f375b830a663008f5b4b93e33040717537fef609b26cb485a29b",
           "pose": [
             126,
             12,
@@ -681,7 +681,7 @@
         },
         {
           "path": "frames/mobile/17-orbit.png",
-          "sha256": "f6d1eac35f55abcf7ae5166d129274c83f3c147e964e201c8744771c139069de",
+          "sha256": "bc9f72d1bff19265ae80ee12351497f50b191dd829ddf92795aaccf0dda77841",
           "pose": [
             214,
             16,
@@ -700,7 +700,7 @@
         },
         {
           "path": "frames/mobile/18-twilight.png",
-          "sha256": "c62a18fd038978ee03ef55195206efdce0aac08ddbc7500b041c0f40d721a8b7",
+          "sha256": "185c6bc15ab9863a70271ff2ed422757d5b2662d6a8aa3c542aa0fc9c0369290",
           "pose": [
             249,
             17,

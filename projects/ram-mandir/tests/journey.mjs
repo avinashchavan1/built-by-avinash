@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {build} from 'esbuild'
 const bundle=await build({stdin:{contents:"export * from './src/camera/layout';export * from '../../shared/view';export * from './src/location'",resolveDir:process.cwd()},bundle:true,write:false,format:'esm'})
-const {entranceCamera,stops,sightlineToPlane,sample,end,sceneAt,floorWeight,locationDesign}=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].contents).toString('base64'))
+const {entranceCamera,nearPlane,placeCamera,stops,sightlineToPlane,sample,end,sceneAt,floorWeight,locationDesign}=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].contents).toString('base64'))
 assert.ok(stops.length>1)
 for(const aspect of [1.78,.46,.412]){
  const camera=entranceCamera(aspect)
@@ -201,3 +201,23 @@ assert.ok(worst<2.3&&Math.abs(total-15000)<5)
 assert.ok(playbackInterval(filtered,5000)<30)
 assert.equal(playbackInterval(0,5000),42)
 console.log('Guided playback interval smoothing and stall limits passed')
+
+// Keep the entrance, hands, tray and doorway on the original near plane.
+// Out on the orbit a millimetre at 100 m must span a full depth step.
+for(const aspect of [16/9,9/16]){
+ const camera=entranceCamera(aspect)
+ for(const t of [0,.5,1,2,4,6,8,9,10,11,12,12.48,13,14,15,16,16.75,17]){
+  placeCamera(camera,t)
+  const wide=t<=1||t>=16
+  assert.equal(camera.near,wide?1:.035)
+  if(wide){
+   const depth=z=>(1/camera.near-1/z)/(1/camera.near-1/camera.far)
+   assert.ok((depth(100.001)-depth(100))*0xffffff>1)
+  }
+ }
+}
+for(let i=1;i<=17000;i++){
+ const a=nearPlane((i-1)/1000),b=nearPlane(i/1000)
+ assert.ok(b>=.035&&b<=1&&Math.abs(a-b)<.004)
+}
+console.log('Forecourt depth precision and close-up clearance passed')

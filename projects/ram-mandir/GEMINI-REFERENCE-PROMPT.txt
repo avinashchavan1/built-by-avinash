@@ -1,0 +1,15 @@
+Research the completed Shri Ram Janmabhoomi Mandir in Ayodhya, Uttar Pradesh, India, for an accurate 3D reconstruction. Find real, publicly released photographs and videos only. Do not generate, redraw, upscale or colourise anything. Exclude CGI, artist impressions, replicas, construction progress, unrelated temples and duplicates. Prefer official Trust releases and high-resolution originals from credited photographers. Respect photography restrictions.
+
+Please organise the results into these folders.
+
+1. Exterior — Full uncropped front, back, both sides, all four corners and high oblique views. Especially important is a single wide rear view showing the main shikhara, both side galleries, the entire plinth and the outer enclosure together. Show exactly where the arched corridors begin and end. Distinguish attached corridors from the separate perimeter walkway. Include a published plan or elevations with dimensions if available.
+
+2. City — Public panoramic or aerial photos looking outward beyond the enclosure in all four cardinal directions. Include nearby rooflines, streets, building heights, trees and distant landmarks. Label direction only where verified.
+
+3. Carvings — Straight-on, high-resolution overlapping photos of the plinth narrative panels, legible plaques and inscriptions, full individual pillars, ceiling details and both sides of the golden sanctuary doors. Include the context shot for each close-up.
+
+4. Entrance sculptures — Separate full front, profile, three-quarter and rear views of the actual elephant, lion, Hanuman and Garuda at the main staircase. Include their bases, ornaments, poses and a wide shot showing each sculpture’s position.
+
+5. Darshan — Officially released photos of Ram Lalla in yellow dhoti and red stole, including the face, eyes, smile, both hands, crown, jewellery, garlands and altar from front and three-quarter angles. Find an uninterrupted public video showing one full aarti cycle, including the pujari’s hand grip and clothing, with timestamps.
+
+Prioritise the latest completed state and neutral daylight. Separate festival decoration from permanent architecture. For each item provide the original page URL, direct full-resolution file URL where available, photographer or publisher, capture date or publication date clearly distinguished, direction and a short description. Do not invent missing information. Give me a downloadable ZIP with numbered originals wherever permitted, plus a CSV source index and a list of missing views. If ZIP export is unavailable, provide working direct links in a table.

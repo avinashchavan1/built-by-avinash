@@ -119,3 +119,7 @@ The hosted Idea Vault uses one private shortlist per Launch Kit. Preserve its st
 Every durable save in the signed-in 3D Studio must sync across devices automatically. This includes picks, drafts, edits, links, status, preferences and future saved content. Apply this to new features and changes without another request. Use the private Launch Kit store behind the existing session gate. Keep credentials, device permissions, sign-in sessions and transient camera or navigation state device-specific. Never expose private Studio data to public experiences.
 
 Use stable project and record IDs. Merge field changes and preserve removals. Import older local data once without replacing newer shared edits. Browser storage is a cache and offline queue only. Show pending or failed saves, retry after reconnection and refresh on focus. Show synced only after server confirmation. Verify with two independent browser sessions, concurrent changes, reload, offline recovery and signed-out denial before release.
+
+### Portraits carved in stone
+
+When eyelids or a lip seam read as attached shapes, align the camera with the original close-up and compare the silhouette and the boundaries of the light on each plane. Fit continuous depth over a sculpted base. Constrain slope and curvature so highlights cannot turn into deep grooves. Inspect a second viewpoint and a moving light, then check the near and far mesh levels with the normal walkthrough controls. For a geometry-only project, confirm the renderer makes no image requests.

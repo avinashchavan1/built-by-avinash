@@ -1,0 +1,32 @@
+{
+  "public/Rocketbox-LICENSE.txt": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox, copyright 2020 Microsoft",
+    "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352"
+  },
+  "src/people/Male_Adult_09.json": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox, copyright 2020 Microsoft",
+    "sha256": "9eb7c334ce9f33ba88960caea66004e040f2aeb63ec1495c622bd47a6ac88089"
+  },
+  "src/people/Female_Adult_08.json": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox, copyright 2020 Microsoft",
+    "sha256": "7d7102718b747a79b68fe096d193c05635600f6b551d3c5cad60d1dc42f3ea00"
+  },
+  "src/people/Male_Adult_15.json": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox, copyright 2020 Microsoft",
+    "sha256": "4c3e53483ab1ce6edf69f969f1fa5acdf995074e0a6d61dd6b9f8bc000383f99"
+  },
+  "src/people/Female_Adult_04.json": {
+    "status": "approved",
+    "terms": "MIT",
+    "credit": "Microsoft Rocketbox, copyright 2020 Microsoft",
+    "sha256": "6aed1b576e12d5736b666a8cdcd0821d7dfdace93561920a51c6106a059cea0d"
+  }
+}

@@ -95,3 +95,7 @@ When buildings have a painted-on look, inspect the silhouette of a shadow under 
 ### When luggage appears to float during a transfer
 
 Keep one object from pickup to handoff. Track the handle against the hand while held, then derive the height from the lowest wheel, shell or strap as the case rotates. Hold the object still while the scale responds. Move it only after the display confirms acceptance. Sample the door sweep and belt lip in both directions and check the hand and readout at phone width.
+
+### Slow frames at a polished floor
+
+When a doorway runs slower than a large exterior despite a low triangle count, count submissions across the whole frame. A mirror can reset renderer statistics halfway through the main pass. Group decorations by physical location and exclude only shapes hidden from the reflected view. Compare the approach and reverse path at each boundary. If distant relief folds continuously, test that every triangle skipped by the shorter index range has already collapsed and that the surviving vertices keep their normals and colours.

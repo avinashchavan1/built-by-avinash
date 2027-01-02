@@ -68,3 +68,5 @@ Pass 25. The interactive build uses a continuous responsive camera. The offline 
 Pass 26. Keep the arcade visible through its natural exit from the frame. Fade the reflected floor before stopping the second camera. Check both portrait and landscape playback around the threshold. The stop images and deployment ZIP are refreshed with the source in this pass.
 
 Pass 27. Derive the near plane from route position with nearPlane in src/camera/layout.ts, including when replaying archived rows. Keep a one-metre near plane for the high views and 35 mm from the guardians through the exit stairs. Measure depth shimmer separately from playback speed.
+
+Pass 28. Preserve the closer bow grip and continuous gold cuff in Shrine.ts. Check the silhouette against both hand crops and inspect the wrist chain in the oblique darshan view before marking R07 or R09 complete.

@@ -1,6 +1,6 @@
 # Ram Mandir walkthrough · realism checklist
 
-**Pass 27** · 18 visual tasks verified, 12 camera timings tested and 15 visual items still open. See the latest notes at the end for limitations. Current timings supersede the earlier passes.
+**Pass 28** · 18 visual tasks verified, 12 camera timings tested and 15 visual items still open. See the latest notes at the end for limitations. Current timings supersede the earlier passes.
 
 Work from the top down. An unchecked item is still open, including work under review. Record the evidence and remaining discrepancies after each pass. Keep the previous working version until the new one has been checked.
 
@@ -270,3 +270,11 @@ All 2,355 visitors were present in the scene. Across 341 camera positions there 
 - With crowd movement paused, compared the same pair of frames at each of 0.5, 16.25, 16.5 and 16.75. A camera change of 0.000001 route units produced 21,540 sharp RGB channel changes with the old projection and 3,461 with the new one at 1080 × 680. At 390 × 844 the corresponding totals were 13,352 and 1,511. This is a test of depth stability during small camera movements. It does not measure frame rate or prove the entire tour is free of flicker.
 - Tested the camera near plane at 17,001 points and reviewed the front and closing frames at both aspect ratios. Both frame archives, all 36 stop images, production build, extracted ZIP, mobile navigation checks and seven studio tests passed.
 - Two performance experiments were discarded. Equivalent folded triangles accounted for only 32,092 of 7.59 million submissions at the entrance. Changing opaque draw order produced roughly 28 callbacks/s with both strategies. Entrance performance and the 15 visual items remain open.
+
+## Pass 28 · Bow grip and wrist ornaments
+
+- R09 stays open. Compared both hands with the supplied photograph at matching crops. Brought the raised fingers together, rounded the fingertips and nails, and curled the lower fingers of the bow hand closer to the shaft. The angle of the wrist and the thickness of the curled fingers still differ in the oblique view.
+- R07 stays open. Added a continuous gold cuff under the settings, staggered the stones, shortened the ruby drops and lengthened the pearl and green strands. The cuff is still too regular and the chain needs more natural drape.
+- Checked the eyes and smile against the same frontal photograph. Their geometry is unchanged. The local comparison boards are outputs/ram-mandir/hands-pass28.png and outputs/ram-mandir/darshan-pass28.jpg. The photographs stay outside the repository and the live scene.
+- Rebuilt and verified both 120 Hz tracks and all 36 lossless images. Only Darshan, Surya Tilak and Sandhya Aarti changed in each layout. Reviewed all six, ran the project check and seven studio tests, then tested navigation and reload from the extracted responsive ZIP.
+- Production Chrome at 1080 × 680 measured 18.0 advancing callbacks/s at Singh Dwar, 26.3 during aarti and 26.2 in orbit. The 95th percentile intervals were 83.3, 50.1 and 50.1 ms respectively. All three pause, resume and forward travel checks passed. These rates were below the previous run. The 60 FPS target remains open.

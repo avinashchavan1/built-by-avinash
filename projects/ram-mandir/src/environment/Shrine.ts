@@ -160,7 +160,7 @@ export function shrine(root:T.Group){
  }
  handSection([[-.537,1.868,.255,0,0],[-.542,1.921,.312,.082,.078],[-.526,1.974,.344,.097,.08],[-.546,2.028,.375,.098,.065],[-.574,2.082,.388,.104,.059],[-.6,2.134,.383,.084,.04],[-.604,2.151,.392,0,0]])
  // Fingers fan out on the far side of the shaft. Each has a different reach.
- for(const [x,y,tx,ty,r] of [[-.557,2.127,-.573,2.226,.022],[-.595,2.124,-.681,2.267,.0232],[-.632,2.106,-.715,2.229,.0216],[-.656,2.074,-.73,2.177,.0192]]){
+ for(const [x,y,tx,ty,r] of [[-.557,2.127,-.574,2.213,.023],[-.595,2.124,-.701,2.26,.0244],[-.632,2.106,-.716,2.231,.023],[-.656,2.074,-.704,2.181,.02]]){
   const finger=(t:number,z:number,w:number)=>[x+(tx-x)*t-.0045*Math.sin(t*Math.PI),y+(ty-y)*t,z,r*w,r*w*.89]
   handSection([finger(-.22,.386,.007),finger(.05,.403,1.17),finger(.29,.414,.996),finger(.44,.419,1.064),finger(.62,.424,.88),finger(.71,.429,.982),finger(.83,.431,.91),finger(.932,.427,.882),finger(.977,.424,.686),finger(1,.417,.24)])
  }
@@ -171,19 +171,20 @@ export function shrine(root:T.Group){
  curve(0x30282a,[[-.565,2.126,.442],[-.565,2.096,.45],[-.577,2.057,.45],[-.56,2.021,.444]],.0015)
  // The near wrist turns inward beneath the bow hand.
  handSection([[.726,2.307,.281,0,0],[.734,2.334,.298,.064,.059],[.752,2.358,.326,.082,.076],[.761,2.395,.338,.065,.066],[.742,2.483,.367,.067,.061],[.677,2.538,.407,.088,.071],[.642,2.573,.408,.043,.045],[.619,2.581,.401,0,0]])
- for(const [x,y,z,rise,r] of [[.581,2.596,.489,.01,.020],[.55,2.557,.507,.009,.019],[.563,2.524,.516,.006,.017],[.597,2.491,.502,.004,.0156]]){
+ for(const [x,y,z,rise,r] of [[.568,2.589,.49,.013,.023],[.543,2.556,.505,.009,.020],[.551,2.528,.516,.002,.018],[.609,2.504,.505,-.003,.0168]]){
   // Curve the pads around the shaft. A narrower section just behind
   // each distal joint separates the fingertip from the middle phalanx.
   const bend=(y-2.49)*.12
+  const curl=y<2.54?.007:.003
   handSection([[.712,y-.023,.401,0,0],[.734,y-.009,.43,r*1.19,r*1.04],
    [.713,y+rise*.33,.464,r*1.09,r],[.69,y+rise*.79,.484,r*.90,r*.83],
-   [.668,y+rise,.499,r*.97,r*.9],[x+.035,y+.007,z+.003,r*.96,r*.80],
-   [x+.017,y+.002,z-.003,r*.92,r*.76],[x+.006,y-.001,z-.011-bend,r*.74,r*.63],
-   [x+.004,y-.007,z-.026-bend,0,0]])
+   [.668,y+rise,.499,r*.97,r*.9],[x+.035,y+curl,z+.002,r*1.02,r*.85],
+   [x+.017,y+.004,z-.003,r*.98,r*.845],[x+.006,y+.002,z-.011-bend,r*.86,r*.69],
+   [x+.004,y-.002,z-.031-bend,0,0]])
  }
  handSection([[.722,2.48,.391,0,0],[.693,2.559,.398,.036,.034],[.641,2.589,.409,.031,.031],[.592,2.577,.421,0,0]])
  // Shallow lunate nails with rolled edges, set into the curved fingertips.
- for(const [x,y,z,r,a] of [[-.574,2.204,.446,.012,.12],[.583,2.528,.528,.009,-1.46],[.619,2.494,.514,.008,-1.47]]){
+ for(const [x,y,z,r,a] of [[-.574,2.193,.443,.012,.12],[.572,2.532,.529,.009,-1.46],[.63,2.508,.518,.008,-1.47]]){
   put(ball,0x3d3633,x,y,z,r,r*1.54,.0025,a)
   put(ring,0x332a29,x,y,z,r,r*1.54,.003,a)
  }
@@ -193,8 +194,8 @@ export function shrine(root:T.Group){
   put(ring,0x221c1c,.731+.003*k,2.544-.005*k,.435,.035,.032,.034,.16,1.09,.22)
  }
  for(let j=0;j<3;j++)put(ring,0x373032,-.627-.003*j,2.17-.004*j,.426,.027,.026,.025,-.58,0,1.23)
- for(const palm of palms)put(stoneHand(palm),palm===palms[1]?0x241f21:0x463e40,0,0,0)
- sections(grips,new T.MeshStandardMaterial({vertexColors:true,roughness:.556,metalness:.04}))
+ for(const palm of palms)put(stoneHand(palm),palm===palms[1]?0x241f21:0x393539,0,0,0)
+ sections(grips,new T.MeshStandardMaterial({vertexColors:true,roughness:.48,metalness:.08}))
  // Pleats, garment borders and looped necklaces.
  for(const s of sides){
   for(let j=0;j<3;j++)put(disc,gold,s*.19,.505+j*.039,0,.136,.028,.164)
@@ -531,17 +532,32 @@ export function shrine(root:T.Group){
  sections(group,metal)
  // Rounded stone-studded bracelets, turned diagonally on the wrist.
  for(const side of sides){
-  const x=side<0?-.483:.774,y=side<0?2.003:2.377
-  const tilt=side<0?.27:.25
+  const x=side<0?-.493:.787,y=side<0?1.993:2.365
+  const tilt=side<0?.29:.22
+  // A continuous rounded gold band beneath the stone settings. Sweep
+  // a closed oval through the same tilted wrist profile as the rims.
+  const base=new T.TorusGeometry(1,.2,16,80)
+  const points=base.attributes.position
+  for(let j=0;j<=16;j++)for(let k=0;k<=80;k++){
+   const a=tau*k/80,b=tau*j/16
+   const u=((side<0?.167:.131)+.016*Math.cos(b))*Math.sin(a)
+   const width=.051*Math.sin(b)
+   const sag=(side<0?.1:.053)*Math.cos(a)-(side<0?.064:.009)*Math.sin(a)**2
+   points.setXYZ(j*81+k,x+u*Math.cos(tilt)-width*Math.sin(tilt),
+    y+u*Math.sin(tilt)+width*Math.cos(tilt)-sag,
+    (side<0?.326:.315)+(.154+.017*Math.cos(b))*Math.cos(a))
+  }
+  base.computeVertexNormals()
+  put(base,0xb5782e,0,0,0)
   for(let j=0;j<68;j++){
    const a=tau*j/68
    const u=(side<0?.167:.131)*Math.sin(a)
    const z=(side<0?.326:.315)+.154*Math.cos(a)
    for(let k=-3;k<=3;k++){
-    const dx=u*Math.cos(tilt)-.014*k*Math.sin(tilt)
-    const dy=u*Math.sin(tilt)+.014*k*Math.cos(tilt)-(side<0?.1:.053)*Math.cos(a)+(side<0?.064:.009)*Math.sin(a)**2
+    const dx=u*Math.cos(tilt)-.014*k*Math.sin(tilt)+.003*Math.sin(k*1.37+j*.35)
+    const dy=u*Math.sin(tilt)+.014*k*Math.cos(tilt)+.002*Math.cos(j*1.2+k)-(side<0?.1:.053)*Math.cos(a)+(side<0?.064:.009)*Math.sin(a)**2
     const h=z+.019*Math.cos(k*.45)+.002*Math.sin(j*1.71+k)
-    put(pearl,0xa16625,x+dx,y+dy,h,.011)
+    put(pearl,0xa16625,x+dx,y+dy,h,.0085)
     // Narrow paired claws hold the larger red stones above the gold wire.
     if(Math.abs(k)<3&&(j-k)%5===0)for(const sign of sides){
      put(petal,bright,x+dx+.007*sign,y+dy+.005*sign,h+.016,.0026,.004,.003,tilt)
@@ -592,9 +608,9 @@ export function shrine(root:T.Group){
    put(gem,j%2?ivory:gold,cx+.019*Math.sin(a),cy+.019*Math.cos(a),.5,.005)
   }
   for(let k=-1;k<=1;k++)for(let j=0;j<10;j++){
-   const strandX=cx+(side<0?.049:-.083)+.012*k+.003*Math.sin(j*.5+k*.75)
-   const y=cy-.033-.012*j-.003*k*k
-   put(pearl,j>=8?0x006750:j===6?red:ivory,strandX,y,.508,j===9?.01:.0056)
+   const strandX=cx+(side<0?.059:-.099)+.014*k+.003*Math.sin(j*.5+k*.75)
+   const y=cy-.033-.013*j-.003*k*k
+   put(pearl,j>=8?0x005340:j===6?red:ivory,strandX,y,.508,j===9?.01:.0056)
    if(j===0){
     curve(gold,[[strandX,y,.508],[strandX,y+.021,.499],[strandX,y+.033,side<0?.463:.477]],.0024)
     put(bezel,gold,strandX,y+.006,.507,.007,.009,.006)
@@ -622,9 +638,9 @@ export function shrine(root:T.Group){
  // Pendant rubies hang in front of the first two curled fingers.
  for(let j=0;j<7;j++){
   const x=.551+j*.013
-  for(let k=0;k<14;k++)put(pearl,k===12?0x047459:ivory,x+.011*Math.sin(k*.2),2.777-.0146*k+.006*Math.cos(j*1.7),.524+.004*Math.sin(j),.007)
-  put(pearl,gold,x,2.577+.007*Math.cos(j*1.7),.531,.006)
-  put(cabochon,0x88001c,x,2.555+.008*Math.cos(j*1.7),.535,.008,.015,.009)
+  for(let k=0;k<14;k++)put(pearl,k===12?0x047459:ivory,x+.011*Math.sin(k*.2),2.788-.0146*k+.009*Math.cos(j*1.7),.524+.004*Math.sin(j),.007)
+  put(pearl,gold,x,2.588+.009*Math.cos(j*1.7),.531,.006)
+  put(cabochon,0x88001c,x,2.569+.009*Math.cos(j*1.7),.535,.007,.012,.008)
  }
  sections(grips,metal)
  // Crown rim follows the curve of the forehead.

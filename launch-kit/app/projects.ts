@@ -117,20 +117,22 @@ Which berth would you choose? Comment VANDE for the interactive concept and buil
       "Match the London Eye to its reflection in the Thames"
     ]
   },
- {id:'ram-mandir',number:'006',title:'Ram Mandir',tagline:'Climb the 32 steps in Ayodhya, pause for darshan and watch the temple light up at dusk.',
+ {id:'ram-mandir',number:'006',title:'Ram Mandir',tagline:'Explore Ram Mandir in 39 seconds, from the 32 steps to the dusk orbit. Rendered live in 4K at 16:9.',
  hero:'/ram-mandir.jpg',cover:'/ram-mandir-cover.jpg',emoji:'🪔',keyword:'AYODHYA',live:'https://builtbyavinash-ram-mandir.vercel.app/',doc:'https://docs.google.com/document/d/1khYFzSuufh_RXEblLB7NQlhXThoRbML42KT2aEdTNl4/edit',
- dialogue:['Did you look up on the way in?','There’s a lotus carved into the ceiling.'],
- caption:`On the way to darshan, pause at Nritya Mandap and look up. 🪔
+ dialogue:['Can we stay here for a moment?','Press Space. Take your time for darshan.'],
+ caption:`39 seconds from the first glimpse of Ram Mandir to Ayodhya at dusk. 🪔
 
-I built a 3D interpretation of Ram Mandir in Ayodhya. Follow the 32 steps through Singh Dwar, stay for Sandhya Aarti and see the temple at dusk.
+I built an interactive 3D visit with 18 stops. Climb the 32 steps, look up at the lotus ceiling and stay for Sandhya Aarti.
+
+Your browser renders each frame live in 4K at 16:9. Press Space or tap the faint pause icon to spend longer at any stop.
 
 Comment AYODHYA for the walkthrough and the step-by-step build guide.
 
 #RamMandir #Ayodhya #ThreeJS #BuiltByAvinash`,
- dm:'Here’s my Ram Mandir walkthrough and the guide I used to build it. Tap Begin journey for the full visit or choose Ram Lalla from Chapters to go straight to darshan.',
- replies:['Sent both links. Look for the lotus ceiling!','Check your DMs for the walkthrough and guide. 🪔','Both links are in your inbox. Try the dusk view too.','Sent the guide and tour. Check Message Requests if you don’t see them.'],
- opening:'Would you like the Ram Mandir walkthrough and the guide to building it in 3D?',
+ dm:'Here’s the 39-second Ram Mandir visit and my build guide. The loader shows MB and an estimated wait. Tap Begin journey, then press Space or tap the faint icon to pause for darshan. The guide explains how I built the 4K views and timed all 18 stops.',
+ replies:['Sent the 39-second visit and guide. Pause at the lotus ceiling!','Check your DMs for the walkthrough and guide. 🪔','Both links are in your inbox. Try the dusk view too.','Sent the guide and tour. Check Message Requests if you don’t see them.'],
+ opening:'Want to explore Ram Mandir in 39 seconds and see how I built the 4K walkthrough?',
  masters:[{file:'01-temple.png',role:'Opening view · landscape',spec:'PNG',path:'projects/ram-mandir/frames/web/01-temple.png'},{file:'11-darshan.png',role:'Darshan · portrait',spec:'PNG',path:'projects/ram-mandir/frames/mobile/11-darshan.png'}],
- ideas:['Follow the steps from Jagati to Singh Dwar','Tilt up to reveal the lotus ceiling','Compare the opening view with the dusk orbit']}
+ ideas:['Pause with Space at the lotus ceiling and resume into the shrine','Show the MB counter and ETA before the first 4K view','Cut from the opening to the dusk orbit at 33.5 seconds']}
 ]
 export const profile='https://instagram.com/builtbyavinash'
